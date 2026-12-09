@@ -9,12 +9,13 @@ import { asaContent } from "./content/asa";
 import { memoryContent } from "./content/memory";
 import { versusContent } from "./content/versus";
 import { scenarioContent } from "./content/scenario";
+import { fastingContent } from "./content/fasting";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "masui", no: 19, title: "麻酔・輸液ホール",
-  catch: "水と塩を計算し、気道を守り、波形で見張る。展示をクリアしてスタンプを8つ集めよう。",
+  catch: "水と塩を計算し、気道を守り、波形で見張る。展示をクリアしてスタンプを9つ集めよう。",
   ticketNote: "その1リットル、どこへ行く？ まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "麻酔・輸液ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -64,17 +65,18 @@ export const hall: Hall = {
           cheatSheet: { ...D, title: "ASA-PS分類",
             html: `<table><tr><th>I</th><td>健康</td></tr><tr><th>II</th><td>軽い全身疾患（よく管理された高血圧・糖尿病、喫煙、妊娠、軽い肥満）</td></tr><tr><th>III</th><td>重い全身疾患（透析、管理の悪い糖尿病、BMI 40以上、3か月より前の心筋梗塞）</td></tr><tr><th>IV</th><td>常に命を脅かす全身疾患（3か月以内の心筋梗塞・脳卒中、重い心不全）</td></tr><tr><th>V</th><td>手術をしなければ助からない</td></tr><tr><th>VI</th><td>脳死の臓器提供者</td></tr></table><p>緊急手術には E を付ける。</p>` },
           data: asaContent },
+        { id: "fasting", no: 6, type: "Custom", kind: "grid", title: "術前はいつまで飲める？", stampLabel: "絶飲食", how: "飲み物や食べ物を見て、麻酔導入の何時間前まで口にしてよいかを選ぼう。通算4つ正解でスタンプ。", data: fastingContent },
       ] },
     { id: "w-drug", label: "麻酔の薬", color: "mint", headline: "眠らせ、止め、もどす",
       exhibits: [
-        { id: "memory", no: 6, type: "MemoryMatch", title: "麻酔の薬 神経衰弱", stampLabel: "麻酔薬",
+        { id: "memory", no: 7, type: "MemoryMatch", title: "麻酔の薬 神経衰弱", stampLabel: "麻酔薬",
           how: "薬と、その特徴・拮抗薬のカードをペアにしよう。全部そろえるとスタンプ。", data: memoryContent },
-        { id: "versus", no: 7, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
+        { id: "versus", no: 8, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
           how: "ヒントがどちらのものか左右で答えよう。6問中5問以上でスタンプ。", data: versusContent },
       ] },
     { id: "w-er", label: "麻酔ER", color: "tomato", labelText: "light", headline: "手術室の急変",
       exhibits: [
-        { id: "er", no: 8, type: "Custom", kind: "scenario", title: "麻酔ER", stampLabel: "ER",
+        { id: "er", no: 9, type: "Custom", kind: "scenario", title: "麻酔ER", stampLabel: "ER",
           how: "悪性高熱症、局所麻酔薬中毒、挿管も換気もできない。次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -94,5 +96,5 @@ export const hall: Hall = {
       { ...D, id: "dantrolene", name: "ダントロレン", rarity: 4, weight: 6, color: "#F7A64A", text: "悪性高熱症のたったひとつの特効薬。すぐ出せる場所に。" },
     ],
   },
-  stampOrder: ["fluid", "calc", "airway", "capno", "asa", "memory", "versus", "er"],
+  stampOrder: ["fluid", "calc", "airway", "capno", "asa", "fasting", "memory", "versus", "er"],
 };

@@ -9,12 +9,13 @@ import { memoryContent } from "./content/memory";
 import { admissionContent } from "./content/admission";
 import { orderContent } from "./content/order";
 import { scenarioContent } from "./content/scenario";
+import { mddContent } from "./content/mdd";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "seishin", no: 13, title: "精神ホール",
-  catch: "言葉に耳をすまし、体の病気を見逃さない。展示をクリアしてスタンプを8つ集めよう。",
+  catch: "言葉に耳をすまし、体の病気を見逃さない。展示をクリアしてスタンプを9つ集めよう。",
   ticketNote: "その一言に、名前をつけよう。まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "精神ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -58,22 +59,23 @@ export const hall: Hall = {
           cheatSheet: { ...D, title: "悪性症候群とセロトニン症候群",
             html: `<table><tr><th>悪性症候群</th><td>抗精神病薬（ドパミン遮断）、抗パーキンソン病薬の中断。数日で。高熱、鉛管様の筋強剛、CK高値。ダントロレン</td></tr><tr><th>セロトニン症候群</th><td>SSRIなどの追加・併用。数時間で。ミオクローヌス、反射亢進、発汗、下痢、散瞳</td></tr><tr><th>リチウム中毒</th><td>脱水、NSAIDs、利尿薬、ACE阻害薬で上がる。粗いふるえ、意識障害。重ければ透析</td></tr><tr><th>錐体外路症状</th><td>急性ジストニア（数日）、アカシジア、パーキンソニズム（数週）、遅発性ジスキネジア（数か月〜）</td></tr></table>` },
           data: drugsContent },
-        { id: "memory", no: 5, type: "MemoryMatch", title: "精神科の薬 神経衰弱", stampLabel: "薬",
+        { id: "mdd", no: 5, type: "Custom", kind: "criteria", title: "うつ病の診断基準", stampLabel: "うつ病", how: "訴えの中からDSM-5の抑うつエピソードの症状を全部チェックし、判断しよう。両方正解を通算3回でスタンプ。", cheatSheet: { review: "draft", sources: ["DSM-5（米国精神医学会）"], title: "抑うつエピソード（DSM-5）", html: `<p>次の9症状のうち5つ以上がほとんど毎日2週間以上。1つは①か②。</p><ol><li>抑うつ気分</li><li>興味・喜びの喪失</li><li>体重・食欲の変化</li><li>不眠または過眠</li><li>精神運動の焦燥または制止</li><li>疲れやすさ・気力の低下</li><li>無価値感・罪責感</li><li>思考力・集中力の低下、決断困難</li><li>死について繰り返し考える・希死念慮</li></ol><p>身体疾患・物質の影響を除く。躁病エピソードの既往があれば双極性障害。</p>` }, data: mddContent },
+        { id: "memory", no: 6, type: "MemoryMatch", title: "精神科の薬 神経衰弱", stampLabel: "薬",
           how: "薬と、その特徴・副作用のカードをペアにしよう。全部そろえるとスタンプ。", data: memoryContent },
       ] },
     { id: "w-law", label: "制度と経過", color: "sun", headline: "時間と法律",
       exhibits: [
-        { id: "admission", no: 6, type: "AlgorithmBoard", title: "入院形態すごろく", stampLabel: "入院形態",
+        { id: "admission", no: 7, type: "AlgorithmBoard", title: "入院形態すごろく", stampLabel: "入院形態",
           how: "本人の同意 → 自傷他害 → 指定医・家族等。分かれ道を進んで入院形態を決めよう。4人ゴールでスタンプ。",
           cheatSheet: { ...D, title: "5つの入院形態",
             html: `<table><tr><th>任意入院</th><td>本人の同意</td></tr><tr><th>医療保護入院</th><td>指定医1名＋家族等の同意</td></tr><tr><th>措置入院</th><td>自傷他害のおそれ。指定医2名＋知事</td></tr><tr><th>緊急措置入院</th><td>指定医1名、72時間まで</td></tr><tr><th>応急入院</th><td>家族等の同意が得られない急を要する場合、72時間まで</td></tr></table>` },
           data: admissionContent },
-        { id: "order", no: 7, type: "Custom", kind: "order", title: "順番に並べよ", stampLabel: "経過",
+        { id: "order", no: 8, type: "Custom", kind: "order", title: "順番に並べよ", stampLabel: "経過",
           how: "離脱症状、見当識、睡眠、薬の効き方。正しい順にタップしよう。ノーミスを通算3問でスタンプ。", data: orderContent },
       ] },
     { id: "w-er", label: "精神科ER", color: "cobalt", labelText: "light", headline: "安全をまもる",
       exhibits: [
-        { id: "er", no: 8, type: "Custom", kind: "scenario", title: "精神科ER", stampLabel: "ER",
+        { id: "er", no: 9, type: "Custom", kind: "scenario", title: "精神科ER", stampLabel: "ER",
           how: "振戦せん妄、神経性やせ症の入院、自殺の危険。次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -93,5 +95,5 @@ export const hall: Hall = {
       { ...D, id: "mel", name: "メラトニン", rarity: 4, weight: 6, color: "#F3EEDF", text: "夜をつげる松果体のホルモン。" },
     ],
   },
-  stampOrder: ["chat", "versus", "body", "drugs", "memory", "admission", "order", "er"],
+  stampOrder: ["chat", "versus", "body", "drugs", "mdd", "memory", "admission", "order", "er"],
 };

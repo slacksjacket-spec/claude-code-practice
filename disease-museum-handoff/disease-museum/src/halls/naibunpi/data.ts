@@ -10,12 +10,13 @@ import { drugsContent } from "./content/drugs";
 import { versusContent } from "./content/versus";
 import { scenarioContent } from "./content/scenario";
 import { lipidContent } from "./content/lipid";
+import { gdmContent } from "./content/gdm";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "naibunpi", no: 6, title: "内分泌・代謝ホール",
-  catch: "上がる？下がる？ フィードバックを読み解けば、原因が見えてくる。展示をクリアしてスタンプを9つ集めよう。",
+  catch: "上がる？下がる？ フィードバックを読み解けば、原因が見えてくる。展示をクリアしてスタンプを10つ集めよう。",
   ticketNote: "矢印ひとつで、診断が変わる。まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "内分泌・代謝ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -71,15 +72,16 @@ export const hall: Hall = {
           cheatSheet: { ...D, title: "OGTTの判定（mg/dL）",
             html: `<table><tr><th>糖尿病型</th><td>空腹時 126以上 または 2時間値 200以上</td></tr><tr><th>正常型</th><td>空腹時 110未満 かつ 2時間値 140未満</td></tr><tr><th>境界型</th><td>どちらでもない</td></tr></table><p>血糖とHbA1c（6.5%以上）が同日にともに糖尿病型なら1回で診断。</p>` },
           data: ogttContent },
-        { id: "memory", no: 6, type: "MemoryMatch", title: "糖尿病の薬 神経衰弱", stampLabel: "糖尿病薬",
+        { id: "gdm", no: 6, type: "Custom", kind: "criteria", title: "妊娠中の糖代謝異常", stampLabel: "妊娠と糖", how: "75gOGTTなどの値から基準を超えたものを全部チェックし、診断しよう。両方正解を通算3回でスタンプ。", cheatSheet: { review: "draft", sources: ["日本糖尿病・妊娠学会（2015）"], title: "妊娠中の糖代謝異常", html: `<table><tr><th>妊娠糖尿病</th><td>75gOGTTで 空腹時92以上・1時間値180以上・2時間値153以上 のうち1点以上</td></tr><tr><th>妊娠中の明らかな糖尿病</th><td>空腹時126以上、HbA1c 6.5%以上、随時200以上（＋糖尿病の症状や網膜症）など</td></tr><tr><th>糖尿病合併妊娠</th><td>妊娠前から糖尿病</td></tr></table><p>スクリーニング：妊娠初期に随時血糖、24〜28週に50gGCTか随時血糖、陽性なら75gOGTT。治療は食事療法とインスリン。産後も2型糖尿病になりやすいので6〜12週でOGTT。</p>` }, data: gdmContent },
+        { id: "memory", no: 7, type: "MemoryMatch", title: "糖尿病の薬 神経衰弱", stampLabel: "糖尿病薬",
           how: "薬と、その特徴・副作用のカードをペアにしよう。全部そろえるとスタンプ。", data: drugsContent },
-        { id: "lipid", no: 7, type: "Custom", kind: "grid", title: "LDLの目標はいくつ？", stampLabel: "脂質", how: "リスク区分や病歴から、LDLコレステロールの管理目標値を選ぼう。通算4人正解でスタンプ。", cheatSheet: { review: "draft", sources: ["動脈硬化性疾患予防ガイドライン2022年版（日本動脈硬化学会）"], title: "脂質異常症の診断基準（空腹時）", html: `<table><tr><th>LDL-C</th><td>140以上：高LDL-C血症／120〜139：境界域</td></tr><tr><th>HDL-C</th><td>40未満：低HDL-C血症</td></tr><tr><th>TG</th><td>空腹時150以上、随時175以上：高TG血症</td></tr><tr><th>non-HDL-C</th><td>170以上：高non-HDL-C血症／150〜169：境界域</td></tr></table><p>LDL-CはFriedewald式（TC−HDL-C−TG/5）か直接法。空腹時は10時間以上の絶食。</p><p>管理目標（LDL-C）：低リスク160未満、中リスク140未満、高リスク（糖尿病・CKD・PAD）120未満、二次予防100未満（ACS後1年以内・FH・糖尿病合併などは70未満を考える）。</p>` }, data: lipidContent },
-        { id: "versus", no: 8, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
+        { id: "lipid", no: 8, type: "Custom", kind: "grid", title: "LDLの目標はいくつ？", stampLabel: "脂質", how: "リスク区分や病歴から、LDLコレステロールの管理目標値を選ぼう。通算4人正解でスタンプ。", cheatSheet: { review: "draft", sources: ["動脈硬化性疾患予防ガイドライン2022年版（日本動脈硬化学会）"], title: "脂質異常症の診断基準（空腹時）", html: `<table><tr><th>LDL-C</th><td>140以上：高LDL-C血症／120〜139：境界域</td></tr><tr><th>HDL-C</th><td>40未満：低HDL-C血症</td></tr><tr><th>TG</th><td>空腹時150以上、随時175以上：高TG血症</td></tr><tr><th>non-HDL-C</th><td>170以上：高non-HDL-C血症／150〜169：境界域</td></tr></table><p>LDL-CはFriedewald式（TC−HDL-C−TG/5）か直接法。空腹時は10時間以上の絶食。</p><p>管理目標（LDL-C）：低リスク160未満、中リスク140未満、高リスク（糖尿病・CKD・PAD）120未満、二次予防100未満（ACS後1年以内・FH・糖尿病合併などは70未満を考える）。</p>` }, data: lipidContent },
+        { id: "versus", no: 9, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
           how: "ヒントがどちらの病気のものか左右で答えよう。6問中5問以上でスタンプ。", data: versusContent },
       ] },
     { id: "w-er", label: "内分泌ER", color: "cobalt", labelText: "light", headline: "ホルモンの嵐をしずめる",
       exhibits: [
-        { id: "er", no: 9, type: "Custom", kind: "scenario", title: "内分泌ER", stampLabel: "ER",
+        { id: "er", no: 10, type: "Custom", kind: "scenario", title: "内分泌ER", stampLabel: "ER",
           how: "DKA、副腎クリーゼ、低血糖。次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -99,6 +101,6 @@ export const hall: Hall = {
       { ...D, id: "prl", name: "プロラクチン", rarity: 4, weight: 6, color: "#FFE1F0", text: "ドパミンにブレーキをかけられている珍しいホルモン。" },
     ],
   },
-  stampOrder: ["feedback", "cushing", "thyroid", "calcium", "ogtt", "memory", "lipid", "versus", "er"],
+  stampOrder: ["feedback", "cushing", "thyroid", "calcium", "ogtt", "gdm", "memory", "lipid", "versus", "er"],
   renamedExhibits: { drugs: "memory" },
 };
