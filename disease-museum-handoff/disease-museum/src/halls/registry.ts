@@ -17,7 +17,7 @@ export const HALLS: HallEntry[] = [
   { id: "ganka", no: 15, title: "眼ホール", catch: "のぞいて、照らして、瞳と眼底に聞く。", stamps: 8 },
   { id: "hifu", no: 14, title: "皮膚ホール", catch: "形と色と深さを読んで、皮膚の向こうを見る。", stamps: 8 },
   { id: "seishin", no: 13, title: "精神ホール", catch: "言葉に耳をすまし、体の病気を見逃さない。", stamps: 9 },
-  { id: "shoni", no: 12, title: "小児ホール", catch: "曲線と熱型と月齢で、子どもを診る。", stamps: 10 },
+  { id: "shoni", no: 12, title: "小児ホール", catch: "曲線と熱型と月齢で、子どもを診る。", stamps: 11 },
   { id: "sanfujinka", no: 11, title: "産科・婦人科ホール", catch: "波形を読み、2つの命を同時に見守る。", stamps: 10 },
   { id: "kansen", no: 10, title: "感染症ホール", catch: "菌を見て、薬を選んで、広げない。", stamps: 10 },
   { id: "meneki", no: 9, title: "免疫・膠原病ホール", catch: "光る核を読み、関節と血管の暴走を止める。", stamps: 9 },

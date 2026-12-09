@@ -1,6 +1,7 @@
 // 熱中症の重症度（共通ゲーム grid）。症例は架空。
-// 出典：熱中症診療ガイドライン2024（日本救急医学会）。IV度（深部体温40.0℃以上かつGCS 8以下）の追加は二次資料（ケアネット、保健医療科学）で照合（2026-12）。
-// TODO(review) III度の項目（中枢神経症状・肝腎障害・凝固障害）は2015年版の記憶から書いた
+// 出典：熱中症診療ガイドライン2024（日本救急医学会、厚生労働省掲載のPDF）の原文で照合（2026-12）。
+//   III度(2015)＝意識障害・肝障害・腎障害・DIC、IV度＝深部体温40.0℃以上かつGCS≦8、qIV度＝表面体温40.0℃以上（または明らかな熱感）かつGCS≦8（JCS≧100）。
+//   重症（III〜IV度）は Active Cooling を含む集学的治療。個別の冷却方法は推奨していない
 import type { GridData } from "../../../engine/games/grid.schema";
 
 const M = { review: "draft" as const, sources: ["熱中症診療ガイドライン2024（日本救急医学会）", "厚生労働省 熱中症診療ガイドライン2024 https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/kenkou/nettyuu/nettyuu_taisaku/pdf/heatstroke2024.pdf"] };
@@ -26,7 +27,7 @@ export const heatContent: GridData = {
     { ...M, id: "iii", who: "75歳 女性（冷房のない部屋）", signs: ["呼びかけにやっと目を開ける（JCS 20）", "深部体温 39.2℃", "Cr 2.5、AST上昇"], cell: "d3", treatment: 2,
       explanation: "III度。中枢神経症状、肝・腎障害、凝固障害のどれかがある。IV度の条件（深部体温40.0℃以上かつGCS 8以下）は満たさない。入院して治療。" },
     { ...M, id: "iv", who: "18歳 男性（マラソン大会）", signs: ["倒れて反応がない（GCS 6）", "直腸温 41.2℃", "汗をかいていない"], cell: "d4", treatment: 3,
-      explanation: "IV度（2024年版で追加された最重症群）。深部体温40.0℃以上かつGCS 8以下。ただちに積極的に冷やす（冷水浸漬など）。" },
+      explanation: "IV度（2024年版で追加された最重症群）。深部体温40.0℃以上かつGCS 8以下。ただちに Active Cooling を含む集学的治療（ガイドラインは特定の冷却方法を推奨していない）。" },
     { ...M, id: "qiv", who: "80歳 男性（救急隊からの連絡）", signs: ["皮膚がとても熱い", "JCS 200", "深部体温はまだ測っていない"], cell: "d4", treatment: 3,
       explanation: "現場では、表面体温40.0℃以上（または皮膚の明らかな熱感）かつGCS 8以下（JCS 100以上）でqIV度と判断し、深部体温を測らずに冷却と搬送を急ぐ。" },
   ],
