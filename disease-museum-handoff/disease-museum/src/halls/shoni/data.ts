@@ -11,12 +11,13 @@ import { versusContent } from "./content/versus";
 import { scenarioContent } from "./content/scenario";
 import { vaccineContent } from "./content/vaccine";
 import { vaccineLawContent } from "./content/vaccineLaw";
+import { schoolContent } from "./content/school";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "shoni", no: 12, title: "小児ホール",
-  catch: "子どもは小さな大人じゃない。曲線と熱型と月齢で考えよう。展示をクリアしてスタンプを10つ集めよう。",
+  catch: "子どもは小さな大人じゃない。曲線と熱型と月齢で考えよう。展示をクリアしてスタンプを11つ集めよう。",
   ticketNote: "成長曲線に点を打つのが、最初の検査。まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "小児ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -74,14 +75,15 @@ export const hall: Hall = {
           data: chdContent },
         { id: "vaccine", no: 6, type: "Custom", kind: "grid", title: "ワクチンの間隔", stampLabel: "予防接種", how: "最初に打ったワクチンの種類を選び、次のワクチンまでの間隔を決めよう。両方正解を通算4人でスタンプ。", cheatSheet: { review: "draft", sources: ["厚生労働省 ワクチンの接種間隔の規定変更（2020年10月）"], title: "予防接種のきまり", html: `<table><tr><th>注射生ワクチン</th><td>BCG、MR（麻しん風しん）、水痘、おたふくかぜ、黄熱</td></tr><tr><th>経口生ワクチン</th><td>ロタウイルス</td></tr><tr><th>不活化ワクチン</th><td>Hib、肺炎球菌、B型肝炎、五種混合（DPT-IPV-Hib）、日本脳炎、HPV、インフルエンザ</td></tr></table><p>間隔：注射生ワクチンどうしだけ27日以上あける。それ以外の組み合わせは制限なし。同時接種はできる。</p><p>生ワクチンは妊婦と、細胞性免疫が落ちている人（高用量ステロイドなど）には打たない。ガンマグロブリン投与後はMR・水痘を数か月あける。</p>` }, data: vaccineContent },
         { id: "vaclaw", no: 7, type: "Custom", kind: "grid", title: "予防接種法のA類・B類", stampLabel: "A類B類", how: "ワクチンと受ける人を見て、A類・B類・任意接種のどれか、努力義務があるかを選ぼう。両方正解を通算5つでスタンプ。", cheatSheet: { review: "draft", sources: ["予防接種法 第2・8・9条、予防接種法施行令 第1〜3条"], title: "予防接種法の区分", html: `<table><tr><th>A類</th><td>ジフテリア、百日せき、ポリオ、麻しん、風しん、日本脳炎、破傷風、結核（BCG）、Hib、小児の肺炎球菌、HPV、水痘、B型肝炎、ロタ、RSウイルス（妊娠28〜37週）、痘そう</td></tr><tr><th>B類</th><td>インフルエンザ、高齢者の肺炎球菌、新型コロナ、帯状疱疹（いずれも65歳など）</td></tr><tr><th>違い</th><td>A類：集団予防。市町村長の勧奨と、本人・保護者の努力義務あり／B類：個人の重症化予防。勧奨も努力義務もない</td></tr><tr><th>任意接種</th><td>おたふくかぜ、A型肝炎、髄膜炎菌、狂犬病など</td></tr></table><p>定期接種の実施主体は市町村長。健康被害は予防接種法で救済（任意接種はPMDAの制度）。</p>` }, data: vaccineLawContent },
-        { id: "memory", no: 8, type: "MemoryMatch", title: "染色体 神経衰弱", stampLabel: "染色体",
+        { id: "school", no: 8, type: "Custom", kind: "grid", title: "学校はいつから？", stampLabel: "出席停止", how: "病気と経過を見て、登校できる時期と学校感染症の種類を選ぼう。両方正解を通算6人でスタンプ。", cheatSheet: { review: "draft", sources: ["学校保健安全法施行規則 第18・19条"], title: "学校感染症と出席停止", html: `<table><tr><th>第一種</th><td>エボラ、ペスト、ポリオ、ジフテリア、SARS、MERS、特定鳥インフルエンザなど。治るまで</td></tr><tr><th>第二種</th><td>インフルエンザ（発症後5日かつ解熱後2日、幼児3日）、百日咳（特有の咳の消失か抗菌薬5日）、麻しん（解熱後3日）、流行性耳下腺炎（腫れて5日かつ全身状態良好）、風しん（発疹の消失）、水痘（すべて痂皮化）、咽頭結膜熱（主要症状の消退後2日）、新型コロナ（発症後5日かつ軽快後1日）、結核・髄膜炎菌性髄膜炎（医師が認めるまで）</td></tr><tr><th>第三種</th><td>コレラ、細菌性赤痢、腸管出血性大腸菌感染症、腸チフス、パラチフス、流行性角結膜炎、急性出血性結膜炎など。医師が認めるまで</td></tr></table><p>出席停止を指示するのは校長。臨時休業は学校の設置者。</p>` }, data: schoolContent },
+        { id: "memory", no: 9, type: "MemoryMatch", title: "染色体 神経衰弱", stampLabel: "染色体",
           how: "染色体の異常と、特徴のカードをペアにしよう。全部そろえるとスタンプ。", data: memoryContent },
       ] },
     { id: "w-er", label: "小児ER", color: "cobalt", labelText: "light", headline: "泣き方にもサインがある",
       exhibits: [
-        { id: "versus", no: 9, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
+        { id: "versus", no: 10, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
           how: "ヒントがどちらの病気のものか左右で答えよう。6問中5問以上でスタンプ。", data: versusContent },
-        { id: "er", no: 10, type: "Custom", kind: "scenario", title: "小児ER", stampLabel: "ER",
+        { id: "er", no: 11, type: "Custom", kind: "scenario", title: "小児ER", stampLabel: "ER",
           how: "腸重積、乳児の気道異物、胃腸炎の脱水。次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -101,5 +103,5 @@ export const hall: Hall = {
       { ...D, id: "hpv", name: "HPVワクチン", rarity: 4, weight: 6, color: "#F3EEDF", text: "子宮頸癌を防ぐ。小学6年〜高校1年相当。" },
     ],
   },
-  stampOrder: ["growth", "milestone", "fever", "criteria", "chd", "vaccine", "vaclaw", "memory", "versus", "er"],
+  stampOrder: ["growth", "milestone", "fever", "criteria", "chd", "vaccine", "vaclaw", "school", "memory", "versus", "er"],
 };
