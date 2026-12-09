@@ -12,6 +12,6 @@ export const calcContent: CalcData = {
     { ...M, id: "dr20", story: "輸液ポンプがない病棟。", kind: "drops", mlh: 120, set: 20, question: "1分間に何滴で落とす？", explanation: "成人用（20滴＝1 mL）なら mL/時 ÷ 3。" },
     { ...M, id: "dr60", story: "小児用の輸液セットを使う。", kind: "drops", mlh: 30, set: 60, question: "1分間に何滴で落とす？", explanation: "小児用（60滴＝1 mL）なら mL/時 と同じ数。" },
     { ...M, id: "fw", story: "80歳 男性。脱水で意識がぼんやり。高Na血症。", kind: "freeWater", weight: 70, na: 160, tbwRatio: 0.6, question: "自由水の欠乏量はおよそ？", explanation: "70×0.6＝42 L、42×（160÷140−1）＝6.0 L。高齢者や女性は係数を0.5にすることも。急に下げすぎない。" },
-    { ...M, id: "na", story: "慢性の低Na血症の患者。けいれんはない。", kind: "naLimit", na: 110, question: "最初の24時間で、Naをどこまで上げてよい？（上限）", explanation: "急な補正は浸透圧性脱髄症候群（橋中心髄鞘崩壊）を起こす。" },
+    { ...M, id: "na", story: "慢性の低Na血症の患者。けいれんはない。飲酒歴・低栄養・低K血症・肝疾患はない。", kind: "naLimit", na: 122, question: "最初の24時間で、Naをどこまで上げてよい？（上限）", explanation: "急な補正は浸透圧性脱髄症候群（橋中心髄鞘崩壊）を起こす。Na 120未満の重い慢性例、アルコール多飲、低栄養、低K血症、肝疾患は高リスクで、上限を8 mEq/Lにする（欧米の推奨。日本の指針は未照合）。" },
   ],
 };

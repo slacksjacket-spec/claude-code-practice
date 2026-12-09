@@ -10,12 +10,13 @@ import { memoryContent } from "./content/memory";
 import { versusContent } from "./content/versus";
 import { dementiaContent } from "./content/dementia";
 import { scenarioContent } from "./content/scenario";
+import { epilepsyContent } from "./content/epilepsy";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "shinkei", no: 8, title: "神経ホール",
-  catch: "症状から、病変の場所を当てる。局在診断の探偵になろう。展示をクリアしてスタンプを9つ集めよう。",
+  catch: "症状から、病変の場所を当てる。局在診断の探偵になろう。展示をクリアしてスタンプを10つ集めよう。",
   ticketNote: "どこが壊れると、何が起こる？ まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "神経ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -65,11 +66,12 @@ export const hall: Hall = {
       exhibits: [
         { id: "weak", no: 5, type: "DiagnosisLab", title: "力が入らないラボ", stampLabel: "脱力",
           how: "脱力の患者が次々やってくる。予算内で検査を選んで診断しよう。4人正解でスタンプ。", data: weaknessContent },
-        { id: "memory", no: 6, type: "MemoryMatch", title: "自己抗体 神経衰弱", stampLabel: "抗体",
+        { id: "epilepsy", no: 6, type: "Custom", kind: "grid", title: "てんかんと第一選択薬", stampLabel: "てんかん", how: "発作の様子と脳波から発作の型を選び、第一選択薬を決めよう。両方正解を通算4人でスタンプ。", cheatSheet: { review: "draft", sources: ["てんかん診療ガイドライン2018（日本神経学会）"], title: "抗てんかん薬の選び方", html: `<table><tr><th>焦点てんかん</th><td>カルバマゼピン、ラモトリギン、レベチラセタム（次いでゾニサミド、トピラマート）</td></tr><tr><th>全般てんかん</th><td>バルプロ酸（妊娠可能年齢の女性はラモトリギン、レベチラセタムなど）</td></tr><tr><th>欠神発作</th><td>エトスクシミド、バルプロ酸</td></tr><tr><th>注意</th><td>カルバマゼピンは欠神・ミオクロニー発作を悪化させうる。SJS（HLA-B*31:01）</td></tr></table><p>治療は単剤から。2剤の単剤治療で発作が止まらなければ難治てんかんとして専門施設（外科治療も）。</p>` }, data: epilepsyContent },
+        { id: "memory", no: 7, type: "MemoryMatch", title: "自己抗体 神経衰弱", stampLabel: "抗体",
           how: "自己抗体と病気のカードをペアにしよう。全部そろえるとスタンプ。", data: memoryContent },
-        { id: "versus", no: 7, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
+        { id: "versus", no: 8, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
           how: "ヒントがどちらの病気のものか左右で答えよう。6問中5問以上でスタンプ。", data: versusContent },
-        { id: "dementia", no: 8, type: "Custom", kind: "grid", title: "認知症を見分けろ", stampLabel: "認知症",
+        { id: "dementia", no: 9, type: "Custom", kind: "grid", title: "認知症を見分けろ", stampLabel: "認知症",
           how: "経過と症状から認知症の種類をマスで選び、対応を決めよう。治る認知症を見逃すな。両方正解を通算4人でスタンプ。",
           cheatSheet: { ...D, title: "認知症の見分け方",
             html: `<table><tr><th>Alzheimer型</th><td>近時記憶障害、物盗られ妄想、取り繕い。海馬の萎縮</td></tr><tr><th>Lewy小体型</th><td>幻視、変動、パーキンソニズム、レム睡眠行動異常症。MIBG低下</td></tr><tr><th>前頭側頭型</th><td>脱抑制、常同行動。若年</td></tr><tr><th>血管性</th><td>階段状、まだら、感情失禁</td></tr><tr><th>正常圧水頭症</th><td>歩行障害・認知障害・尿失禁。シャントで治る</td></tr></table><p>まず除く「治る認知症」：慢性硬膜下血腫、甲状腺機能低下症、ビタミンB₁₂欠乏、神経梅毒、うつ病、せん妄。</p>` },
@@ -77,7 +79,7 @@ export const hall: Hall = {
       ] },
     { id: "w-er", label: "神経ER", color: "tomato", labelText: "light", headline: "Time is brain",
       exhibits: [
-        { id: "er", no: 9, type: "Custom", kind: "scenario", title: "神経ER", stampLabel: "ER",
+        { id: "er", no: 10, type: "Custom", kind: "scenario", title: "神経ER", stampLabel: "ER",
           how: "急性期脳梗塞、てんかん重積、くも膜下出血。次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -97,5 +99,5 @@ export const hall: Hall = {
       { ...D, id: "cn1", name: "嗅神経（I）", rarity: 4, weight: 6, color: "#F3EEDF", text: "においを運ぶ。Kallmann症候群やParkinson病で早くから低下。" },
     ],
   },
-  stampOrder: ["localize", "vf", "gcs", "stroke", "weak", "memory", "versus", "dementia", "er"],
+  stampOrder: ["localize", "vf", "gcs", "stroke", "weak", "epilepsy", "memory", "versus", "dementia", "er"],
 };

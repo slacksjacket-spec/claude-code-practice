@@ -10,6 +10,7 @@ import { codeBlueContent } from "./content/codeBlue";
 import { chestLabContent } from "./content/chestLab";
 import { hfProfileContent } from "./content/hfProfile";
 import { bpContent } from "./content/bp";
+import { versusContent } from "./content/versus";
 
 const D = { review: "draft" as const };
 
@@ -17,7 +18,7 @@ export const hall: Hall = {
   id: "junkanki",
   no: 1,
   title: "循環器ホール",
-  catch: "波を読んで、音を聴いて、止まった心臓を動かす。展示をクリアしてスタンプを9つ集めよう。",
+  catch: "波を読んで、音を聴いて、止まった心臓を動かす。展示をクリアしてスタンプを10つ集めよう。",
   ticketNote: "心電図は毎回ちがう波形が出る。まちがいは収蔵庫へ",
   footerNote: "心電図・心音はすべて合成した模式です（実在の患者の記録ではありません）。",
 
@@ -113,7 +114,8 @@ export const hall: Hall = {
           cheatSheet: { ...D, sources: ["急性・慢性心不全診療ガイドライン"], title: "Nohria-Stevenson分類",
             html: `<table><tr><th>うっ血の所見</th><td>起座呼吸、頸静脈怒張、浮腫、湿性ラ音、体重増加</td></tr><tr><th>低灌流の所見</th><td>四肢冷感、脈圧の低下、傾眠、乏尿、低血圧</td></tr></table><table><tr><th>A warm & dry</th><td>代償されている</td></tr><tr><th>B warm & wet</th><td>利尿薬・血管拡張薬</td></tr><tr><th>L cold & dry</th><td>輸液を慎重に</td></tr><tr><th>C cold & wet</th><td>強心薬（補助循環）＋うっ血の治療</td></tr></table>` },
           data: hfProfileContent },
-        { id: "bp", no: 9, type: "Custom", kind: "grid", title: "血圧の分類", stampLabel: "血圧", how: "診察室血圧（と家庭血圧）から、高血圧の分類を選ぼう。通算4人正解でスタンプ。", cheatSheet: { review: "draft", sources: ["高血圧管理・治療ガイドライン2025（日本高血圧学会）"], title: "高血圧のきまり（2025年版）", html: `<table><tr><th>高血圧の基準</th><td>診察室 140/90以上、家庭 135/85以上（家庭血圧を優先）</td></tr><tr><th>降圧目標</th><td>年齢によらず 診察室130/80未満、家庭125/75未満（ADLが落ちた高齢者は個別に）</td></tr><tr><th>分類</th><td>収縮期と拡張期で区分が違えば高いほうをとる</td></tr><tr><th>白衣高血圧</th><td>診察室だけ高い</td></tr><tr><th>仮面高血圧</th><td>診察室は正常、家庭や早朝・夜間が高い</td></tr></table><p>二次性高血圧：原発性アルドステロン症（最多）、腎血管性、睡眠時無呼吸、褐色細胞腫、Cushing症候群など。若年発症・治療抵抗性・低K血症で疑う。</p>` }, data: bpContent },
+        { id: "versus", no: 9, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決", how: "ヒントがどちらの病気のものか左右で答えよう。6問中5問以上でスタンプ。", data: versusContent },
+        { id: "bp", no: 10, type: "Custom", kind: "grid", title: "血圧の分類", stampLabel: "血圧", how: "診察室血圧（と家庭血圧）から、高血圧の分類を選ぼう。通算4人正解でスタンプ。", cheatSheet: { review: "draft", sources: ["高血圧管理・治療ガイドライン2025（日本高血圧学会）"], title: "高血圧のきまり（2025年版）", html: `<table><tr><th>高血圧の基準</th><td>診察室 140/90以上、家庭 135/85以上（家庭血圧を優先）</td></tr><tr><th>降圧目標</th><td>年齢によらず 診察室130/80未満、家庭125/75未満（ADLが落ちた高齢者は個別に）</td></tr><tr><th>分類</th><td>収縮期と拡張期で区分が違えば高いほうをとる</td></tr><tr><th>白衣高血圧</th><td>診察室だけ高い</td></tr><tr><th>仮面高血圧</th><td>診察室は正常、家庭や早朝・夜間が高い</td></tr></table><p>二次性高血圧：原発性アルドステロン症（最多）、腎血管性、睡眠時無呼吸、褐色細胞腫、Cushing症候群など。若年発症・治療抵抗性・低K血症で疑う。</p>` }, data: bpContent },
       ],
     },
   ],
@@ -140,6 +142,6 @@ export const hall: Hall = {
     ],
   },
 
-  stampOrder: ["dojo", "calipers", "twelve", "axis", "sounds", "er", "chest", "hf", "bp"],
+  stampOrder: ["dojo", "calipers", "twelve", "axis", "sounds", "er", "chest", "hf", "versus", "bp"],
   renamedExhibits: { codeblue: "er" },
 };

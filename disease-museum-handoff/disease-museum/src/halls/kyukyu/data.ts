@@ -9,12 +9,13 @@ import { versusContent } from "./content/versus";
 import { triageContent } from "./content/triage";
 import { orderContent } from "./content/order";
 import { scenarioContent } from "./content/scenario";
+import { heatContent } from "./content/heat";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "kyukyu", no: 18, title: "救急・中毒ホール",
-  catch: "命を救う順番がある。見て、決めて、すぐ動こう。展示をクリアしてスタンプを8つ集めよう。",
+  catch: "命を救う順番がある。見て、決めて、すぐ動こう。展示をクリアしてスタンプを9つ集めよう。",
   ticketNote: "A・B・C・D・E。まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "救急・中毒ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -57,22 +58,23 @@ export const hall: Hall = {
           cheatSheet: { ...D, title: "ショックの4分類",
             html: `<table><tr><th>循環血液量減少性</th><td>出血・脱水。頸静脈は虚脱、皮膚は冷たい</td></tr><tr><th>心原性</th><td>心筋梗塞・不整脈。頸静脈怒張、肺うっ血</td></tr><tr><th>閉塞性</th><td>緊張性気胸・心タンポナーデ・肺塞栓。頸静脈怒張</td></tr><tr><th>血液分布異常性</th><td>敗血症・アナフィラキシー・神経原性。皮膚は温かい</td></tr></table><p>頸静脈と皮膚の温かさで、まず大きく分ける。</p>` },
           data: shockContent },
-        { id: "versus", no: 5, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
+        { id: "heat", no: 5, type: "Custom", kind: "grid", title: "熱中症の重症度", stampLabel: "熱中症", how: "症状と体温・意識から熱中症の重症度を選び、対応を決めよう。両方正解を通算4人でスタンプ。", cheatSheet: { review: "draft", sources: ["熱中症診療ガイドライン2024（日本救急医学会）"], title: "熱中症の重症度（2024年版）", html: `<table><tr><th>I度</th><td>めまい、立ちくらみ、大量の発汗、こむら返り。意識障害なし</td></tr><tr><th>II度</th><td>頭痛、嘔吐、倦怠感、虚脱感、集中力・判断力の低下（JCS 1以下）</td></tr><tr><th>III度</th><td>IV度に当てはまらない重症：中枢神経症状、肝・腎機能障害、血液凝固異常のいずれか</td></tr><tr><th>IV度</th><td>深部体温40.0℃以上かつGCS 8以下（2024年版で追加）</td></tr></table><p>qIV度：現場では表面体温40.0℃以上（または皮膚の明らかな熱感）かつGCS 8以下（JCS 100以上）。深部体温の測定は不要。</p>` }, data: heatContent },
+        { id: "versus", no: 6, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
           how: "ヒントがどちらの病気のものか左右で答えよう。6問中5問以上でスタンプ。", data: versusContent },
       ] },
     { id: "w-mass", label: "災害と蘇生", color: "sun", headline: "限られた手で、多くを救う",
       exhibits: [
-        { id: "triage", no: 6, type: "Custom", kind: "triage", title: "トリアージタッグを付けろ", stampLabel: "トリアージ",
+        { id: "triage", no: 7, type: "Custom", kind: "triage", title: "トリアージタッグを付けろ", stampLabel: "トリアージ",
           how: "多数傷病者の現場。1人ずつSTART法で色を付けよう。6人中5人以上で合格、通算2回合格でスタンプ。",
           cheatSheet: { ...D, title: "START法",
             html: `<ol><li>歩ける → 緑</li><li>気道を確保しても呼吸がない → 黒</li><li>呼吸数が30回/分以上、または10回/分未満 → 赤</li><li>橈骨動脈が触れない、または毛細血管再充満時間が2秒を超える → 赤</li><li>簡単な指示に従えない → 赤</li><li>それ以外 → 黄</li></ol>` },
           data: triageContent },
-        { id: "order", no: 7, type: "Custom", kind: "order", title: "順番に並べよ", stampLabel: "手順",
+        { id: "order", no: 8, type: "Custom", kind: "order", title: "順番に並べよ", stampLabel: "手順",
           how: "一次救命処置、外傷の初期診療、化学物質の除染。正しい順にタップしよう。ノーミスを通算3問でスタンプ。", data: orderContent },
       ] },
     { id: "w-er", label: "救急ER", color: "cobalt", labelText: "light", headline: "決断の連続",
       exhibits: [
-        { id: "er", no: 8, type: "Custom", kind: "scenario", title: "救急ER", stampLabel: "ER",
+        { id: "er", no: 9, type: "Custom", kind: "scenario", title: "救急ER", stampLabel: "ER",
           how: "多発外傷、熱中症、アセトアミノフェン中毒。次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -92,5 +94,5 @@ export const hall: Hall = {
       { ...D, id: "ecmo", name: "ECMO", rarity: 4, weight: 6, color: "#C8453B", text: "心臓と肺の代わり。最後の砦。" },
     ],
   },
-  stampOrder: ["tox", "memory", "fast", "shock", "versus", "triage", "order", "er"],
+  stampOrder: ["tox", "memory", "fast", "shock", "heat", "versus", "triage", "order", "er"],
 };
