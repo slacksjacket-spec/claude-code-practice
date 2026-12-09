@@ -9,12 +9,13 @@ import { abgContent } from "./content/abg";
 import { akiContent } from "./content/aki";
 import { versusContent } from "./content/versus";
 import { scenarioContent } from "./content/scenario";
+import { ckdContent } from "./content/ckd";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "jinzo", no: 5, title: "腎・泌尿器ホール",
-  catch: "尿を見て、ネフロンをたどって、塩と水をあやつる。展示をクリアしてスタンプを8つ集めよう。",
+  catch: "尿を見て、ネフロンをたどって、塩と水をあやつる。展示をクリアしてスタンプを9つ集めよう。",
   ticketNote: "顕微鏡の中から、手がかりを探そう。まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "腎・泌尿器ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -73,12 +74,13 @@ export const hall: Hall = {
       exhibits: [
         { id: "aki", no: 6, type: "Custom", kind: "grid", title: "急性腎障害の3分類", stampLabel: "AKI",
           how: "所見から、腎前性・腎性・腎後性のどれかを選び、最初の対応を決めよう。両方正解を通算4人でスタンプ。", data: akiContent },
-        { id: "versus", no: 7, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
+        { id: "ckd", no: 7, type: "Custom", kind: "grid", title: "CKDヒートマップ", stampLabel: "CKD", how: "eGFRと蛋白尿の区分から重症度の色を選び、紹介の要否を決めよう。両方正解を通算4人でスタンプ。", cheatSheet: { review: "draft", sources: ["CKD診療ガイド2024（日本腎臓学会）"], title: "CKDの重症度分類", html: `<table><tr><th>G1</th><td>eGFR 90以上</td></tr><tr><th>G2</th><td>60〜89</td></tr><tr><th>G3a</th><td>45〜59</td></tr><tr><th>G3b</th><td>30〜44</td></tr><tr><th>G4</th><td>15〜29</td></tr><tr><th>G5</th><td>15未満</td></tr></table><table><tr><th>A1</th><td>尿アルブミン/Cr比 30未満（尿蛋白/Cr比 0.15未満）</td></tr><tr><th>A2</th><td>30〜299（0.15〜0.49）</td></tr><tr><th>A3</th><td>300以上（0.50以上）</td></tr></table><p>CKD：腎障害（特に蛋白尿）か eGFR 60未満が3か月以上続く。糖尿病は尿アルブミン、それ以外は尿蛋白で区分。色は緑→黄→オレンジ→赤の順にリスクが高い。</p>` }, data: ckdContent },
+        { id: "versus", no: 8, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
           how: "ヒントがどちらの病気のものか左右で答えよう。6問中5問以上でスタンプ。", data: versusContent },
       ] },
     { id: "w-er", label: "腎・泌尿器ER", color: "tomato", labelText: "light", headline: "止まった流れを動かす",
       exhibits: [
-        { id: "er", no: 8, type: "Custom", kind: "scenario", title: "腎・泌尿器ER", stampLabel: "ER",
+        { id: "er", no: 9, type: "Custom", kind: "scenario", title: "腎・泌尿器ER", stampLabel: "ER",
           how: "高K血症、閉塞性腎盂腎炎、急性尿閉。次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -98,5 +100,5 @@ export const hall: Hall = {
       { ...D, id: "struvite", name: "リン酸マグネシウムアンモニウム結晶", rarity: 4, weight: 6, color: "#B9E2F2", text: "棺のふた形。ウレアーゼ産生菌（プロテウス）の感染で、サンゴ状結石をつくる。" },
     ],
   },
-  stampOrder: ["sediment", "glom", "nephron", "na", "abg", "aki", "versus", "er"],
+  stampOrder: ["sediment", "glom", "nephron", "na", "abg", "aki", "ckd", "versus", "er"],
 };

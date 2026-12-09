@@ -28,5 +28,17 @@ export const versusContent: ExhibitOf<"VersusQuiz">["data"] = {
         { text: "潰瘍性大腸炎を合併することがある", side: "a" },
         { text: "側頭動脈の生検で巨細胞", side: "b" },
       ] },
+    { ...M, id: "bruton-digeorge", title: "X連鎖無γグロブリン血症 vs DiGeorge症候群",
+      a: { name: "X連鎖無γグロブリン血症", color: "cobalt", traits: ["B細胞がない", "男児", "細菌感染"] },
+      b: { name: "DiGeorge症候群", color: "pink", traits: ["胸腺低形成", "T細胞の減少", "低Ca血症"] },
+      clues: [
+        { text: "生後半年ごろから肺炎や中耳炎をくり返す", side: "a" },
+        { text: "BTK遺伝子の変異", side: "a" },
+        { text: "22q11.2の欠失", side: "b" },
+        { text: "新生児期のテタニー（副甲状腺の低形成）", side: "b" },
+        { text: "免疫グロブリンの定期補充で治療", side: "a" },
+        { text: "円錐動脈幹の心奇形（Fallot四徴症など）", side: "b" },
+        { text: "扁桃やリンパ節がとても小さい", side: "a" },
+      ] },
   ],
 };

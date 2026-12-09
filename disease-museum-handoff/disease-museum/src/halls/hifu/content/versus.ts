@@ -28,5 +28,17 @@ export const versusContent: ExhibitOf<"VersusQuiz">["data"] = {
         { text: "爪の点状のくぼみと関節炎", side: "a" },
         { text: "TARCが重症度の目安", side: "b" },
       ] },
+    { ...M, id: "tinea-scabies", title: "白癬 vs 疥癬",
+      a: { name: "白癬", color: "sun", traits: ["真菌", "KOH直接鏡検", "環状の紅斑"] },
+      b: { name: "疥癬", color: "tomato", traits: ["ヒゼンダニ", "夜のかゆみ", "施設で集団発生"] },
+      clues: [
+        { text: "足の指の間がむけてかゆい", side: "a" },
+        { text: "指の間や陰部に線状の皮疹（疥癬トンネル）", side: "b" },
+        { text: "KOH直接鏡検で菌糸", side: "a" },
+        { text: "夜に強くなるかゆみ、同居の家族も", side: "b" },
+        { text: "縁が赤く中心が治っていく環状の皮疹", side: "a" },
+        { text: "イベルメクチン内服やフェノトリン外用", side: "b" },
+        { text: "ステロイドを塗ると悪化して境界がぼやける", side: "a" },
+      ] },
   ],
 };

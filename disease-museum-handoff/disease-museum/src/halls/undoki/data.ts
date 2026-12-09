@@ -9,12 +9,13 @@ import { fractureContent } from "./content/fracture";
 import { orderContent } from "./content/order";
 import { memoryContent } from "./content/memory";
 import { scenarioContent } from "./content/scenario";
+import { osteoContent } from "./content/osteoporosis";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "undoki", no: 17, title: "運動器ホール",
-  catch: "骨と関節と神経。どこが痛み、どこがしびれるかで場所を当てよう。展示をクリアしてスタンプを8つ集めよう。",
+  catch: "骨と関節と神経。どこが痛み、どこがしびれるかで場所を当てよう。展示をクリアしてスタンプを9つ集めよう。",
   ticketNote: "しびれの地図で、神経の場所がわかる。まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "運動器ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -60,14 +61,15 @@ export const hall: Hall = {
       exhibits: [
         { id: "fracture", no: 5, type: "Custom", kind: "reveal", title: "骨折の影絵当て", stampLabel: "骨折",
           how: "ぼやけたX線の模式図が少しずつくっきりする。わかった瞬間に骨折の名前を答えよう。一発正解を通算4枚でスタンプ。", data: fractureContent },
-        { id: "order", no: 6, type: "Custom", kind: "order", title: "順番に並べよ", stampLabel: "順番",
+        { id: "osteo", no: 6, type: "Custom", kind: "criteria", title: "骨粗鬆症の診断基準", stampLabel: "骨粗鬆症", how: "所見の中から診断基準に使うものを全部チェックし、診断しよう。両方正解を通算3回でスタンプ。", cheatSheet: { review: "draft", sources: ["原発性骨粗鬆症の診断基準（2012年度改訂版）"], title: "原発性骨粗鬆症の診断基準", html: `<p>続発性骨粗鬆症やほかの病気を除いたうえで：</p><table><tr><th>脆弱性骨折あり</th><td>椎体骨折か大腿骨近位部骨折 → 骨密度にかかわらず骨粗鬆症<br>そのほかの脆弱性骨折 → 骨密度がYAMの80%未満で骨粗鬆症</td></tr><tr><th>脆弱性骨折なし</th><td>骨密度がYAMの70%以下、または−2.5SD以下</td></tr></table><p>脆弱性骨折：立った高さからの転倒など軽い外力で起こる骨折。治療はビスホスホネート、デノスマブ、SERM、PTH製剤など。</p>` }, data: osteoContent },
+        { id: "order", no: 7, type: "Custom", kind: "order", title: "順番に並べよ", stampLabel: "順番",
           how: "骨折の治り方、子どもの股関節の病気の年齢、五十肩の経過。正しい順にタップしよう。ノーミスを通算3問でスタンプ。", data: orderContent },
-        { id: "memory", no: 7, type: "MemoryMatch", title: "骨と関節 神経衰弱", stampLabel: "骨の病気",
+        { id: "memory", no: 8, type: "MemoryMatch", title: "骨と関節 神経衰弱", stampLabel: "骨の病気",
           how: "病気と、その特徴のカードをペアにしよう。全部そろえるとスタンプ。", data: memoryContent },
       ] },
     { id: "w-er", label: "運動器ER", color: "tomato", labelText: "light", headline: "手足を守る時間",
       exhibits: [
-        { id: "er", no: 8, type: "Custom", kind: "scenario", title: "運動器ER", stampLabel: "ER",
+        { id: "er", no: 9, type: "Custom", kind: "scenario", title: "運動器ER", stampLabel: "ER",
           how: "コンパートメント症候群、開放骨折、化膿性股関節炎。次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -87,5 +89,5 @@ export const hall: Hall = {
       { ...D, id: "hyoid", name: "舌骨", rarity: 4, weight: 6, color: "#22C1A0", text: "ほかの骨とつながらない、ひとりぼっちの骨。" },
     ],
   },
-  stampOrder: ["root", "nerve", "back", "versus", "fracture", "order", "memory", "er"],
+  stampOrder: ["root", "nerve", "back", "versus", "fracture", "osteo", "order", "memory", "er"],
 };

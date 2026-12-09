@@ -28,5 +28,17 @@ export const versusContent: ExhibitOf<"VersusQuiz">["data"] = {
         { text: "穿刺や切開で膿を出す", side: "a" },
         { text: "いつでも気道確保できる準備をして観察", side: "b" },
       ] },
+    { ...M, id: "ar-sinusitis", title: "アレルギー性鼻炎 vs 急性副鼻腔炎",
+      a: { name: "アレルギー性鼻炎", color: "mint", traits: ["くしゃみ", "水っぽい鼻水", "鼻閉"] },
+      b: { name: "急性副鼻腔炎", color: "sun", traits: ["膿性鼻漏", "頬や額の痛み", "かぜのあと"] },
+      clues: [
+        { text: "発作性のくしゃみと水のような鼻水", side: "a" },
+        { text: "黄色い粘り気のある鼻水と頬の痛み", side: "b" },
+        { text: "鼻汁の好酸球が多い", side: "a" },
+        { text: "CTで上顎洞に液体", side: "b" },
+        { text: "抗原の回避と、鼻噴霧用ステロイド・抗ヒスタミン薬", side: "a" },
+        { text: "重ければアモキシシリン", side: "b" },
+        { text: "スギ花粉の時期に毎年", side: "a" },
+      ] },
   ],
 };

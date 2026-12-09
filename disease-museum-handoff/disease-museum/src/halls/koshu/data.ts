@@ -11,12 +11,13 @@ import { lawContent } from "./content/law";
 import { insuranceContent } from "./content/insurance";
 import { face } from "../../engine/face";
 import { scenarioContent } from "./content/scenario";
+import { vitalContent } from "./content/vital";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "koshu", no: 20, title: "公衆衛生ホール",
-  catch: "1人ではなく、集団を診る。表とカットオフで考えよう。展示をクリアしてスタンプを10つ集めよう。",
+  catch: "1人ではなく、集団を診る。表とカットオフで考えよう。展示をクリアしてスタンプを11つ集めよう。",
   ticketNote: "a・b・c・dの4つのマスに、答えがある。まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "公衆衛生ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -84,10 +85,11 @@ export const hall: Hall = {
           cheatSheet: { ...D, title: "医療保険と介護保険",
             html: `<table><tr><th>被用者保険</th><td>会社員・公務員とその家族（協会けんぽ、健保組合、共済）</td></tr><tr><th>国民健康保険</th><td>自営業・無職など。都道府県と市町村</td></tr><tr><th>後期高齢者医療制度</th><td>75歳以上の全員。広域連合</td></tr></table><p>窓口負担：就学前2割、〜69歳3割、70〜74歳2割、75歳以上1割（所得により2〜3割）。高額療養費制度で上限あり。</p><table><tr><th>介護保険</th><td>保険者は市町村。第1号＝65歳以上、第2号＝40〜64歳（特定疾病のみ）。原則1割負担</td></tr><tr><th>要介護認定</th><td>市町村に申請 → 認定調査と主治医意見書 → 介護認定審査会。要支援1・2、要介護1〜5</td></tr></table>` },
           data: insuranceContent },
+        { id: "vital", no: 10, type: "Custom", kind: "grid", title: "統計の分母はどれ？", stampLabel: "人口動態", how: "人口動態統計の指標を見て、分母が何かを選ぼう。通算4つ正解でスタンプ。", cheatSheet: { review: "draft", sources: ["厚生労働省 厚生労働統計に用いる主な比率及び用語の解説"], title: "母子保健の指標", html: `<table><tr><th>乳児死亡</th><td>生後1年未満。出生千対</td></tr><tr><th>新生児死亡</th><td>生後4週未満。出生千対</td></tr><tr><th>早期新生児死亡</th><td>生後1週未満。出生千対</td></tr><tr><th>死産</th><td>妊娠満12週以後の死児の出産。出産千対</td></tr><tr><th>周産期死亡</th><td>妊娠満22週以後の死産＋早期新生児死亡。出生＋妊娠満22週以後の死産の千対</td></tr><tr><th>妊産婦死亡</th><td>妊娠中〜妊娠終了後42日未満。出産10万対</td></tr></table><p>毎年変わる数値（出生数、死因順位など）は「公衆衛生 数値ドリル」で。</p>` }, data: vitalContent },
       ] },
     { id: "w-field", label: "公衆衛生の現場", color: "tomato", labelText: "light", headline: "届け出て、広げない",
       exhibits: [
-        { id: "field", no: 10, type: "Custom", kind: "scenario", title: "公衆衛生の現場", stampLabel: "現場",
+        { id: "field", no: 11, type: "Custom", kind: "scenario", title: "公衆衛生の現場", stampLabel: "現場",
           how: "食中毒の集団発生、結核患者の発生、職場の熱中症。次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -107,5 +109,5 @@ export const hall: Hall = {
       { ...D, id: "pump", name: "ブロード街のポンプ", rarity: 4, weight: 6, color: "#C8A27A", text: "John Snowがコレラの地図から止めた井戸。疫学のはじまり。" },
     ],
   },
-  stampOrder: ["cutoff", "versus", "epi", "design", "memory", "prevention", "occupational", "law", "insurance", "field"],
+  stampOrder: ["cutoff", "versus", "epi", "design", "memory", "prevention", "occupational", "law", "insurance", "vital", "field"],
 };
