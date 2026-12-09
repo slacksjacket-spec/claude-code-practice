@@ -13,12 +13,13 @@ import { face } from "../../engine/face";
 import { scenarioContent } from "./content/scenario";
 import { vitalContent } from "./content/vital";
 import { deathContent } from "./content/death";
+import { reportContent } from "./content/report";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "koshu", no: 20, title: "公衆衛生ホール",
-  catch: "1人ではなく、集団を診る。表とカットオフで考えよう。展示をクリアしてスタンプを12つ集めよう。",
+  catch: "1人ではなく、集団を診る。表とカットオフで考えよう。展示をクリアしてスタンプを13つ集めよう。",
   ticketNote: "a・b・c・dの4つのマスに、答えがある。まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "公衆衛生ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -82,16 +83,17 @@ export const hall: Hall = {
         { id: "law", no: 8, type: "Custom", kind: "grid", title: "どの法律？", stampLabel: "法律",
           how: "医師の義務、病院のきまり、届出、健診。どの法律のきまりかをマスで選ぼう。通算4つ正解でスタンプ。", data: lawContent },
         { id: "death", no: 9, type: "Custom", kind: "grid", title: "死亡診断書か死体検案書か", stampLabel: "死亡診断", how: "亡くなった状況を読んで、書く書類と警察署への届出を決めよう。両方正解を通算4人でスタンプ。", cheatSheet: { review: "draft", sources: ["厚生労働省 死亡診断書（死体検案書）記入マニュアル 令和8年度版"], title: "死亡診断書と死体検案書", html: `<table><tr><th>死亡診断書</th><td>診療管理下の患者が、生前に診療していた傷病に関連して死亡したとき</td></tr><tr><th>死体検案書</th><td>それ以外（診療していない人、外因死など）</td></tr><tr><th>24時間ルール</th><td>最終診察から24時間以内の関連死なら、死亡後に診察しなくても死亡診断書を書ける（医師法20条ただし書）。24時間を過ぎても、死亡後に診察して関連死と判定できれば死亡診断書</td></tr><tr><th>異状死</th><td>書類によらず、検案して異状を認めたら24時間以内に所轄警察署へ（医師法21条）</td></tr></table><p>死亡届は届出義務者（親族など）が7日以内に市区町村へ。死産（妊娠12週以後）は死産証書・死胎検案書。</p>` }, data: deathContent },
-        { id: "insurance", no: 10, type: "AlgorithmBoard", title: "窓口負担すごろく", stampLabel: "医療保険",
+        { id: "report", no: 10, type: "Custom", kind: "grid", title: "誰がどこへ届け出る？", stampLabel: "届出", how: "出来事を読んで、届け先と届け出る人を選ぼう。両方正解を通算5つでスタンプ。", cheatSheet: { review: "draft", sources: ["e-Gov法令検索"], title: "届出の早見表", html: `<table><tr><th>妊娠</th><td>本人→市町村長（速やかに）。母子健康手帳</td></tr><tr><th>出生</th><td>父母など→市町村（14日以内）。医師は出生証明書</td></tr><tr><th>2,500g未満</th><td>保護者→市町村（速やかに）</td></tr><tr><th>死亡</th><td>同居の親族など→市町村（7日以内）。死亡診断書か検案書を添える</td></tr><tr><th>人工妊娠中絶</th><td>指定医師→都道府県知事（翌月10日まで）</td></tr><tr><th>食中毒</th><td>医師→最寄りの保健所長（直ちに）</td></tr><tr><th>感染症</th><td>医師→保健所長経由で都道府県知事（一〜四類は直ちに）</td></tr><tr><th>異状死</th><td>医師→所轄警察署（24時間以内）</td></tr></table>` }, data: reportContent },
+        { id: "insurance", no: 11, type: "AlgorithmBoard", title: "窓口負担すごろく", stampLabel: "医療保険",
           how: "年齢と所得から、窓口で払う割合を決めよう。まちがえるとコマが戻る。4人ゴールでスタンプ。",
           cheatSheet: { ...D, title: "医療保険と介護保険",
             html: `<table><tr><th>被用者保険</th><td>会社員・公務員とその家族（協会けんぽ、健保組合、共済）</td></tr><tr><th>国民健康保険</th><td>自営業・無職など。都道府県と市町村</td></tr><tr><th>後期高齢者医療制度</th><td>75歳以上の全員。広域連合</td></tr></table><p>窓口負担：就学前2割、〜69歳3割、70〜74歳2割、75歳以上1割（所得により2〜3割）。高額療養費制度で上限あり。</p><table><tr><th>介護保険</th><td>保険者は市町村。第1号＝65歳以上、第2号＝40〜64歳（特定疾病のみ）。原則1割負担</td></tr><tr><th>要介護認定</th><td>市町村に申請 → 認定調査と主治医意見書 → 介護認定審査会。要支援1・2、要介護1〜5</td></tr></table>` },
           data: insuranceContent },
-        { id: "vital", no: 11, type: "Custom", kind: "grid", title: "統計の分母はどれ？", stampLabel: "人口動態", how: "人口動態統計の指標を見て、分母が何かを選ぼう。通算4つ正解でスタンプ。", cheatSheet: { review: "draft", sources: ["厚生労働省 厚生労働統計に用いる主な比率及び用語の解説"], title: "母子保健の指標", html: `<table><tr><th>乳児死亡</th><td>生後1年未満。出生千対</td></tr><tr><th>新生児死亡</th><td>生後4週未満。出生千対</td></tr><tr><th>早期新生児死亡</th><td>生後1週未満。出生千対</td></tr><tr><th>死産</th><td>妊娠満12週以後の死児の出産。出産千対</td></tr><tr><th>周産期死亡</th><td>妊娠満22週以後の死産＋早期新生児死亡。出生＋妊娠満22週以後の死産の千対</td></tr><tr><th>妊産婦死亡</th><td>妊娠中〜妊娠終了後42日未満。出産10万対</td></tr></table><p>毎年変わる数値（出生数、死因順位など）は「公衆衛生 数値ドリル」で。</p>` }, data: vitalContent },
+        { id: "vital", no: 12, type: "Custom", kind: "grid", title: "統計の分母はどれ？", stampLabel: "人口動態", how: "人口動態統計の指標を見て、分母が何かを選ぼう。通算4つ正解でスタンプ。", cheatSheet: { review: "draft", sources: ["厚生労働省 厚生労働統計に用いる主な比率及び用語の解説"], title: "母子保健の指標", html: `<table><tr><th>乳児死亡</th><td>生後1年未満。出生千対</td></tr><tr><th>新生児死亡</th><td>生後4週未満。出生千対</td></tr><tr><th>早期新生児死亡</th><td>生後1週未満。出生千対</td></tr><tr><th>死産</th><td>妊娠満12週以後の死児の出産。出産千対</td></tr><tr><th>周産期死亡</th><td>妊娠満22週以後の死産＋早期新生児死亡。出生＋妊娠満22週以後の死産の千対</td></tr><tr><th>妊産婦死亡</th><td>妊娠中〜妊娠終了後42日未満。出産10万対</td></tr></table><p>毎年変わる数値（出生数、死因順位など）は「公衆衛生 数値ドリル」で。</p>` }, data: vitalContent },
       ] },
     { id: "w-field", label: "公衆衛生の現場", color: "tomato", labelText: "light", headline: "届け出て、広げない",
       exhibits: [
-        { id: "field", no: 12, type: "Custom", kind: "scenario", title: "公衆衛生の現場", stampLabel: "現場",
+        { id: "field", no: 13, type: "Custom", kind: "scenario", title: "公衆衛生の現場", stampLabel: "現場",
           how: "食中毒の集団発生、結核患者の発生、職場の熱中症。次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -111,5 +113,5 @@ export const hall: Hall = {
       { ...D, id: "pump", name: "ブロード街のポンプ", rarity: 4, weight: 6, color: "#C8A27A", text: "John Snowがコレラの地図から止めた井戸。疫学のはじまり。" },
     ],
   },
-  stampOrder: ["cutoff", "versus", "epi", "design", "memory", "prevention", "occupational", "law", "death", "insurance", "vital", "field"],
+  stampOrder: ["cutoff", "versus", "epi", "design", "memory", "prevention", "occupational", "law", "death", "report", "insurance", "vital", "field"],
 };

@@ -11,12 +11,13 @@ import { versusContent } from "./content/versus";
 import { dementiaContent } from "./content/dementia";
 import { scenarioContent } from "./content/scenario";
 import { epilepsyContent } from "./content/epilepsy";
+import { brainDeathContent } from "./content/brainDeath";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "shinkei", no: 8, title: "神経ホール",
-  catch: "症状から、病変の場所を当てる。局在診断の探偵になろう。展示をクリアしてスタンプを10つ集めよう。",
+  catch: "症状から、病変の場所を当てる。局在診断の探偵になろう。展示をクリアしてスタンプを11つ集めよう。",
   ticketNote: "どこが壊れると、何が起こる？ まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "神経ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -76,10 +77,11 @@ export const hall: Hall = {
           cheatSheet: { ...D, title: "認知症の見分け方",
             html: `<table><tr><th>Alzheimer型</th><td>近時記憶障害、物盗られ妄想、取り繕い。海馬の萎縮</td></tr><tr><th>Lewy小体型</th><td>幻視、変動、パーキンソニズム、レム睡眠行動異常症。MIBG低下</td></tr><tr><th>前頭側頭型</th><td>脱抑制、常同行動。若年</td></tr><tr><th>血管性</th><td>階段状、まだら、感情失禁</td></tr><tr><th>正常圧水頭症</th><td>歩行障害・認知障害・尿失禁。シャントで治る</td></tr></table><p>まず除く「治る認知症」：慢性硬膜下血腫、甲状腺機能低下症、ビタミンB₁₂欠乏、神経梅毒、うつ病、せん妄。</p>` },
           data: dementiaContent },
+        { id: "braindeath", no: 10, type: "Custom", kind: "criteria", title: "法的脳死判定", stampLabel: "脳死判定", how: "所見から法的脳死判定の項目に当たるものを全部チェックし、判定を進めてよいか判断しよう。両方正解を通算3回でスタンプ。", cheatSheet: { review: "draft", sources: ["臓器の移植に関する法律施行規則 第2条"], title: "法的脳死判定", html: `<table><tr><th>前提</th><td>器質的脳障害で深昏睡と無呼吸。原疾患が確実で、できる治療をしても回復の見込みがない</td></tr><tr><th>除外</th><td>生後12週未満、急性薬物中毒、深部体温32℃未満（6歳未満は35℃未満）、代謝・内分泌障害</td></tr><tr><th>項目</th><td>①深昏睡（JCS 300、GCS 3）②瞳孔固定・左右4 mm以上 ③脳幹反射の消失（対光・角膜・毛様脊髄・眼球頭・前庭・咽頭・咳）④平坦脳波 ⑤自発呼吸の消失（無呼吸テストは最後）</td></tr><tr><th>2回目</th><td>6時間以上あけて再確認（6歳未満は24時間以上）</td></tr><tr><th>判定しない</th><td>自発運動、除脳硬直、除皮質硬直、けいれん</td></tr></table><p>判定は移植に関わらない2人以上の医師。本人が拒否を表示していなければ、家族の書面承諾で判定・提供できる（15歳未満も）。脊髄反射は残ってよい。</p>` }, data: brainDeathContent },
       ] },
     { id: "w-er", label: "神経ER", color: "tomato", labelText: "light", headline: "Time is brain",
       exhibits: [
-        { id: "er", no: 10, type: "Custom", kind: "scenario", title: "神経ER", stampLabel: "ER",
+        { id: "er", no: 11, type: "Custom", kind: "scenario", title: "神経ER", stampLabel: "ER",
           how: "急性期脳梗塞、てんかん重積、くも膜下出血。次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -99,5 +101,5 @@ export const hall: Hall = {
       { ...D, id: "cn1", name: "嗅神経（I）", rarity: 4, weight: 6, color: "#F3EEDF", text: "においを運ぶ。Kallmann症候群やParkinson病で早くから低下。" },
     ],
   },
-  stampOrder: ["localize", "vf", "gcs", "stroke", "weak", "epilepsy", "memory", "versus", "dementia", "er"],
+  stampOrder: ["localize", "vf", "gcs", "stroke", "weak", "epilepsy", "memory", "versus", "dementia", "braindeath", "er"],
 };
