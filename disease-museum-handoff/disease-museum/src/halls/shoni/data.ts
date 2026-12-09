@@ -10,12 +10,13 @@ import { memoryContent } from "./content/memory";
 import { versusContent } from "./content/versus";
 import { scenarioContent } from "./content/scenario";
 import { vaccineContent } from "./content/vaccine";
+import { vaccineLawContent } from "./content/vaccineLaw";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "shoni", no: 12, title: "小児ホール",
-  catch: "子どもは小さな大人じゃない。曲線と熱型と月齢で考えよう。展示をクリアしてスタンプを9つ集めよう。",
+  catch: "子どもは小さな大人じゃない。曲線と熱型と月齢で考えよう。展示をクリアしてスタンプを10つ集めよう。",
   ticketNote: "成長曲線に点を打つのが、最初の検査。まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "小児ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -72,14 +73,15 @@ export const hall: Hall = {
             html: `<table><tr><th>左右短絡（肺血流が増える）</th><td>心室中隔欠損（最多）、心房中隔欠損（II音の固定性分裂）、動脈管開存（連続性雑音）。放置するとEisenmenger症候群</td></tr><tr><th>チアノーゼ・肺血流が減る</th><td>Fallot四徴症（無酸素発作、木靴形の心臓）</td></tr><tr><th>チアノーゼ・肺血流が増える</th><td>完全大血管転位（卵形の心臓）、総肺静脈還流異常</td></tr><tr><th>狭窄</th><td>大動脈縮窄（上下肢の血圧差）、肺動脈弁狭窄</td></tr></table><p>動脈管に頼る心疾患にはプロスタグランジンE₁、早産児の動脈管開存にはインドメタシン。</p>` },
           data: chdContent },
         { id: "vaccine", no: 6, type: "Custom", kind: "grid", title: "ワクチンの間隔", stampLabel: "予防接種", how: "最初に打ったワクチンの種類を選び、次のワクチンまでの間隔を決めよう。両方正解を通算4人でスタンプ。", cheatSheet: { review: "draft", sources: ["厚生労働省 ワクチンの接種間隔の規定変更（2020年10月）"], title: "予防接種のきまり", html: `<table><tr><th>注射生ワクチン</th><td>BCG、MR（麻しん風しん）、水痘、おたふくかぜ、黄熱</td></tr><tr><th>経口生ワクチン</th><td>ロタウイルス</td></tr><tr><th>不活化ワクチン</th><td>Hib、肺炎球菌、B型肝炎、五種混合（DPT-IPV-Hib）、日本脳炎、HPV、インフルエンザ</td></tr></table><p>間隔：注射生ワクチンどうしだけ27日以上あける。それ以外の組み合わせは制限なし。同時接種はできる。</p><p>生ワクチンは妊婦と、細胞性免疫が落ちている人（高用量ステロイドなど）には打たない。ガンマグロブリン投与後はMR・水痘を数か月あける。</p>` }, data: vaccineContent },
-        { id: "memory", no: 7, type: "MemoryMatch", title: "染色体 神経衰弱", stampLabel: "染色体",
+        { id: "vaclaw", no: 7, type: "Custom", kind: "grid", title: "予防接種法のA類・B類", stampLabel: "A類B類", how: "ワクチンと受ける人を見て、A類・B類・任意接種のどれか、努力義務があるかを選ぼう。両方正解を通算5つでスタンプ。", cheatSheet: { review: "draft", sources: ["予防接種法 第2・8・9条、予防接種法施行令 第1〜3条"], title: "予防接種法の区分", html: `<table><tr><th>A類</th><td>ジフテリア、百日せき、ポリオ、麻しん、風しん、日本脳炎、破傷風、結核（BCG）、Hib、小児の肺炎球菌、HPV、水痘、B型肝炎、ロタ、RSウイルス（妊娠28〜37週）、痘そう</td></tr><tr><th>B類</th><td>インフルエンザ、高齢者の肺炎球菌、新型コロナ、帯状疱疹（いずれも65歳など）</td></tr><tr><th>違い</th><td>A類：集団予防。市町村長の勧奨と、本人・保護者の努力義務あり／B類：個人の重症化予防。勧奨も努力義務もない</td></tr><tr><th>任意接種</th><td>おたふくかぜ、A型肝炎、髄膜炎菌、狂犬病など</td></tr></table><p>定期接種の実施主体は市町村長。健康被害は予防接種法で救済（任意接種はPMDAの制度）。</p>` }, data: vaccineLawContent },
+        { id: "memory", no: 8, type: "MemoryMatch", title: "染色体 神経衰弱", stampLabel: "染色体",
           how: "染色体の異常と、特徴のカードをペアにしよう。全部そろえるとスタンプ。", data: memoryContent },
       ] },
     { id: "w-er", label: "小児ER", color: "cobalt", labelText: "light", headline: "泣き方にもサインがある",
       exhibits: [
-        { id: "versus", no: 8, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
+        { id: "versus", no: 9, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
           how: "ヒントがどちらの病気のものか左右で答えよう。6問中5問以上でスタンプ。", data: versusContent },
-        { id: "er", no: 9, type: "Custom", kind: "scenario", title: "小児ER", stampLabel: "ER",
+        { id: "er", no: 10, type: "Custom", kind: "scenario", title: "小児ER", stampLabel: "ER",
           how: "腸重積、乳児の気道異物、胃腸炎の脱水。次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -99,5 +101,5 @@ export const hall: Hall = {
       { ...D, id: "hpv", name: "HPVワクチン", rarity: 4, weight: 6, color: "#F3EEDF", text: "子宮頸癌を防ぐ。小学6年〜高校1年相当。" },
     ],
   },
-  stampOrder: ["growth", "milestone", "fever", "criteria", "chd", "vaccine", "memory", "versus", "er"],
+  stampOrder: ["growth", "milestone", "fever", "criteria", "chd", "vaccine", "vaclaw", "memory", "versus", "er"],
 };

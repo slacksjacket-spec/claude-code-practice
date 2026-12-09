@@ -9,7 +9,7 @@ export interface HallEntry {
 }
 
 export const HALLS: HallEntry[] = [
-  { id: "koshu", no: 20, title: "公衆衛生ホール", catch: "表とカットオフで、集団の健康を考える。", stamps: 15 },
+  { id: "koshu", no: 20, title: "公衆衛生ホール", catch: "表とカットオフで、集団の健康を考える。", stamps: 16 },
   { id: "masui", no: 19, title: "麻酔・輸液ホール", catch: "水と塩を計算し、気道を守り、波形で見張る。", stamps: 9 },
   { id: "kyukyu", no: 18, title: "救急・中毒ホール", catch: "見抜いて、色を付けて、命をつなぐ順番を守る。", stamps: 9 },
   { id: "undoki", no: 17, title: "運動器ホール", catch: "しびれの地図で神経を追い、骨の影を読む。", stamps: 9 },
@@ -17,7 +17,7 @@ export const HALLS: HallEntry[] = [
   { id: "ganka", no: 15, title: "眼ホール", catch: "のぞいて、照らして、瞳と眼底に聞く。", stamps: 8 },
   { id: "hifu", no: 14, title: "皮膚ホール", catch: "形と色と深さを読んで、皮膚の向こうを見る。", stamps: 8 },
   { id: "seishin", no: 13, title: "精神ホール", catch: "言葉に耳をすまし、体の病気を見逃さない。", stamps: 9 },
-  { id: "shoni", no: 12, title: "小児ホール", catch: "曲線と熱型と月齢で、子どもを診る。", stamps: 9 },
+  { id: "shoni", no: 12, title: "小児ホール", catch: "曲線と熱型と月齢で、子どもを診る。", stamps: 10 },
   { id: "sanfujinka", no: 11, title: "産科・婦人科ホール", catch: "波形を読み、2つの命を同時に見守る。", stamps: 10 },
   { id: "kansen", no: 10, title: "感染症ホール", catch: "菌を見て、薬を選んで、広げない。", stamps: 10 },
   { id: "meneki", no: 9, title: "免疫・膠原病ホール", catch: "光る核を読み、関節と血管の暴走を止める。", stamps: 9 },
