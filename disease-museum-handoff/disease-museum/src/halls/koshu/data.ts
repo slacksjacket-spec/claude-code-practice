@@ -16,12 +16,13 @@ import { deathContent } from "./content/death";
 import { reportContent } from "./content/report";
 import { cancerScreenContent } from "./content/cancerScreen";
 import { metaboContent } from "./content/metabo";
+import { kaigoContent } from "./content/kaigo";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "koshu", no: 20, title: "公衆衛生ホール",
-  catch: "1人ではなく、集団を診る。表とカットオフで考えよう。展示をクリアしてスタンプを15つ集めよう。",
+  catch: "1人ではなく、集団を診る。表とカットオフで考えよう。展示をクリアしてスタンプを16つ集めよう。",
   ticketNote: "a・b・c・dの4つのマスに、答えがある。まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "公衆衛生ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -93,11 +94,12 @@ export const hall: Hall = {
           cheatSheet: { ...D, title: "医療保険と介護保険",
             html: `<table><tr><th>被用者保険</th><td>会社員・公務員とその家族（協会けんぽ、健保組合、共済）</td></tr><tr><th>国民健康保険</th><td>自営業・無職など。都道府県と市町村</td></tr><tr><th>後期高齢者医療制度</th><td>75歳以上の全員。広域連合</td></tr></table><p>窓口負担：就学前2割、〜69歳3割、70〜74歳2割、75歳以上1割（所得により2〜3割）。高額療養費制度で上限あり。</p><table><tr><th>介護保険</th><td>保険者は市町村。第1号＝65歳以上、第2号＝40〜64歳（特定疾病のみ）。原則1割負担</td></tr><tr><th>要介護認定</th><td>市町村に申請 → 認定調査と主治医意見書 → 介護認定審査会。要支援1・2、要介護1〜5</td></tr></table>` },
           data: insuranceContent },
-        { id: "vital", no: 14, type: "Custom", kind: "grid", title: "統計の分母はどれ？", stampLabel: "人口動態", how: "人口動態統計の指標を見て、分母が何かを選ぼう。通算4つ正解でスタンプ。", cheatSheet: { review: "draft", sources: ["厚生労働省 厚生労働統計に用いる主な比率及び用語の解説"], title: "母子保健の指標", html: `<table><tr><th>乳児死亡</th><td>生後1年未満。出生千対</td></tr><tr><th>新生児死亡</th><td>生後4週未満。出生千対</td></tr><tr><th>早期新生児死亡</th><td>生後1週未満。出生千対</td></tr><tr><th>死産</th><td>妊娠満12週以後の死児の出産。出産千対</td></tr><tr><th>周産期死亡</th><td>妊娠満22週以後の死産＋早期新生児死亡。出生＋妊娠満22週以後の死産の千対</td></tr><tr><th>妊産婦死亡</th><td>妊娠中〜妊娠終了後42日未満。出産10万対</td></tr></table><p>毎年変わる数値（出生数、死因順位など）は「公衆衛生 数値ドリル」で。</p>` }, data: vitalContent },
+        { id: "kaigo", no: 14, type: "Custom", kind: "grid", title: "介護保険を使える？", stampLabel: "介護保険", how: "年齢と病気から、介護保険の第1号・第2号・対象外のどれかを選ぼう。通算5つ正解でスタンプ。", cheatSheet: { review: "draft", sources: ["介護保険法施行令 第2条"], title: "介護保険の被保険者と特定疾病", html: `<table><tr><th>第1号</th><td>65歳以上。原因を問わず要介護・要支援なら使える</td></tr><tr><th>第2号</th><td>40〜64歳の医療保険加入者。特定疾病が原因のときだけ</td></tr><tr><th>特定疾病（16）</th><td>末期がん、関節リウマチ、ALS、後縦靱帯骨化症、骨折を伴う骨粗鬆症、初老期の認知症、PSP・CBD・パーキンソン病、脊髄小脳変性症、脊柱管狭窄症、早老症、多系統萎縮症、糖尿病の3大合併症、脳血管疾患、閉塞性動脈硬化症、COPD、両側の膝か股関節の著しい変形性関節症</td></tr></table><p>保険者は市町村。申請→認定調査と主治医意見書→介護認定審査会で要支援1・2、要介護1〜5。</p>` }, data: kaigoContent },
+        { id: "vital", no: 15, type: "Custom", kind: "grid", title: "統計の分母はどれ？", stampLabel: "人口動態", how: "人口動態統計の指標を見て、分母が何かを選ぼう。通算4つ正解でスタンプ。", cheatSheet: { review: "draft", sources: ["厚生労働省 厚生労働統計に用いる主な比率及び用語の解説"], title: "母子保健の指標", html: `<table><tr><th>乳児死亡</th><td>生後1年未満。出生千対</td></tr><tr><th>新生児死亡</th><td>生後4週未満。出生千対</td></tr><tr><th>早期新生児死亡</th><td>生後1週未満。出生千対</td></tr><tr><th>死産</th><td>妊娠満12週以後の死児の出産。出産千対</td></tr><tr><th>周産期死亡</th><td>妊娠満22週以後の死産＋早期新生児死亡。出生＋妊娠満22週以後の死産の千対</td></tr><tr><th>妊産婦死亡</th><td>妊娠中〜妊娠終了後42日未満。出産10万対</td></tr></table><p>毎年変わる数値（出生数、死因順位など）は「公衆衛生 数値ドリル」で。</p>` }, data: vitalContent },
       ] },
     { id: "w-field", label: "公衆衛生の現場", color: "tomato", labelText: "light", headline: "届け出て、広げない",
       exhibits: [
-        { id: "field", no: 15, type: "Custom", kind: "scenario", title: "公衆衛生の現場", stampLabel: "現場",
+        { id: "field", no: 16, type: "Custom", kind: "scenario", title: "公衆衛生の現場", stampLabel: "現場",
           how: "食中毒の集団発生、結核患者の発生、職場の熱中症。次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -117,5 +119,5 @@ export const hall: Hall = {
       { ...D, id: "pump", name: "ブロード街のポンプ", rarity: 4, weight: 6, color: "#C8A27A", text: "John Snowがコレラの地図から止めた井戸。疫学のはじまり。" },
     ],
   },
-  stampOrder: ["cutoff", "versus", "epi", "design", "memory", "prevention", "screen", "occupational", "metabo", "law", "death", "report", "insurance", "vital", "field"],
+  stampOrder: ["cutoff", "versus", "epi", "design", "memory", "prevention", "screen", "occupational", "metabo", "law", "death", "report", "insurance", "kaigo", "vital", "field"],
 };

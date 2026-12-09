@@ -68,7 +68,7 @@ export const hall: Hall = {
         { id: "admission", no: 7, type: "AlgorithmBoard", title: "入院形態すごろく", stampLabel: "入院形態",
           how: "本人の同意 → 自傷他害 → 指定医・家族等。分かれ道を進んで入院形態を決めよう。4人ゴールでスタンプ。",
           cheatSheet: { ...D, title: "5つの入院形態",
-            html: `<table><tr><th>任意入院</th><td>本人の同意</td></tr><tr><th>医療保護入院</th><td>指定医1名＋家族等の同意</td></tr><tr><th>措置入院</th><td>自傷他害のおそれ。指定医2名＋知事</td></tr><tr><th>緊急措置入院</th><td>指定医1名、72時間まで</td></tr><tr><th>応急入院</th><td>家族等の同意が得られない急を要する場合、72時間まで</td></tr></table>` },
+            html: `<table><tr><th>任意入院</th><td>本人の同意</td></tr><tr><th>医療保護入院</th><td>指定医1名＋家族等の同意（家族等がいなければ市町村長の同意）。6か月以内で期間を定める</td></tr><tr><th>措置入院</th><td>自傷他害のおそれ。指定医2名＋知事</td></tr><tr><th>緊急措置入院</th><td>指定医1名、72時間まで</td></tr><tr><th>応急入院</th><td>家族等の同意が得られない急を要する場合、72時間まで</td></tr></table><p>任意入院の人が退院を求めても、指定医が必要と認めれば72時間（特定医師なら12時間）は退院させないことができる。</p>` },
           data: admissionContent },
         { id: "order", no: 8, type: "Custom", kind: "order", title: "順番に並べよ", stampLabel: "経過",
           how: "離脱症状、見当識、睡眠、薬の効き方。正しい順にタップしよう。ノーミスを通算3問でスタンプ。", data: orderContent },
