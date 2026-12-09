@@ -50,7 +50,7 @@ export const grid: CustomModule<GridData> = {
           const ok = +o.dataset.i! === c.treatment;
           $$<HTMLButtonElement>(".opt", box).forEach((x) => { x.disabled = true; if (+x.dataset.i! === c.treatment) x.classList.add("right"); });
           if (ok) { ctx.sound.ding(); ctx.award(TX_COINS, o); ctx.cheat.rewardIfUnpeeked(ex.id, o); } else { o.classList.add("wrong"); ctx.sound.boo(); }
-          finish(ok && cellOk, ok && cellOk ? "両方正解！" : ok ? "治療は正解！" : `正解は「${esc(d.treatments![c.treatment!])}」`);
+          finish(ok && cellOk, ok && cellOk ? "両方正解！" : ok ? `②は正解！ ①は「${esc(ans.label)}」` : `正解は「${esc(d.treatments![c.treatment!])}」`);
         }));
       }));
     }
