@@ -50,7 +50,7 @@ export const transfusion: CustomModule<TransfusionData> = {
           const wrongs = shuffle(TYPES.filter((t) => !ok.includes(t))).slice(0, 2).map((t) => `${okText.split("・")[0]}と${t.replace("-", "−").replace("+", "＋")}`);
           ctx.miss({ id: `${ex.id}-${c.id}`, src: ex.title, q: `受血者 ${show(c.recipient)}、${PRODUCT_LABEL[c.product]}。入れてよいバッグは？`, opts: shuffle([okText, ...wrongs]), ans: okText });
         }
-        ctx.feedback($(".fbBox", root), perfect, perfect ? "安全に輸血できた！" : "おしい。点線の枠が選び忘れ、赤い枠が不適合", `入れてよいのは ${okText}。${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次の患者</button></div>`);
+        ctx.feedback($(".fbBox", root), perfect, perfect ? "安全に輸血できた！" : "おしい。点線の枠が選び忘れ、赤い枠が不適合", `入れてよいのは ${okText}。${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
         $(".next", root).onclick = () => { qi++; if (qi % q.length === 0) q = shuffle(d.cases); render(); };
       };
     }

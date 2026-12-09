@@ -68,7 +68,7 @@ export const DecodePuzzle: ExhibitModule<"DecodePuzzle"> = {
           const ok = s.every((v, i) => v === t.pattern[i]);
           if (ok) { ctx.sound.ding(); ctx.award(MAKE_COINS, go); } else ctx.sound.boo();
           const fb = $(".fbBox", body);
-          ctx.feedback(fb, ok, ok ? "点灯成功！" : "おしい！", `正解：${r.markers.map((m, i) => `${esc(m)}${t.pattern[i] ? "＋" : "−"}`).join("　")}<br>${esc(r.lesson)}<div style="margin-top:8px"><button class="btn next">次のお題</button></div>`);
+          ctx.feedback(fb, ok, ok ? "点灯成功！" : "おしい！", `正解：${r.markers.map((m, i) => `${esc(m)}${t.pattern[i] ? "＋" : "−"}`).join("　")}<br>${esc(r.lesson)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
           $(".next", fb).onclick = render;
         };
       }

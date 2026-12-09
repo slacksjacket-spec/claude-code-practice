@@ -99,7 +99,6 @@ const PLAY: Record<string, (page: Page, ex: string) => Promise<void>> = {
   hcc: async (p, ex) => { await p.click(`${ex} .opt >> nth=0`); await p.waitForTimeout(800); await p.click(`${ex} .opt >> nth=1`); },
   er: async (p, ex) => { await p.click(`${ex} .opt >> nth=1`); },
   panc: async (p, ex) => { await p.click(`${ex} .labt >> nth=0`); await p.click(`${ex} .labt >> nth=2`); await p.click(`${ex} .row .btn >> nth=0`); },
-  vs: async (p, ex) => { await p.click(`${ex} .pick .btn`); await p.waitForTimeout(200); await p.click(`${ex} .pick .btn >> nth=0`); },
   memory: async (p, ex) => { await p.click(`${ex} .mc >> nth=0`); await p.click(`${ex} .mc >> nth=1`); },
   // 消化管ホール
   reveal: async (p, ex) => { await p.click(`${ex} .more`); await p.click(`${ex} .opt >> nth=0`); },
@@ -116,7 +115,6 @@ const PLAY: Record<string, (page: Page, ex: string) => Promise<void>> = {
   twelve: async (p, ex) => { await p.click(`${ex} .leadChips button >> nth=1`); await p.click(`${ex} .leadChips button >> nth=2`); await p.click(`${ex} .go`); await p.click(`${ex} .opt >> nth=2`); },
   axis: async (p, ex) => { const dial = p.locator(`${ex} .dial`); const b = (await dial.boundingBox())!; await dial.click({ position: { x: b.width * 0.72, y: b.height * 0.72 } }); await p.click(`${ex} .opt >> nth=0`); },
   sounds: async (p, ex) => { await p.click(`${ex} .opt >> nth=0`); await p.click(`${ex} .spot >> nth=4`); },
-  codeblue: async (p, ex) => { await p.click(`${ex} .opt >> nth=0`); },
   chest: async (p, ex) => { await p.click(`${ex} .test >> nth=0`); await p.click(`${ex} .opt >> nth=0`); },
 };
 

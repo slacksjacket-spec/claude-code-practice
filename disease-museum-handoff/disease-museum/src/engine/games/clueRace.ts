@@ -70,7 +70,7 @@ export const clueRace: CustomModule<ClueRaceData> = {
         const usedCards = opened;
         opened = c.clues.length; draw();
         const fb = $(".fbBox", root);
-        ctx.feedback(fb, true, `正解！ ${usedCards}枚で +${coins}`, `${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次の患者</button></div>`);
+        ctx.feedback(fb, true, `正解！ ${usedCards}枚で +${coins}`, `${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
         $(".next", fb).onclick = () => { qi++; if (qi % q.length === 0) q = shuffle(d.cases); render(); };
       }));
     }

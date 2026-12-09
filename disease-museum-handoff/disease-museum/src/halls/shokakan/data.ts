@@ -10,6 +10,7 @@ import { resectionContent } from "./content/resection";
 import { versusContent } from "./content/versus";
 import { foodTimelineContent } from "./content/foodTimeline";
 import { clueRaceContent } from "./content/clueRace";
+import { scenarioContent } from "./content/scenario";
 
 const face = (x: number, y: number, r = 5) =>
   `<circle class="eye" cx="${x}" cy="${y}" r="${r}" fill="#1C1537"/><circle class="eye" cx="${x + r * 5}" cy="${y - 2}" r="${r}" fill="#1C1537"/>`;
@@ -18,7 +19,7 @@ export const hall: Hall = {
   id: "shokakan",
   no: 2,
   title: "消化管ホール",
-  catch: "のぞいて、見つけて、切って、ときどき早押し。展示をクリアしてスタンプを8つ集めよう。",
+  catch: "のぞいて、見つけて、切って、ときどき早押し。展示をクリアしてスタンプを9つ集めよう。",
   ticketNote: "正解でコイン、まちがいは収蔵庫へ",
 
   map: {
@@ -125,6 +126,8 @@ export const hall: Hall = {
         { id: "race", no: 8, type: "Custom", kind: "clueRace", title: "早押し問診", stampLabel: "早押し",
           how: "問診・所見・検査のカードが1枚ずつめくれる。わかった瞬間に答えよう。少ない枚数ほど高得点。3枚以内の正解を通算4人でスタンプ。",
           data: clueRaceContent },
+        { id: "er", no: 9, type: "Custom", kind: "scenario", title: "消化器ER", stampLabel: "ER",
+          how: "上部消化管出血、腸閉塞、消化管穿孔。状況とバイタルを見て次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ],
     },
   ],
@@ -151,5 +154,5 @@ export const hall: Hall = {
     ],
   },
 
-  stampOrder: ["reveal", "endoscopy", "depth", "pylori", "resection", "versus", "food", "race"],
+  stampOrder: ["reveal", "endoscopy", "depth", "pylori", "resection", "versus", "food", "race", "er"],
 };

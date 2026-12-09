@@ -65,7 +65,7 @@ export const cutoff: CustomModule<CutoffData> = {
           if (ok) { ctx.sound.ding(); ctx.award(C2, o); ctx.cheat.rewardIfUnpeeked(ex.id, o); } else { o.classList.add("wrong"); ctx.sound.boo(); }
           if (!ok) ctx.miss({ id: `${ex.id}-${c.id}`, src: ex.title, q: `${c.story}${f.question}`, opts: shuffle([f.options[f.answer], ...shuffle(f.options.filter((_, i) => i !== f.answer)).slice(0, 2)]), ans: f.options[f.answer] });
           if (ok && ok1 && ctx.prog(okKey) >= d.stampAt) ctx.stamp(ex.id);
-          ctx.feedback($(".fbBox", box), ok && ok1, ok && ok1 ? "両方正解！" : ok ? "②は正解！" : `正解は「${esc(f.options[f.answer])}」`, `${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次の検査</button></div>`);
+          ctx.feedback($(".fbBox", box), ok && ok1, ok && ok1 ? "両方正解！" : ok ? "②は正解！" : `正解は「${esc(f.options[f.answer])}」`, `${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
           $(".next", box).onclick = () => { qi++; if (qi % q.length === 0) q = shuffle(d.cases); render(); };
         }));
       };

@@ -75,6 +75,22 @@ export function save(hallId: string, st: SaveState) {
   write(hallKey(hallId), hall);
 }
 
+/** 展示の id を変えたとき、旧 id のスタンプと進み具合（`旧id.xxx`）を新 id へ移す。移したら true */
+export function migrateIds(st: HallState, renamed: Record<string, string> | undefined): boolean {
+  let moved = false;
+  for (const [from, to] of Object.entries(renamed ?? {})) {
+    if (st.stamps[from]) { st.stamps[to] = 1; delete st.stamps[from]; moved = true; }
+    for (const k of Object.keys(st.prog)) {
+      if (!k.startsWith(`${from}.`)) continue;
+      const nk = to + k.slice(from.length);
+      if (!(nk in st.prog)) st.prog[nk] = st.prog[k];
+      delete st.prog[k];
+      moved = true;
+    }
+  }
+  return moved;
+}
+
 /** このホールの記録だけ消す（コイン・XP は館全体のものなので残す） */
 export const clearHall = (hallId: string) => remove(hallKey(hallId));
 

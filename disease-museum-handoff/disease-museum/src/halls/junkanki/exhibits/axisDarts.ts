@@ -67,7 +67,7 @@ export const axisDarts: CustomModule<AxisDartsData> = {
           if (ok) { ctx.sound.ding(); ctx.award(CLASS_COINS, b); ctx.cheat.rewardIfUnpeeked(ex.id, b); }
           else { b.classList.add("wrong"); ctx.sound.boo(); ctx.miss({ id: `${ex.id}-${cls.label}`, src: ex.title, q: `電気軸 ${axis > 0 ? "+" : ""}${axis}°の分類は？`, opts: d.classes.slice(0, 4).map((c) => c.label), ans: cls.label }); }
           const fb = $(".fbBox", box);
-          ctx.feedback(fb, ok, ok ? "正解！" : `正解は「${esc(cls.label)}」`, `${esc(cls.note)}<div style="margin-top:8px"><button class="btn next">次の心電図</button></div>`);
+          ctx.feedback(fb, ok, ok ? "正解！" : `正解は「${esc(cls.label)}」`, `${esc(cls.note)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
           $(".next", fb).onclick = render;
         }));
       };

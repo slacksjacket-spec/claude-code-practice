@@ -124,7 +124,7 @@ export const ScoreAttack: ExhibitModule<"ScoreAttack"> = {
         const fb = $(".fbBox", body);
         ctx.feedback(fb, ok,
           ok ? `正解！${esc(d.scoreName)} ${trueN}点 → ${sevName}` : `${s === -1 ? "時間切れ！" : s === sev ? "重症度は正解！でも拾い方が惜しい。" : ""}${esc(d.scoreName)}は${trueN}点 → ${sevName}（見落とし・余分 ${tileErr}）`,
-          `${esc(d.explanation)}緑＝正しく拾えた、ピンク＝見落とし、打ち消し線＝余分。<div style="margin-top:8px"><button class="btn next">次の患者</button></div>`);
+          `${esc(d.explanation)}緑＝正しく拾えた、ピンク＝見落とし、打ち消し線＝余分。<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
         $(".next", fb).onclick = render;
       };
       sevBtn.onclick = () => finish(1);
@@ -158,7 +158,7 @@ export const ScoreAttack: ExhibitModule<"ScoreAttack"> = {
         else { ctx.sound.boo(); ctx.miss({ id: `${ex.id}-img`, src: ex.title, ...m.missQuestion }); }
         const fb = $(".fbBox", body);
         ctx.feedback(fb, ok, ok ? `正解！合計${tot}点 → Grade ${grade}` : `正解は 進展度${ext}点＋造影不良${poor}点＝${tot}点 → Grade ${grade}`,
-          `${m.explanation}<div style="margin-top:8px"><button class="btn next">次の画像</button></div>`);
+          `${m.explanation}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
         $(".next", fb).onclick = render;
       };
     }

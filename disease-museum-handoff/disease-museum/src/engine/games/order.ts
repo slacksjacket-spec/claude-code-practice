@@ -36,7 +36,7 @@ export const order: CustomModule<OrderData> = {
         if (perfect) { ctx.cheat.rewardIfUnpeeked(ex.id, slot); if (ctx.prog(okKey) >= d.stampAt) ctx.stamp(ex.id); }
         else ctx.miss({ id: `${ex.id}-${c.id}`, src: ex.title, q: `${c.prompt}：いちばん最初は？`, opts: shuffle([c.items[0], ...shuffle(c.items.slice(1)).slice(0, 2)]), ans: c.items[0] });
         const fb = $(".fbBox", root);
-        ctx.feedback(fb, perfect, perfect ? `ノーミス！ +${got}` : `完成（ミス${miss}回、+${got}）`, `${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次の問題</button></div>`);
+        ctx.feedback(fb, perfect, perfect ? `ノーミス！ +${got}` : `完成（ミス${miss}回、+${got}）`, `${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
         $(".next", fb).onclick = () => { qi++; if (qi % q.length === 0) q = shuffle(d.cases); render(); };
       }));
     }

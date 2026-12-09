@@ -29,7 +29,7 @@ export const toxidrome: CustomModule<ToxData> = {
           <div class="toxVit"><div><small>心拍数</small>${v.HR}</div><div><small>血圧</small>${esc(v.BP)}</div><div><small>呼吸数</small>${v.RR}</div><div><small>体温</small>${v.T}</div></div></div>
         <div class="signs" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><span class="chip">意識：${esc(c.mental)}</span><span class="chip">腸の音：${BOWEL[c.bowel]}</span></div>`,
         q1: "どの中毒症候群？", o1: TOX_IDS.map((k) => TOX[k]), a1: TOX_IDS.indexOf(ans), s1Class: "toxTypes",
-        f: c.followUp, lead: TOX[ans], expl: c.explanation, miss: `${c.story}（${TOX[ans]}）`, next: "次の患者",
+        f: c.followUp, lead: TOX[ans], expl: c.explanation, miss: `${c.story}（${TOX[ans]}）`,
       };
     });
   },

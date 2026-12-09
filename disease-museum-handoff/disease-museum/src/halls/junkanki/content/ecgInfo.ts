@@ -8,7 +8,7 @@ type Info<T> = { review: "draft"; sources: string[]; id: T; name: string; clue: 
 export const RHYTHMS: Info<RhythmId>[] = [
   { ...M, id: "sinus", name: "正常洞調律", clue: "P波のあとに毎回幅の狭いQRS。RR間隔は一定で、心拍数は60〜100/分。", explanation: "II誘導でP波が上向き、PR間隔一定、1対1で伝導。まずこの形を基準にする。" },
   { ...M, id: "sinusTachy", name: "洞性頻脈", clue: "P波とQRSが1対1のまま、心拍数が100/分を超える。", explanation: "発熱、脱水、貧血、疼痛、甲状腺機能亢進などに反応した頻脈。原因を治療する。" },
-  { ...M, id: "sinusBrady", name: "洞性徐脈", clue: "P波とQRSが1対1のまま、心拍数が50/分未満。", explanation: "運動選手や睡眠中にもみられる。症状があれば洞不全症候群などを考える。" },
+  { ...M, id: "sinusBrady", name: "洞性徐脈", clue: "P波とQRSが1対1のまま、心拍数が60/分未満（ここでは50/分未満）。", explanation: "徐脈の定義は60/分未満だが、臨床で問題になるのは50/分未満が多い（洞不全症候群のRubenstein I型も50/分未満の洞徐脈）。運動選手や睡眠中にもみられる。症状があれば洞不全症候群などを考える。" },
   { ...M, id: "af", name: "心房細動", clue: "P波がなく、RR間隔がまったく不規則（絶対性不整脈）。基線が細かく揺れる（f波）。", explanation: "最も多い持続性不整脈。心房内に血栓ができやすく、脳塞栓の予防（抗凝固）を考える。" },
   { ...M, id: "pvc", name: "心室期外収縮", clue: "先行するP波のない、早く出る幅の広いQRS。T波はQRSと逆向き。あとに代償性の休止。", explanation: "単発なら多くは治療不要。多発・連発・R on T は注意。" },
   { ...M, id: "pac", name: "心房期外収縮", clue: "予定より早く、形の違うP波（P'）に続く幅の狭いQRS。休止は代償性ではない。", explanation: "洞結節がリセットされるので、前後の間隔の和は2拍分より短い。" },

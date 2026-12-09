@@ -51,7 +51,7 @@ export const microscope: CustomModule<MicroscopeData> = {
           if (!ok) ctx.miss({ id: `${ex.id}-${c.id}`, src: ex.title, q: `${d.title}で「${tgt.label}」が見える。${c.question}`, opts: shuffle([c.options[c.answer], ...shuffle(c.options.filter((_, i) => i !== c.answer)).slice(0, 2)]), ans: c.options[c.answer] });
           if (ok && findOk && ctx.prog(okKey) >= d.stampAt) ctx.stamp(ex.id);
           const fb = $(".fbBox", box);
-          ctx.feedback(fb, ok && findOk, ok && findOk ? "観察も判断も完璧！" : ok ? "判断は正解！" : `正解は「${esc(c.options[c.answer])}」`, `${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次の視野</button></div>`);
+          ctx.feedback(fb, ok && findOk, ok && findOk ? "観察も判断も完璧！" : ok ? "判断は正解！" : `正解は「${esc(c.options[c.answer])}」`, `${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
           $(".next", fb).onclick = () => { qi++; if (qi % q.length === 0) q = shuffle(d.cases); render(); };
         }));
       };

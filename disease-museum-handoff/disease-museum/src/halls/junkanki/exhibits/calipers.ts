@@ -86,7 +86,7 @@ export const calipers: CustomModule<CalipersData> = {
           if (!ok) ctx.miss({ id: `${ex.id}-${task.kind}-${value}`, src: ex.title, q: `${task.prompt.split("（")[0]}：${shown}。判定は？`, opts: task.categories.slice(0, 4).map((c) => c.label), ans: cat.label });
           if (ok && measureOk && ctx.prog(okKey) >= d.stampAt) ctx.stamp(ex.id);
           const fb = $(".fbBox", box);
-          ctx.feedback(fb, ok && measureOk, ok && measureOk ? "計測も判定も正解！" : ok ? "判定は正解！" : `正解は「${esc(cat.label)}」`, `${esc(task.explanation)}<div style="margin-top:8px"><button class="btn next">次の心電図</button></div>`);
+          ctx.feedback(fb, ok && measureOk, ok && measureOk ? "計測も判定も正解！" : ok ? "判定は正解！" : `正解は「${esc(cat.label)}」`, `${esc(task.explanation)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
           $(".next", fb).onclick = render;
         }));
       };

@@ -66,7 +66,7 @@ export const PathoSim: ExhibitModule<"PathoSim"> = {
         }
         const title = ok ? (i !== m.answer && m.altNote ? `ミッション成功！（${esc(m.altNote)}）` : "ミッション成功！") : `正解は「${esc(d.tools[m.answer])}」`;
         const fb = $(".fbBox", box);
-        ctx.feedback(fb, ok, title, `${esc(m.explanation)}<div style="margin-top:8px"><button class="btn next">次のミッション</button></div>`);
+        ctx.feedback(fb, ok, title, `${esc(m.explanation)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
         $(".next", fb).onclick = () => { mi++; mission(); };
       }));
     }

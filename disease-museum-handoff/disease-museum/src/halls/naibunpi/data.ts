@@ -70,7 +70,7 @@ export const hall: Hall = {
           cheatSheet: { ...D, title: "OGTTの判定（mg/dL）",
             html: `<table><tr><th>糖尿病型</th><td>空腹時 126以上 または 2時間値 200以上</td></tr><tr><th>正常型</th><td>空腹時 110未満 かつ 2時間値 140未満</td></tr><tr><th>境界型</th><td>どちらでもない</td></tr></table><p>血糖とHbA1c（6.5%以上）が同日にともに糖尿病型なら1回で診断。</p>` },
           data: ogttContent },
-        { id: "drugs", no: 6, type: "MemoryMatch", title: "糖尿病の薬 神経衰弱", stampLabel: "糖尿病薬",
+        { id: "memory", no: 6, type: "MemoryMatch", title: "糖尿病の薬 神経衰弱", stampLabel: "糖尿病薬",
           how: "薬と、その特徴・副作用のカードをペアにしよう。全部そろえるとスタンプ。", data: drugsContent },
         { id: "versus", no: 7, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
           how: "ヒントがどちらの病気のものか左右で答えよう。6問中5問以上でスタンプ。", data: versusContent },
@@ -97,5 +97,6 @@ export const hall: Hall = {
       { ...D, id: "prl", name: "プロラクチン", rarity: 4, weight: 6, color: "#FFE1F0", text: "ドパミンにブレーキをかけられている珍しいホルモン。" },
     ],
   },
-  stampOrder: ["feedback", "cushing", "thyroid", "calcium", "ogtt", "drugs", "versus", "er"],
+  stampOrder: ["feedback", "cushing", "thyroid", "calcium", "ogtt", "memory", "versus", "er"],
+  renamedExhibits: { drugs: "memory" },
 };

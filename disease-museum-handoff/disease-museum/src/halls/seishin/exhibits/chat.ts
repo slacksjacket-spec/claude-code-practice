@@ -47,7 +47,7 @@ export const chat: CustomModule<ChatData> = {
           if (ok) { ctx.sound.ding(); ctx.award(DX_COINS, o); } else { o.classList.add("wrong"); ctx.sound.boo(); }
           if (!ok) ctx.miss({ id: `${ex.id}-${r.id}-dx`, src: ex.title, q: `${r.who}：${r.lines.map((l) => `「${l.quote}」`).join("")} 診断は？`, opts: shuffle([dx.options[dx.answer], ...shuffle(dx.options.filter((_, i) => i !== dx.answer)).slice(0, 2)]), ans: dx.options[dx.answer] });
           if (pass) { ctx.cheat.rewardIfUnpeeked(ex.id, o); if (ctx.prog(okKey) >= d.stampAt) ctx.stamp(ex.id); }
-          ctx.feedback($(".fbBox", box), pass, pass ? `面接合格！（用語のまちがい ${miss}）` : ok ? `診断は正解。用語のまちがい ${miss} で不合格` : `正解は「${esc(dx.options[dx.answer])}」`, `${esc(dx.explanation)}<div style="margin-top:8px"><button class="btn next">次の患者</button></div>`);
+          ctx.feedback($(".fbBox", box), pass, pass ? `面接合格！（用語のまちがい ${miss}）` : ok ? `診断は正解。用語のまちがい ${miss} で不合格` : `正解は「${esc(dx.options[dx.answer])}」`, `${esc(dx.explanation)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
           $(".next", box).onclick = () => { qi++; if (qi % q.length === 0) q = shuffle(d.rounds); render(); };
         }));
       };

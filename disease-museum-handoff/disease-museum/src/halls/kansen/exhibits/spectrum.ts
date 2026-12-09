@@ -43,7 +43,7 @@ export const spectrum: CustomModule<SpectrumData> = {
           const others = d.drugs.filter((y) => y.id !== x.id && y.covers.join() !== x.covers.join()).map((y) => y.covers.map(label).join("・"));
           ctx.miss({ id: `${ex.id}-${x.id}`, src: ex.title, q: `${x.name}（${x.klass}）がふつう効くのは？`, opts: shuffle([okText, ...shuffle(others).slice(0, 2)]), ans: okText });
         }
-        ctx.feedback($(".fbBox", root), pass, !miss ? "スペクトラム完璧！" : pass ? "ほぼ正解！（まちがい1つ）" : `まちがい${miss}つ。点線が選び忘れ、赤が効かない菌`, `効くのは ${esc(okText)}。${esc(x.note)}<div style="margin-top:8px"><button class="btn next">次の薬</button></div>`);
+        ctx.feedback($(".fbBox", root), pass, !miss ? "スペクトラム完璧！" : pass ? "ほぼ正解！（まちがい1つ）" : `まちがい${miss}つ。点線が選び忘れ、赤が効かない菌`, `効くのは ${esc(okText)}。${esc(x.note)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
         $(".next", root).onclick = () => { qi++; if (qi % q.length === 0) q = shuffle(d.drugs); render(); };
       };
     }
