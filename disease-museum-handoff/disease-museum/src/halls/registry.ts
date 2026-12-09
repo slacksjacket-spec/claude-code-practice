@@ -25,7 +25,7 @@ export const HALLS: HallEntry[] = [
   { id: "ketsueki", no: 7, title: "血液ホール", catch: "血球の形と数字から、一滴の血を読む。", stamps: 9 },
   { id: "naibunpi", no: 6, title: "内分泌・代謝ホール", catch: "上がる？下がる？フィードバックから原因を当てる。", stamps: 10 },
   { id: "jinzo", no: 5, title: "腎・泌尿器ホール", catch: "尿を見て、ネフロンをたどって、塩と水をあやつる。", stamps: 9 },
-  { id: "kokyuki", no: 4, title: "呼吸器ホール", catch: "聴いて、測って、読み解いて、息を取り戻す。", stamps: 9 },
+  { id: "kokyuki", no: 4, title: "呼吸器ホール", catch: "聴いて、測って、読み解いて、息を取り戻す。", stamps: 10 },
   { id: "junkanki", no: 1, title: "循環器ホール", catch: "波を読んで、音を聴いて、止まった心臓を動かす。", stamps: 10 },
   { id: "shokakan", no: 2, title: "消化管ホール", catch: "のぞいて、見つけて、切って、ときどき早押し。", stamps: 9 },
   { id: "kantansui", no: 3, title: "肝胆膵ホール", catch: "診断して、治療して、ときどきガチャを回す。", stamps: 9 },
