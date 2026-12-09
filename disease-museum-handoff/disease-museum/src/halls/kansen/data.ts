@@ -10,12 +10,13 @@ import { versusContent } from "./content/versus";
 import { precautionContent } from "./content/precaution";
 import { scenarioContent } from "./content/scenario";
 import { categoryContent } from "./content/category";
+import { dukeContent } from "./content/duke";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "kansen", no: 10, title: "感染症ホール",
-  catch: "菌を見て、薬を選んで、広げない。展示をクリアしてスタンプを9つ集めよう。",
+  catch: "菌を見て、薬を選んで、広げない。展示をクリアしてスタンプを10つ集めよう。",
   ticketNote: "その抗菌薬、本当に効く？ まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "感染症ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -73,11 +74,12 @@ export const hall: Hall = {
           cheatSheet: { ...D, title: "感染経路別の予防策",
             html: `<table><tr><th>空気</th><td>結核・麻疹・水痘。陰圧個室、N95マスク</td></tr><tr><th>飛沫</th><td>インフルエンザ・風疹・ムンプス・百日咳・髄膜炎菌・マイコプラズマ。サージカルマスク</td></tr><tr><th>接触</th><td>MRSAなどの耐性菌・C. difficile・ノロウイルス・疥癬。手袋とガウン</td></tr></table><p>どれも標準予防策（すべての患者の血液・体液・粘膜・傷は感染性があるとして扱う）に加えて行う。</p>` },
           data: precautionContent },
-        { id: "category", no: 8, type: "Custom", kind: "grid", title: "感染症法の何類？", stampLabel: "類型", how: "感染症の名前を見て、感染症法の一類〜五類のどれかを選ぼう。通算4つ正解でスタンプ。", cheatSheet: { review: "draft", sources: ["厚生労働省 類型から探す（感染症法）"], title: "感染症法の類型", html: `<table><tr><th>一類</th><td>エボラ出血熱、クリミア・コンゴ出血熱、痘そう、南米出血熱、ペスト、マールブルグ病、ラッサ熱</td></tr><tr><th>二類</th><td>ポリオ、結核、ジフテリア、SARS、MERS、鳥インフルエンザ（H5N1・H7N9）</td></tr><tr><th>三類</th><td>コレラ、細菌性赤痢、腸管出血性大腸菌感染症、腸チフス、パラチフス</td></tr><tr><th>四類</th><td>動物・飲食物を介する（A型・E型肝炎、マラリア、デング熱、日本脳炎、つつが虫病、SFTS、レジオネラ症、狂犬病など）</td></tr><tr><th>五類</th><td>全数把握（HIV、梅毒、麻しん、風しん、破傷風、百日咳など）と定点把握（インフルエンザなど）</td></tr></table><p>届出：一〜四類と五類のうち麻しん・風しん・侵襲性髄膜炎菌感染症は直ちに、ほかの五類の全数把握は7日以内。入院勧告は一類・二類。三類は就業制限。</p>` }, data: categoryContent },
+        { id: "duke", no: 8, type: "Custom", kind: "criteria", title: "感染性心内膜炎のDuke基準", stampLabel: "心内膜炎", how: "所見から修正Duke基準に入るものを全部チェックし、確定・疑い・否定的を判断しよう。両方正解を通算3回でスタンプ。", cheatSheet: { review: "draft", sources: ["Li JS, et al. Clin Infect Dis 2000;30:633"], title: "修正Duke基準", html: `<table><tr><th>大基準</th><td>①典型的な菌（緑色レンサ球菌、S. bovis、HACEK、黄色ブドウ球菌、腸球菌）が別々の血液培養2セット以上、または持続陽性。Q熱 ②心エコーで疣腫・膿瘍・人工弁の新たな離開、新たな弁逆流</td></tr><tr><th>小基準</th><td>素因（弁膜症・人工弁・静注薬物）、38.0℃以上の発熱、血管現象（塞栓、感染性動脈瘤、頭蓋内出血、結膜出血、Janeway病変）、免疫学的現象（糸球体腎炎、Osler結節、Roth斑、RF陽性）、大基準に届かない菌の証拠</td></tr><tr><th>確定</th><td>大2、大1＋小3、小5</td></tr><tr><th>疑い</th><td>大1＋小1、小3</td></tr></table><p>血液培養は抗菌薬の前に3セット。黄色ブドウ球菌の菌血症では必ず心エコー。</p>` }, data: dukeContent },
+        { id: "category", no: 9, type: "Custom", kind: "grid", title: "感染症法の何類？", stampLabel: "類型", how: "感染症の名前を見て、感染症法の一類〜五類のどれかを選ぼう。通算4つ正解でスタンプ。", cheatSheet: { review: "draft", sources: ["厚生労働省 類型から探す（感染症法）"], title: "感染症法の類型", html: `<table><tr><th>一類</th><td>エボラ出血熱、クリミア・コンゴ出血熱、痘そう、南米出血熱、ペスト、マールブルグ病、ラッサ熱</td></tr><tr><th>二類</th><td>ポリオ、結核、ジフテリア、SARS、MERS、鳥インフルエンザ（H5N1・H7N9）</td></tr><tr><th>三類</th><td>コレラ、細菌性赤痢、腸管出血性大腸菌感染症、腸チフス、パラチフス</td></tr><tr><th>四類</th><td>動物・飲食物を介する（A型・E型肝炎、マラリア、デング熱、日本脳炎、つつが虫病、SFTS、レジオネラ症、狂犬病など）</td></tr><tr><th>五類</th><td>全数把握（HIV、梅毒、麻しん、風しん、破傷風、百日咳など）と定点把握（インフルエンザなど）</td></tr></table><p>届出：一〜四類と五類のうち麻しん・風しん・侵襲性髄膜炎菌感染症は直ちに、ほかの五類の全数把握は7日以内。入院勧告は一類・二類。三類は就業制限。</p>` }, data: categoryContent },
       ] },
     { id: "w-er", label: "感染症ER", color: "tomato", labelText: "light", headline: "1時間以内に",
       exhibits: [
-        { id: "er", no: 9, type: "Custom", kind: "scenario", title: "感染症ER", stampLabel: "ER",
+        { id: "er", no: 10, type: "Custom", kind: "scenario", title: "感染症ER", stampLabel: "ER",
           how: "敗血症性ショック、針刺し事故、重症マラリア。次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -97,5 +99,5 @@ export const hall: Hall = {
       { ...D, id: "plasmodium", name: "熱帯熱マラリア原虫", rarity: 4, weight: 6, color: "#FF7AB6", text: "赤血球の中の輪っか。命にかかわる旅のお土産。" },
     ],
   },
-  stampOrder: ["gram", "spectrum", "csf", "travel", "memory", "versus", "precaution", "category", "er"],
+  stampOrder: ["gram", "spectrum", "csf", "travel", "memory", "versus", "precaution", "duke", "category", "er"],
 };
