@@ -10,12 +10,13 @@ import { adropContent } from "./content/adrop";
 import { versusContent } from "./content/versus";
 import { lungcaContent } from "./content/lungca";
 import { scenarioContent } from "./content/scenario";
+import { smokeContent } from "./content/smoke";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "kokyuki", no: 4, title: "呼吸器ホール",
-  catch: "聴いて、測って、読み解いて、息を取り戻す。展示をクリアしてスタンプを9つ集めよう。",
+  catch: "聴いて、測って、読み解いて、息を取り戻す。展示をクリアしてスタンプを10つ集めよう。",
   ticketNote: "肺音は合成した模式。まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "呼吸器ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -74,9 +75,10 @@ export const hall: Hall = {
           data: pleuralContent },
         { id: "adrop", no: 6, type: "ScoreAttack", title: "A-DROPタイムアタック", stampLabel: "A-DROP",
           how: "肺炎の患者の情報から、A-DROPに当てはまる項目をタップして重症度を判定しよう。2回正解でスタンプ。", data: adropContent },
-        { id: "versus", no: 7, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
+        { id: "smoke", no: 7, type: "Custom", kind: "grid", title: "受動喫煙を防ぐきまり", stampLabel: "受動喫煙", how: "施設を見て、健康増進法の第一種・第二種・喫煙目的施設のどれかを選ぼう。通算4つ正解でスタンプ。", cheatSheet: { review: "draft", sources: ["健康増進法 第28・29・33条、健康増進法施行令 第3条"], title: "受動喫煙対策（健康増進法）", html: `<table><tr><th>第一種施設</th><td>学校、病院、児童福祉施設など、行政機関の庁舎。敷地内禁煙（特定屋外喫煙場所のみ可）</td></tr><tr><th>第二種施設</th><td>それ以外の多数の人が使う施設（事務所、飲食店、ホテルなど）。原則屋内禁煙、喫煙専用室で可</td></tr><tr><th>喫煙目的施設</th><td>喫煙の場の提供が主目的（シガーバーなど）</td></tr><tr><th>20歳未満</th><td>喫煙専用室・喫煙目的室に入れてはならない</td></tr></table><p>既存の小規模な飲食店は経過措置で「喫煙可能室」を置ける。</p>` }, data: smokeContent },
+        { id: "versus", no: 8, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
           how: "ヒントがどちらの病気のものか左右で答えよう。6問中5問以上でスタンプ。", data: versusContent },
-        { id: "lungca", no: 8, type: "AlgorithmBoard", title: "肺癌 治療すごろく", stampLabel: "肺癌",
+        { id: "lungca", no: 9, type: "AlgorithmBoard", title: "肺癌 治療すごろく", stampLabel: "肺癌",
           how: "組織型 → 病期 → 遺伝子。患者カードを見て分かれ道を選び、ゴールで治療を決めよう。まちがえるとコマが戻る。4人ゴールでスタンプ。",
           cheatSheet: { ...D, title: "肺癌の組織型",
             html: `<table><tr><th>腺癌</th><td>末梢。最も多い。非喫煙者・女性にも。EGFR変異・ALK融合遺伝子。CEA</td></tr><tr><th>扁平上皮癌</th><td>中枢（肺門）。喫煙。空洞をつくる。高Ca血症（PTHrP）。SCC・CYFRA</td></tr><tr><th>小細胞癌</th><td>中枢。喫煙。進行が速い。SIADH・異所性ACTH・Lambert-Eaton症候群。ProGRP・NSE</td></tr><tr><th>大細胞癌</th><td>末梢の大きな腫瘤</td></tr></table><p>肺尖部の癌はPancoast症候群（腕の痛み、Horner症候群）。縦隔への広がりで上大静脈症候群、嗄声（反回神経）。</p>` },
@@ -84,7 +86,7 @@ export const hall: Hall = {
       ] },
     { id: "w-er", label: "呼吸器ER", color: "tomato", labelText: "light", headline: "息を取り戻す",
       exhibits: [
-        { id: "er", no: 9, type: "Custom", kind: "scenario", title: "呼吸器ER", stampLabel: "ER",
+        { id: "er", no: 10, type: "Custom", kind: "scenario", title: "呼吸器ER", stampLabel: "ER",
           how: "喘息の大発作、COPDの増悪、気胸。状況とバイタルを見て次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -104,5 +106,5 @@ export const hall: Hall = {
       { ...D, id: "humidifier", name: "加湿器肺", rarity: 4, weight: 6, color: "#3D5AFE", text: "汚れた加湿器の微生物による過敏性肺炎。" },
     ],
   },
-  stampOrder: ["cxr", "lung", "spiro", "abg", "pleural", "adrop", "versus", "lungca", "er"],
+  stampOrder: ["cxr", "lung", "spiro", "abg", "pleural", "adrop", "smoke", "versus", "lungca", "er"],
 };
