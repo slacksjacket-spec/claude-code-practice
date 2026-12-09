@@ -9,12 +9,13 @@ import { vasculitisContent } from "./content/vasculitis";
 import { versusContent } from "./content/versus";
 import { allergyContent } from "./content/allergy";
 import { scenarioContent } from "./content/scenario";
+import { raContent } from "./content/ra";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "meneki", no: 9, title: "免疫・膠原病ホール",
-  catch: "味方のはずの免疫が、自分を攻める。抗体と関節と血管を読み解こう。展示をクリアしてスタンプを8つ集めよう。",
+  catch: "味方のはずの免疫が、自分を攻める。抗体と関節と血管を読み解こう。展示をクリアしてスタンプを9つ集めよう。",
   ticketNote: "光る核に、病気の名前が書いてある。まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "免疫・膠原病ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -58,17 +59,18 @@ export const hall: Hall = {
       exhibits: [
         { id: "hand", no: 4, type: "Custom", kind: "tapMap", title: "手の関節をタップ", stampLabel: "関節",
           how: "症状から、侵されている手の関節をタップしよう。複数あれば全部選んで決定。通算4回正解でスタンプ。", data: handContent },
-        { id: "vasc", no: 5, type: "Custom", kind: "grid", title: "血管炎の太さ", stampLabel: "血管炎",
+        { id: "ra", no: 5, type: "Custom", kind: "criteria", title: "関節リウマチの分類基準", stampLabel: "RA基準", how: "2010年ACR/EULAR分類基準で点数がつく所見を全部チェックし、6点に届くか判断しよう。両方正解を通算3回でスタンプ。", cheatSheet: { review: "draft", sources: ["Aletaha D, et al. Arthritis Rheum 2010;62:2569"], title: "2010年ACR/EULAR分類基準（10点中6点以上）", html: `<table><tr><th>関節</th><td>大関節1か所 0／大関節2〜10か所 1／小関節1〜3か所 2／小関節4〜10か所 3／11か所以上（小関節を含む）5</td></tr><tr><th>血清</th><td>RF・抗CCP抗体ともに陰性 0／どちらか低値陽性 2／どちらか高値陽性（上限の3倍超）3</td></tr><tr><th>急性期反応</th><td>CRP・赤沈ともに正常 0／どちらか異常 1</td></tr><tr><th>持続期間</th><td>6週未満 0／6週以上 1</td></tr></table><p>前提：1か所以上の滑膜炎があり、他の病気で説明できないこと。朝のこわばり・リウマトイド結節・X線所見は点数に入らない。</p>` }, data: raContent },
+        { id: "vasc", no: 6, type: "Custom", kind: "grid", title: "血管炎の太さ", stampLabel: "血管炎",
           how: "症状と検査から、血管炎を大きさで分けよう。通算4人正解でスタンプ。",
           cheatSheet: { ...D, title: "血管炎の分類（Chapel Hill 2012）",
             html: `<table><tr><th>大型</th><td>高安動脈炎、巨細胞性動脈炎</td></tr><tr><th>中型</th><td>結節性多発動脈炎、川崎病</td></tr><tr><th>小型（ANCA）</th><td>顕微鏡的多発血管炎、多発血管炎性肉芽腫症、好酸球性多発血管炎性肉芽腫症</td></tr><tr><th>小型（免疫複合体）</th><td>IgA血管炎、クリオグロブリン血症性血管炎、抗GBM病</td></tr></table>` },
           data: vasculitisContent },
-        { id: "versus", no: 6, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
+        { id: "versus", no: 7, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
           how: "ヒントがどちらの病気のものか左右で答えよう。6問中5問以上でスタンプ。", data: versusContent },
       ] },
     { id: "w-allergy", label: "アレルギー", color: "sun", headline: "4つの型",
       exhibits: [
-        { id: "allergy", no: 7, type: "Custom", kind: "grid", title: "アレルギーの4つの型", stampLabel: "アレルギー",
+        { id: "allergy", no: 8, type: "Custom", kind: "grid", title: "アレルギーの4つの型", stampLabel: "アレルギー",
           how: "病気がどの型のアレルギー反応かを選ぼう。通算4人正解でスタンプ。",
           // TODO(review) カンペの内容は記憶から書いた
           cheatSheet: { ...D, title: "アレルギーの4つの型（Coombs分類）",
@@ -77,7 +79,7 @@ export const hall: Hall = {
       ] },
     { id: "w-er", label: "免疫ER", color: "cobalt", labelText: "light", headline: "暴走を止める",
       exhibits: [
-        { id: "er", no: 8, type: "Custom", kind: "scenario", title: "免疫ER", stampLabel: "ER",
+        { id: "er", no: 9, type: "Custom", kind: "scenario", title: "免疫ER", stampLabel: "ER",
           how: "アナフィラキシー、強皮症腎クリーゼ、巨細胞性動脈炎。次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -97,5 +99,5 @@ export const hall: Hall = {
       { ...D, id: "igd", name: "IgD", rarity: 4, weight: 6, color: "#F3EEDF", text: "B細胞の表面にいる、なぞの多い抗体。" },
     ],
   },
-  stampOrder: ["ana", "memory", "fever", "hand", "vasc", "versus", "allergy", "er"],
+  stampOrder: ["ana", "memory", "fever", "hand", "ra", "vasc", "versus", "allergy", "er"],
 };

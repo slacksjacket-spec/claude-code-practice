@@ -20,6 +20,6 @@ export const gdmContent: CriteriaData = {
     { ...M, id: "overt", who: "妊娠12週 38歳", criteria: "明らかな糖尿病の基準に当てはまる所見",
       items: [it("空腹時血糖 132 mg/dL", true), it("HbA1c 6.8%", true), it("尿糖 陽性", false)],
       question: "判断は？", options: OPTS, answer: 1,
-      explanation: "空腹時126以上かつHbA1c 6.5%以上なら妊娠中の明らかな糖尿病（妊娠前から見逃されていた糖尿病）。尿糖は妊娠中は出やすいので診断に使わない。" },
+      explanation: "空腹時126以上またはHbA1c 6.5%以上（どちらか1つで足りる）なら妊娠中の明らかな糖尿病（妊娠前から見逃されていた糖尿病）。尿糖は妊娠中は出やすいので診断に使わない。" },
   ],
 };
