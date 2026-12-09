@@ -127,7 +127,7 @@ export const heartSounds: CustomModule<HeartSoundsData> = {
           if (!nameOk || !ok) ctx.miss({ id: `${ex.id}-${c.id}`, src: ex.title, q: `${c.story} ${c.explanation.split("。")[0]}。これは？`, opts: shuffle([c.name, ...opts.filter((o) => o !== c.name).slice(0, 2)]), ans: c.name });
           if (nameOk && ok && ctx.prog(okKey) >= d.stampAt) ctx.stamp(ex.id);
           const fb = $(".fbBox", box);
-          ctx.feedback(fb, nameOk && ok, nameOk && ok ? "両方正解！" : ok ? "場所は正解！" : `よく聴こえるのは「${esc(d.areaLabels[c.area])}」`, `${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次の患者</button></div>`);
+          ctx.feedback(fb, nameOk && ok, nameOk && ok ? "両方正解！" : ok ? "場所は正解！" : `よく聴こえるのは「${esc(d.areaLabels[c.area])}」`, `${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
           $(".next", fb).onclick = () => { qi++; if (qi % q.length === 0) q = shuffle(d.cases); render(); };
         };
         $$(".spot", box).forEach((g) => {

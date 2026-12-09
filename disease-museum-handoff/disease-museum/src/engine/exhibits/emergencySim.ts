@@ -78,7 +78,7 @@ export const EmergencySim: ExhibitModule<"EmergencySim"> = {
           }
         };
       } else {
-        h += `<div class="feedback card-pop" style="background:color-mix(in srgb,var(--mint) 30%,var(--card))"><b class="t">容体安定！（経過 ${min}分）</b>${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">${pi < N - 1 ? "次の患者" : "最初の患者から"}</button></div></div>`;
+        h += `<div class="feedback card-pop" style="background:color-mix(in srgb,var(--mint) 30%,var(--card))"><b class="t">容体安定！（経過 ${min}分）</b>${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">${pi < N - 1 ? "次へ" : "最初の患者から"}</button></div></div>`;
         root.innerHTML = h;
         $(".next", root).onclick = () => {
           ctx.cheat.reset(ex.id);

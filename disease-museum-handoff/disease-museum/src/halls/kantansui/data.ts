@@ -331,8 +331,8 @@ export const hall: Hall = {
               { at: 3, text: "門脈圧は正常。血液はすいすい肝臓へ。" },
               { at: 6, text: "<b>門脈圧亢進症</b>。肝臓の入口が混み始め、脾臓がふくらんでくる。" },
               { at: 10, show: ["cv-eso"], text: "<b>臨床的に有意な門脈圧亢進（10mmHg以上）</b>。行き場のない血液が側副路へ。食道静脈瘤ができはじめる。" },
-              { at: 12, show: ["cv-umb", "cv-rec", "ascites"], text: "<b>12mmHg以上</b>で静脈瘤破裂のリスク。腹水もたまる。胃腎シャントを通れば胃静脈瘤にも。" },
-              { at: 14, show: ["cv-gr"], text: "<b>12mmHg以上</b>で静脈瘤破裂のリスク。腹水もたまる。胃腎シャントを通れば胃静脈瘤にも。" },
+              { at: 12, show: ["cv-umb", "cv-rec", "ascites"], text: "<b>12mmHg以上</b>で静脈瘤破裂のリスク。臍のまわり（メズサの頭）や直腸にも側副路ができ、腹水もたまる。" },
+              { at: 14, show: ["cv-gr"], text: "さらに上がると、<b>胃腎シャント</b>を通って胃穹窿部に孤立性の胃静脈瘤ができることも。治療はB-RTO（ミッション2）。" },
             ],
             missions: [
               {
@@ -774,7 +774,7 @@ export const hall: Hall = {
       id: "w-vs", label: "対決の間", color: "tomato", labelText: "light", headline: "似たもの同士、白黒つける",
       exhibits: [
         {
-          id: "vs", no: 7, type: "VersusQuiz",
+          id: "versus", no: 7, type: "VersusQuiz",
           title: "ヒントはどっちの味方？", stampLabel: "対決",
           how: "ヒントがどちらの病気のものか左右で答えよう。連続正解でコンボ。6問中5問以上でスタンプ。",
           data: {
@@ -897,5 +897,6 @@ export const hall: Hall = {
     ],
   },
 
-  stampOrder: ["lab", "portal", "hbv", "hcc", "er", "panc", "vs", "memory"],
+  stampOrder: ["lab", "portal", "hbv", "hcc", "er", "panc", "versus", "memory"],
+  renamedExhibits: { vs: "versus" },
 };

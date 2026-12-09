@@ -71,7 +71,7 @@ export const ecgDojo: CustomModule<EcgDojoData> = {
             ctx.miss({ id: `${ex.id}-${q.id}`, src: ex.title, q: `心電図：${it.clue} この${q.kind === "r" ? "調律" : "所見"}は？`, opts: shuffle([it.name, ...opts.filter((o) => o !== it.name).slice(0, 2)]), ans: it.name });
           }
           const fb = $(".fbBox", body), last = qi === total - 1;
-          ctx.feedback(fb, right, right ? "正解！" : `正解は「${esc(it.name)}」`, `<span class="clueLine">読むポイント：${esc(it.clue)}</span><br>${esc(it.explanation)}<div style="margin-top:8px"><button class="btn next">${last ? "結果を見る" : "次の心電図"}</button></div>`);
+          ctx.feedback(fb, right, right ? "正解！" : `正解は「${esc(it.name)}」`, `<span class="clueLine">読むポイント：${esc(it.clue)}</span><br>${esc(it.explanation)}<div style="margin-top:8px"><button class="btn next">${last ? "結果を見る" : "次へ"}</button></div>`);
           $(".next", fb).onclick = () => { qi++; if (qi >= total) finish(false); else show(); };
         }));
       }

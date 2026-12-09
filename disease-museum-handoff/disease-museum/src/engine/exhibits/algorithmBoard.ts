@@ -40,7 +40,7 @@ export const AlgorithmBoard: ExhibitModule<"AlgorithmBoard"> = {
             ctx.miss({ id: `${ex.id}-${idx}`, src: ex.title, q: Object.entries(p.card).map(([k, v]) => `${k} ${v}`).join("、") + `。推奨される${d.goalLabel}は？`, opts: shuffle([ans, ...others]), ans });
           }
           const fb = $(".fbBox", root);
-          ctx.feedback(fb, ok, ok ? "ゴール！" : `正解は「${p.treatments.map((i) => esc(d.treatments[i])).join("」「")}」`, `${esc(p.explanation)}<div style="margin-top:8px"><button class="btn next">次の患者</button></div>`);
+          ctx.feedback(fb, ok, ok ? "ゴール！" : `正解は「${p.treatments.map((i) => esc(d.treatments[i])).join("」「")}」`, `${esc(p.explanation)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
           $(".next", fb).onclick = () => { pi++; step = 0; if (pi % q.length === 0) q = shuffle(d.patients.map((_, i) => i)); render(); };
           return;
         }

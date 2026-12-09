@@ -23,7 +23,7 @@ export const capnogram: CustomModule<CapnoData> = {
     twoStep(root, ex, ctx, ex.data.cases, ex.data.stampAt, (c) => ({
       head: `<div class="finding" style="border:3px solid var(--line);border-radius:14px;background:var(--bg);padding:10px 12px;font-weight:800">${esc(c.story)}</div>${chart(c.pattern as Capno)}`,
       q1: "何が起きている？", o1: c.options, a1: c.answer,
-      f: c.followUp, expl: c.explanation, miss: `${c.options[c.answer]}。`, miss1: `${c.story} カプノグラムの変化から考えるのは？`, next: "次の波形",
+      f: c.followUp, expl: c.explanation, miss: `${c.options[c.answer]}。`, miss1: `${c.story} カプノグラムの変化から考えるのは？`,
     }));
   },
 };

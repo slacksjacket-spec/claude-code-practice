@@ -72,7 +72,7 @@ export const foodTimeline: CustomModule<FoodTimelineData> = {
           $(".tl .band", root).innerHTML = `<rect x="${x(o.windowH[1])}" y="76" width="${x(o.windowH[0]) - x(o.windowH[1])}" height="40" rx="8" fill="var(--mint)" opacity=".35"/><text x="${(x(o.windowH[0]) + x(o.windowH[1])) / 2}" y="72" text-anchor="middle" style="font-size:11px;font-weight:800;fill:var(--ink)">${esc(o.name)}の潜伏期</text>`;
           const fb = $(".fbBox", box);
           ctx.feedback(fb, ok && mealOk, ok && mealOk ? "犯人確保！" : ok ? "原因は正解！" : `正解は「${esc(o.name)}」`,
-            `${esc(c.explanation)}<br><span class="small">${esc(o.name)}：${esc(o.note)}</span><div style="margin-top:8px"><button class="btn next">次の事件</button></div>`);
+            `${esc(c.explanation)}<br><span class="small">${esc(o.name)}：${esc(o.note)}</span><div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
           $(".next", fb).onclick = () => { qi++; if (qi % q.length === 0) q = shuffle(d.cases); render(); };
         }));
       }

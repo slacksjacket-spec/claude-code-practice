@@ -1,4 +1,4 @@
-// キャリパー計測。TODO(review) 判定の境界値（徐脈・頻脈、PR、QRS、QT）は教科書的な目安を記憶から書いた
+// キャリパー計測。TODO(review) 判定の境界値（PR、QRS、QT）は教科書的な目安を記憶から書いた。徐脈は定義の60/分未満にした（ecgInfo の洞性徐脈は50/分未満の波形を出す）
 import type { CalipersData } from "../exhibits/calipers.schema";
 
 const M = { review: "draft" as const, sources: [] as string[] };
@@ -7,8 +7,8 @@ export const calipersContent: CalipersData = {
   stampAt: 4,
   tasks: [
     { ...M, kind: "hr", prompt: "RR間隔を測って心拍数を出そう（となりのQRSの頂点 → 頂点）", tolerance: 0.04, values: [42, 75, 125],
-      categories: [{ label: "徐脈（50/分未満）", max: 50 }, { label: "正常（50〜100/分）", min: 50, max: 100 }, { label: "頻脈（100/分以上）", min: 100 }],
-      explanation: "心拍数＝60÷RR間隔（秒）。大きいマスで数えるなら 300÷（RRの大きいマスの数）。" },
+      categories: [{ label: "徐脈（60/分未満）", max: 60 }, { label: "正常（60〜100/分）", min: 60, max: 100 }, { label: "頻脈（100/分以上）", min: 100 }],
+      explanation: "心拍数＝60÷RR間隔（秒）。大きいマスで数えるなら 300÷（RRの大きいマスの数）。徐脈の定義は60/分未満だが、症状が問題になるのは50/分未満が多い。" },
     { ...M, kind: "pr", prompt: "PR間隔を測ろう（P波の始まり → QRSの始まり）", tolerance: 0.03, values: [0.1, 0.16, 0.28],
       categories: [{ label: "短い（0.12秒未満）", max: 0.12 }, { label: "正常（0.12〜0.20秒）", min: 0.12, max: 0.2 }, { label: "延長（0.20秒超）＝1度房室ブロック", min: 0.2 }],
       explanation: "PR間隔の正常は0.12〜0.20秒（小さいマス3〜5個）。長ければ1度房室ブロック、短ければWPW症候群などの早期興奮を考える。" },

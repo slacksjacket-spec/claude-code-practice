@@ -27,7 +27,7 @@ export const epiCalc: CustomModule<EpiData> = {
         $$<HTMLButtonElement>(".opt", root).forEach((x) => { x.disabled = true; if (x.dataset.v === s.ans) x.classList.add("right"); });
         if (ok) { ctx.sound.ding(); ctx.award(COINS, btn); ctx.cheat.rewardIfUnpeeked(ex.id, btn); if (ctx.prog(okKey) >= d.stampAt) ctx.stamp(ex.id); }
         else { btn.classList.add("wrong"); ctx.sound.boo(); ctx.miss({ id: `${ex.id}-${c.id}`, src: ex.title, q: `${h.rows[0]}・${h.cols[0]}の2×2表 a=${a}, b=${b}, c=${cc}, d=${dd}。${ASK_LABEL[c.ask as Ask]}は？`, opts: shuffle([s.ans, ...opts.filter((v) => v !== s.ans).slice(0, 2)]), ans: s.ans }); }
-        ctx.feedback($(".fbBox", root), ok, ok ? "計算ぴったり！" : `正解は ${esc(s.ans)}`, `${esc(s.how)}。${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次の表</button></div>`);
+        ctx.feedback($(".fbBox", root), ok, ok ? "計算ぴったり！" : `正解は ${esc(s.ans)}`, `${esc(s.how)}。${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
         $(".next", root).onclick = () => { qi++; if (qi % q.length === 0) q = shuffle(d.cases); render(); };
       }));
     }

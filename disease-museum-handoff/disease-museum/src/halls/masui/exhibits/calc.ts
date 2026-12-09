@@ -24,7 +24,7 @@ export const infusionCalc: CustomModule<CalcData> = {
         $$<HTMLButtonElement>(".opt", root).forEach((x) => { x.disabled = true; if (+x.dataset.v! === s.ans) x.classList.add("right"); });
         if (ok) { ctx.sound.ding(); ctx.award(COINS, b); ctx.cheat.rewardIfUnpeeked(ex.id, b); if (ctx.prog(okKey) >= d.stampAt) ctx.stamp(ex.id); }
         else { b.classList.add("wrong"); ctx.sound.boo(); ctx.miss({ id: `${ex.id}-${c.id}`, src: ex.title, q: `${c.story}${c.weight ? `（${c.weight} kg）` : ""}${c.question}`, opts: shuffle([fmt(s.ans), ...opts.filter((v) => v !== s.ans).slice(0, 2).map(fmt)]), ans: fmt(s.ans) }); }
-        ctx.feedback($(".fbBox", root), ok, ok ? "計算ぴったり！" : `正解は ${fmt(s.ans)}`, `${esc(s.how)}。${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次の指示</button></div>`);
+        ctx.feedback($(".fbBox", root), ok, ok ? "計算ぴったり！" : `正解は ${fmt(s.ans)}`, `${esc(s.how)}。${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
         $(".next", root).onclick = () => { qi++; if (qi % q.length === 0) q = shuffle(d.cases); render(); };
       }));
     }

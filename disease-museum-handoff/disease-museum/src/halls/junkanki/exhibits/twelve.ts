@@ -62,7 +62,7 @@ export const twelve: CustomModule<TwelveData> = {
           if (!ok || !leadsOk) ctx.miss({ id: `${ex.id}-${c.pattern}`, src: ex.title, q: `ST上昇が ${[...truth].join("・") || "なし（V1〜V3でST低下と高いR波）"}。部位と責任血管は？`, opts: shuffle([c.territory, ...shuffle(d.territories.filter((t) => t !== c.territory)).slice(0, 2)]), ans: c.territory });
           if (ok && leadsOk) win();
           const fb = $(".fbBox", box);
-          ctx.feedback(fb, ok && leadsOk, ok && leadsOk ? "完璧！" : ok ? "部位は正解！" : `正解は「${esc(c.territory)}」`, `${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次の心電図</button></div>`);
+          ctx.feedback(fb, ok && leadsOk, ok && leadsOk ? "完璧！" : ok ? "部位は正解！" : `正解は「${esc(c.territory)}」`, `${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
           $(".next", fb).onclick = render;
         }));
       };
@@ -79,7 +79,7 @@ export const twelve: CustomModule<TwelveData> = {
         if (ok) { ctx.sound.ding(); ctx.award(DX_COINS, b); ctx.cheat.rewardIfUnpeeked(ex.id, b); win(); }
         else { b.classList.add("wrong"); ctx.sound.boo(); ctx.miss({ id: `${ex.id}-dx-${p.id}`, src: ex.title, q: `12誘導：${p.clue} この所見は？`, opts: shuffle([p.name, ...opts.filter((o) => o !== p.name).slice(0, 2)]), ans: p.name }); }
         const fb = $(".fbBox", body);
-        ctx.feedback(fb, ok, ok ? "正解！" : `正解は「${esc(p.name)}」`, `<span class="clueLine">読むポイント：${esc(p.clue)}</span><br>${esc(p.explanation)}<div style="margin-top:8px"><button class="btn next">次の心電図</button></div>`);
+        ctx.feedback(fb, ok, ok ? "正解！" : `正解は「${esc(p.name)}」`, `<span class="clueLine">読むポイント：${esc(p.clue)}</span><br>${esc(p.explanation)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
         $(".next", fb).onclick = render;
       }));
     }

@@ -3,7 +3,7 @@ import "./styles.css";
 import type { Exhibit, Hall, ReviewItem, Wing } from "./schema";
 import type { Ctx, HallHooks } from "./context";
 import { $, $$, color, esc } from "./dom";
-import { load, save as saveState } from "./storage";
+import { load, migrateIds, save as saveState } from "./storage";
 import { beep, boo, ding, isSoundOn, toggleSound, yay } from "./sound";
 import { confetti, mountConfetti } from "./confetti";
 import { mountToast, toast } from "./toast";
@@ -122,6 +122,7 @@ export function mountHall(hall: Hall, opts: { hooks?: HallHooks; custom?: Custom
   const listeners: (() => void)[] = [];
   let lastRank = rankOf(st.xp);
   const save = () => saveState(hall.id, st);
+  if (migrateIds(st, hall.renamedExhibits)) save();
   let card: { open(): void };
 
   const ctx: Ctx = {

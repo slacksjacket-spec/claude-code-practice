@@ -96,7 +96,7 @@ export const lungSounds: CustomModule<LungSoundsData> = {
         ${wave(c.profile)}`,
         q1: "聴こえる音は？", o1: opts, a1: opts.indexOf(name), s1Class: "opts n1",
         f: { question: "考える病気は？", options: c.disease.options, answer: c.disease.answer },
-        lead: name, expl: c.explanation, miss: `${c.story}（${name}が聴こえる）`, next: "次の患者",
+        lead: name, expl: c.explanation, miss: `${c.story}（${name}が聴こえる）`,
         after: (el) => { $(".play", el).onclick = () => play(c.profile); },
       };
     });

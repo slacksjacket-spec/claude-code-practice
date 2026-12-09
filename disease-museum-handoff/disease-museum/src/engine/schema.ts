@@ -326,6 +326,7 @@ export const Hall = z.object({
   wings: z.array(Wing).min(1),
   gacha: GachaSpec,
   stampOrder: z.array(z.string()).min(1),
+  renamedExhibits: z.record(z.string(), z.string()).optional(), // 旧 id → 新 id。保存済みのスタンプと進み具合を引き継ぐ
 }).superRefine((h, ctx) => {
   const exIds = h.wings.flatMap((w) => w.exhibits.map((e) => e.id));
   const wingIds = h.wings.map((w) => w.id);
@@ -335,6 +336,10 @@ export const Hall = z.object({
   for (const id of h.stampOrder) if (!exIds.includes(id)) ctx.addIssue({ code: "custom", message: `stampOrder に存在しない展示: ${id}` });
   for (const id of exIds) if (!h.stampOrder.includes(id)) ctx.addIssue({ code: "custom", message: `stampOrder に入っていない展示: ${id}` });
   for (const o of h.map.organs) if (!wingIds.includes(o.go)) ctx.addIssue({ code: "custom", message: `館内図の移動先が存在しない: ${o.go}` });
+  for (const [from, to] of Object.entries(h.renamedExhibits ?? {})) {
+    if (!exIds.includes(to)) ctx.addIssue({ code: "custom", message: `renamedExhibits の移し先が存在しない: ${to}` });
+    if (exIds.includes(from)) ctx.addIssue({ code: "custom", message: `renamedExhibits の旧 id がまだ使われている: ${from}` });
+  }
   if (h.gacha.wing && !wingIds.includes(h.gacha.wing)) ctx.addIssue({ code: "custom", message: `ガチャの置き場所が存在しない: ${h.gacha.wing}` });
   const itemIds = h.gacha.items.map((i) => i.id);
   for (const d of dup(itemIds)) ctx.addIssue({ code: "custom", message: `ガチャ景品 id が重複: ${d}` });

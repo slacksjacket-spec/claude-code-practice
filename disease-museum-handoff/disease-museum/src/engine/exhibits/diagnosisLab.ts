@@ -99,7 +99,7 @@ export const DiagnosisLab: ExhibitModule<"DiagnosisLab"> = {
         }
         const fbBox = $(".fbBox", root);
         ctx.feedback(fbBox, ok, ok ? `正解！ 残り予算ボーナス +${budget * PER_BUDGET}` : `正解は「${esc(dxNames[c.answer])}」`,
-          `${esc(c.explanation)}${flowHTML(d, c, done)}<div style="margin-top:10px"><button class="btn next">${i < q.length - 1 ? "次の患者" : "もう一巡"}</button></div>`);
+          `${esc(c.explanation)}${flowHTML(d, c, done)}<div style="margin-top:10px"><button class="btn next">${i < q.length - 1 ? "次へ" : "もう一巡"}</button></div>`);
         flowBind($(".flowBox", fbBox), d, c, ctx.sound.beep);
         $(".next", fbBox).onclick = () => {
           i++;

@@ -56,7 +56,7 @@ export const gcs: CustomModule<GcsData> = {
           }
           if (ok) { ctx.cheat.rewardIfUnpeeked(ex.id, $(".gcsTotal", root)); if (ctx.prog(okKey) >= d.stampAt) ctx.stamp(ex.id); }
           const fb = document.createElement("div"); $(".step2", root).append(fb);
-          ctx.feedback(fb, ok, title, `${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次の患者</button></div>`);
+          ctx.feedback(fb, ok, title, `${esc(c.explanation)}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
           $(".next", fb).onclick = () => { qi++; if (qi % q.length === 0) q = shuffle(d.cases); render(); };
         };
         if (!c.followUp) { done(all, all ? "正確な採点！" : "おしい。緑が正解"); return; }

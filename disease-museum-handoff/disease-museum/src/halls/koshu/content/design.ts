@@ -4,14 +4,15 @@ import type { GridData } from "../../../engine/games/grid.schema";
 const M = { review: "draft" as const, sources: [] as string[] };
 
 export const designContent: GridData = {
-  rowLabels: ["観察研究", "介入・統合"],
-  colLabels: ["", "", ""],
+  rowLabels: ["一時点", "時間を追う", "介入・統合"],
+  colLabels: ["", ""],
   cells: [
-    { id: "cross", row: 0, col: 0, label: "横断研究" },
-    { id: "cc", row: 0, col: 1, label: "症例対照研究" },
-    { id: "cohort", row: 0, col: 2, label: "コホート研究" },
-    { id: "rct", row: 1, col: 0, label: "ランダム化比較試験" },
-    { id: "meta", row: 1, col: 1, label: "メタアナリシス" },
+    { id: "eco", row: 0, col: 0, label: "生態学的研究", sub: "集団単位" },
+    { id: "cross", row: 0, col: 1, label: "横断研究", sub: "個人単位" },
+    { id: "cc", row: 1, col: 0, label: "症例対照研究", sub: "結果→過去" },
+    { id: "cohort", row: 1, col: 1, label: "コホート研究", sub: "曝露→将来" },
+    { id: "rct", row: 2, col: 0, label: "ランダム化比較試験" },
+    { id: "meta", row: 2, col: 1, label: "メタアナリシス" },
   ],
   question: "どの研究デザイン？",
   stampAt: 4,
@@ -28,7 +29,9 @@ export const designContent: GridData = {
       explanation: "エビデンスの階層の頂点。出版バイアスに注意（ファンネルプロット）。" },
     { ...M, id: "c6", who: "要旨", signs: ["過去のカルテから、30年前に放射線を浴びた作業員とそうでない作業員を特定", "その後の白血病の発症を比べた"], cell: "cohort",
       explanation: "過去にさかのぼって曝露群を決め、その後を追う後ろ向きコホート研究。" },
-    { ...M, id: "c7", who: "要旨", signs: ["国ごとの1人あたり塩分摂取量と脳卒中死亡率を比べた"], cell: "cross",
-      explanation: "集団単位の比較は生態学的研究（地域相関研究）。ここでは横断的な比較として分類。個人に当てはめると生態学的誤謬。" },
+    { ...M, id: "c7", who: "要旨", signs: ["国ごとの1人あたり塩分摂取量と脳卒中死亡率を比べた"], cell: "eco",
+      explanation: "国や地域など集団単位のデータを比べるのが生態学的研究（地域相関研究）。仮説づくりに使う。集団で見えた関係を個人に当てはめると生態学的誤謬になる。" },
+    { ...M, id: "c8", who: "要旨", signs: ["都道府県ごとの平均の飲酒量と肝硬変の死亡率を並べ、相関係数を求めた"], cell: "eco",
+      explanation: "都道府県という集団単位の比較なので生態学的研究。個人の飲酒と発症は分からない。" },
   ],
 };

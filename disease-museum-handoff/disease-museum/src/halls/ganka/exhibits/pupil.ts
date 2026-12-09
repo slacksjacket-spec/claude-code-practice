@@ -35,7 +35,7 @@ export const pupil: CustomModule<PupilData> = {
         <div class="pupRead"></div>
         <div class="pupBtns">${STATES.map((s) => `<button data-s="${s}" aria-pressed="${s === st}">${STATE_LABEL[s]}</button>`).join("")}</div>`,
         q1: "原因は？（ボタンでいろいろ試してから）", o1: c.options, a1: c.answer,
-        f: c.followUp, expl: c.explanation, miss: `${c.options[c.answer]}。`, miss1: `${c.story} 瞳孔の所見から考える原因は？`, next: "次の患者",
+        f: c.followUp, expl: c.explanation, miss: `${c.options[c.answer]}。`, miss1: `${c.story} 瞳孔の所見から考える原因は？`,
         after: () => {
       const show = () => {
         const [r, l] = pupils(c.pattern, c.side, st);

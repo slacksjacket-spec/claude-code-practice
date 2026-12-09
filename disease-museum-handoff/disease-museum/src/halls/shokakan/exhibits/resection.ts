@@ -90,7 +90,7 @@ export const resection: CustomModule<ResectionData> = {
         }
         const fb = $(".fbBox", root);
         ctx.feedback(fb, ok, ok ? `正解！${esc(c.answer)}` : `正解は「${esc(c.answer)}」（緑の範囲）`,
-          `${mine && !ok ? `あなたの切り方は「${esc(mine)}」。<br>` : ""}${esc(c.explanation)}${ans.note ? `<br><span class="small">${esc(ans.note)}</span>` : ""}<div style="margin-top:8px"><button class="btn next">次の患者</button></div>`);
+          `${mine && !ok ? `あなたの切り方は「${esc(mine)}」。<br>` : ""}${esc(c.explanation)}${ans.note ? `<br><span class="small">${esc(ans.note)}</span>` : ""}<div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
         $(".next", fb).onclick = () => { qi++; if (qi % q.length === 0) q = shuffle(d.cases); render(); };
       };
     }

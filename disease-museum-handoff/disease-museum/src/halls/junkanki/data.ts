@@ -97,7 +97,7 @@ export const hall: Hall = {
     {
       id: "w-er", label: "循環器ER", color: "cobalt", labelText: "light", headline: "胸が痛い、息が苦しい",
       exhibits: [
-        { id: "codeblue", no: 6, type: "Custom", kind: "codeBlue", title: "コードブルー", stampLabel: "蘇生",
+        { id: "er", no: 6, type: "Custom", kind: "codeBlue", title: "コードブルー", stampLabel: "蘇生",
           how: "モニターの波形を見て、心停止や不安定な不整脈に次の一手を打とう。ミス1回までならシナリオクリア。通算2シナリオでスタンプ。",
           // TODO(review) JRC蘇生ガイドライン2020
           cheatSheet: { ...D, sources: ["JRC蘇生ガイドライン2020"], title: "心停止アルゴリズム（要点）",
@@ -138,5 +138,6 @@ export const hall: Hall = {
     ],
   },
 
-  stampOrder: ["dojo", "calipers", "twelve", "axis", "sounds", "codeblue", "chest", "hf"],
+  stampOrder: ["dojo", "calipers", "twelve", "axis", "sounds", "er", "chest", "hf"],
+  renamedExhibits: { codeblue: "er" },
 };

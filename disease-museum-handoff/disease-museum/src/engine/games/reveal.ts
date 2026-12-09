@@ -55,7 +55,7 @@ export const reveal: CustomModule<RevealData> = {
         ctx.sound.ding(); ctx.award(coins, b);
         if (first) { firstOk++; if (ctx.prog(okKey) >= d.stampAt) ctx.stamp(ex.id); }
         const fb = $(".fbBox", root);
-        ctx.feedback(fb, true, first ? `正解！ +${coins}` : `正解（${coins}コイン）`, `${esc(it.explanation)}<div style="margin-top:8px"><button class="btn next">${qi < q.length - 1 ? "次の画像" : "結果を見る"}</button></div>`);
+        ctx.feedback(fb, true, first ? `正解！ +${coins}` : `正解（${coins}コイン）`, `${esc(it.explanation)}<div style="margin-top:8px"><button class="btn next">${qi < q.length - 1 ? "次へ" : "結果を見る"}</button></div>`);
         $(".next", fb).onclick = () => { qi++; render(); };
       }));
     }

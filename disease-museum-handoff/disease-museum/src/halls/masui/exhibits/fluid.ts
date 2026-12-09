@@ -43,7 +43,7 @@ export const fluidSpace: CustomModule<FluidData> = {
           if (!ok1) ctx.miss({ id: `${ex.id}-${p}`, src: ex.title, q: `${PRODUCTS[p].label} 1,000 mLのうち、血管内に残るのはおよそ？`, opts: shuffle([`${iv} mL`, ...shuffle([1000, 500, 250, 180, 120, 80].filter((v) => !near(v, iv))).slice(0, 2).map((v) => `${v} mL`)]), ans: `${iv} mL` });
           if (!ok) ctx.miss({ id: `${ex.id}-${c.id}`, src: ex.title, q: `${c.story}${f.question}`, opts: shuffle([f.options[f.answer], ...shuffle(f.options.filter((_, i) => i !== f.answer)).slice(0, 2)]), ans: f.options[f.answer] });
           if (ok && ok1 && ctx.prog(okKey) >= d.stampAt) ctx.stamp(ex.id);
-          ctx.feedback($(".fbBox", box), ok && ok1, ok && ok1 ? "両方正解！" : ok ? "②は正解！" : `正解は「${esc(f.options[f.answer])}」`, `${esc(c.explanation)}<br><span class="small">計算：Naの濃さの分は細胞外液（血管内1/4・間質3/4）へ、残りの自由水は体液全体（細胞内2/3）へ広がるとした模式。</span><div style="margin-top:8px"><button class="btn next">次の輸液</button></div>`);
+          ctx.feedback($(".fbBox", box), ok && ok1, ok && ok1 ? "両方正解！" : ok ? "②は正解！" : `正解は「${esc(f.options[f.answer])}」`, `${esc(c.explanation)}<br><span class="small">計算：Naの濃さの分は細胞外液（血管内1/4・間質3/4）へ、残りの自由水は体液全体（細胞内2/3）へ広がるとした模式。</span><div style="margin-top:8px"><button class="btn next">次へ</button></div>`);
           $(".next", box).onclick = () => { qi++; if (qi % q.length === 0) q = shuffle(d.cases); render(); };
         }));
       };

@@ -30,7 +30,7 @@ export const mallampati: CustomModule<AirwayData> = {
       head: `<div class="finding" style="border:3px solid var(--line);border-radius:14px;background:var(--bg);padding:10px 12px;font-weight:800">${esc(c.story)}</div>${mouth(c.cls)}`,
       q1: "Mallampati分類は？（座って口を大きく開け、舌を出し、声は出さない）", o1: CLS.map((k) => `クラス${k}`), a1: c.cls - 1, s1Class: "classes",
       f: c.followUp, lead: `クラス${CLS[c.cls - 1]}：${SEEN[c.cls]}`, expl: c.explanation,
-      miss: c.story, miss1: `口を開けると「${SEEN[c.cls]}」。Mallampati分類は？`, next: "次の患者",
+      miss: c.story, miss1: `口を開けると「${SEEN[c.cls]}」。Mallampati分類は？`,
     }));
   },
 };
