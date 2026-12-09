@@ -1,7 +1,8 @@
-// 公衆衛生の現場（共通ゲーム scenario）。症例は架空。TODO(review) 届出の期限（食品衛生法、感染症法）、接触者健診
+// 公衆衛生の現場（共通ゲーム scenario）。症例は架空。
+// 届出は食品衛生法63条（直ちに最寄りの保健所長）・同施行規則72条（24時間以内）と感染症法12条（二類は直ちに）をe-Govの原文で照合（2026-12）。TODO(review) 接触者健診の進め方
 import type { ScenarioData } from "../../../engine/games/scenario.schema";
 
-const M = { review: "draft" as const, sources: [] as string[] };
+const M = { review: "draft" as const, sources: ["食品衛生法 第63条・食品衛生法施行規則 第72条", "感染症の予防及び感染症の患者に対する医療に関する法律 第12条（e-Gov法令検索）"] };
 
 export const scenarioContent: ScenarioData = {
   maxMistakes: 1, stampAt: 2,
@@ -9,8 +10,8 @@ export const scenarioContent: ScenarioData = {
     { ...M, id: "food", title: "食中毒の集団発生", patient: "診療所の医師。同じ弁当を食べた5人が、相次いで下痢と嘔吐で受診した。",
       steps: [
         { vitals: "5人とも同じ仕出し弁当", situation: "まずすることは？", answer: 0,
-          options: ["食中毒を疑い、保健所に届け出る（24時間以内）", "様子を見る", "弁当屋に直接注意する", "報道機関に連絡する"],
-          explanation: "医師は食中毒（疑いを含む）を診断したら、24時間以内に保健所長へ届け出る（食品衛生法）。" },
+          options: ["食中毒を疑い、24時間以内に最寄りの保健所長に届け出る", "様子を見る", "弁当屋に直接注意する", "報道機関に連絡する"],
+          explanation: "医師は食中毒の患者（疑いを含む）を診断したら、直ちに最寄りの保健所長へ届け出る（食品衛生法63条。施行規則72条で文書・電話・口頭により24時間以内）。" },
         { vitals: "保健所が調査を開始", situation: "原因を特定するために、保健所がまずすることは？", answer: 0,
           options: ["症例の定義を決め、食べたもの・発症時刻を調べて流行曲線を描く", "全員に抗菌薬を配る", "弁当屋を無期限に閉鎖", "何もしない"],
           explanation: "記述疫学（人・場所・時間）から仮説を立て、検便や残品の検査で確かめる。" },
