@@ -28,5 +28,17 @@ export const versusContent: ExhibitOf<"VersusQuiz">["data"] = {
         { text: "結膜に濾胞、角膜に点状の混濁", side: "a" },
         { text: "結膜の乳頭増殖、目やにに好酸球", side: "b" },
       ] },
+    { ...M, id: "myopia-hyperopia", title: "近視 vs 遠視",
+      a: { name: "近視", color: "cobalt", traits: ["遠くがぼやける", "凹レンズ", "網膜剝離に注意"] },
+      b: { name: "遠視", color: "sun", traits: ["近くが見づらい", "凸レンズ", "内斜視・弱視"] },
+      clues: [
+        { text: "像が網膜の前で結ぶ", side: "a" },
+        { text: "像が網膜の後ろで結ぶ", side: "b" },
+        { text: "凹レンズで矯正", side: "a" },
+        { text: "凸レンズで矯正", side: "b" },
+        { text: "眼軸が長い", side: "a" },
+        { text: "子どもの調節性内斜視の原因", side: "b" },
+        { text: "強度だと網膜剝離や緑内障が起こりやすい", side: "a" },
+      ] },
   ],
 };

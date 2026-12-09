@@ -39,5 +39,17 @@ export const versusContent: ExhibitOf<"VersusQuiz">["data"] = {
         { text: "SIADHやLambert-Eaton症候群を合併", side: "b" },
         { text: "タバコを吸わない女性にも多い", side: "a" },
       ] },
+    { ...M, id: "ards-cpe", title: "ARDS vs 心原性肺水腫",
+      a: { name: "ARDS", color: "tomato", traits: ["透過性の亢進", "敗血症・誤嚥・外傷", "PEEP"] },
+      b: { name: "心原性肺水腫", color: "cobalt", traits: ["静水圧の上昇", "心不全", "利尿薬"] },
+      clues: [
+        { text: "敗血症の翌日から両肺のすりガラス影", side: "a" },
+        { text: "BNP高値、心エコーで左室の動きが悪い", side: "b" },
+        { text: "PEEP 5以上でP/F比 150（中等症）", side: "a" },
+        { text: "心拡大、肺門部の蝶形陰影、Kerley B線", side: "b" },
+        { text: "利尿薬と血管拡張薬ですぐ楽になる", side: "b" },
+        { text: "低一回換気量（6 mL/kg）と高めのPEEPで肺を守る", side: "a" },
+        { text: "損傷から1週間以内に起こる", side: "a" },
+      ] },
   ],
 };
