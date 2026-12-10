@@ -1,8 +1,10 @@
 // コードブルー。症例は架空。
-// TODO(review) JRC蘇生ガイドライン2020・ACLSの手順（ショック後すぐCPR、アドレナリン・アミオダロンの投与時期と量、徐脈・頻拍のアルゴリズム）と照合
+// 心停止の部分はJRC蘇生ガイドライン2020 第2章ALS（日本蘇生協議会の公開PDF）で照合（2026-12）：アドレナリン1 mgを3〜5分ごと、ショック非適応リズムではできるだけ早く、
+//   難治性VF/無脈性VTにアミオダロン300 mg（使えなければニフェカラント0.3 mg/kgかリドカイン1〜1.5 mg/kg）。2回目のショック後というタイミングはAHAのアルゴリズム。
+// TODO(review) 徐脈・頻拍のアルゴリズム（JRCでは図のため本文から未照合）。JRC蘇生ガイドライン2025は書籍で発刊予定
 import type { CodeBlueData } from "../exhibits/codeBlue.schema";
 
-const M = { review: "draft" as const, sources: ["JRC蘇生ガイドライン2020"] };
+const M = { review: "draft" as const, sources: ["JRC蘇生ガイドライン2020 第2章 成人の二次救命処置 https://www.jrc-cpr.org/jrc-guideline-2020/"] };
 
 export const codeBlueContent: CodeBlueData = {
   maxMistakes: 1,
@@ -24,10 +26,10 @@ export const codeBlueContent: CodeBlueData = {
           explanation: "ショック適応のリズムが続いていれば、2分ごとにショック＋CPRをくり返す。" },
         { rhythm: "vf", vitals: "CPR中・静脈路あり", situation: "2回目のショックのあとCPR中。静脈路がとれた。薬は？", answer: 0,
           options: ["アドレナリン1mgを静注（3〜5分ごと）", "アトロピン1mg", "アデノシン6mg", "ベラパミル"],
-          explanation: "ショック適応のリズムでは、2回目のショックのあとからアドレナリン1mgを3〜5分ごと。" },
+          explanation: "ショック適応のリズムでは電気ショックとCPRを優先し、アドレナリン1 mgを3〜5分ごと（AHAのアルゴリズムでは2回目のショックのあとから）。" },
         { rhythm: "vf", vitals: "3回目のショック後", situation: "3回目のショックのあとも心室細動が続く。追加する薬は？", answer: 0,
           options: ["アミオダロン300mgを静注", "アトロピン", "カルシウム製剤", "炭酸水素ナトリウム"],
-          explanation: "ショックに反応しない心室細動・無脈性心室頻拍には、抗不整脈薬（アミオダロン300mg、または ニフェカラント、リドカイン）。" },
+          explanation: "ショックに反応しない心室細動・無脈性心室頻拍には、抗不整脈薬（アミオダロン300 mg。使えなければニフェカラント0.3 mg/kgかリドカイン1〜1.5 mg/kg）。" },
         { rhythm: "sinusTachy", vitals: "HR 110  BP 96/60  SpO2 94%", situation: "自己心拍が再開した（ROSC）。次にすることは？", answer: 0,
           options: ["12誘導心電図をとり、原因（急性冠症候群など）を調べて集中治療へ", "すぐに帰宅させる", "予防的にもう一度ショックする", "アドレナリンを続ける"],
           explanation: "ROSC後は、12誘導でST上昇を探し、緊急冠動脈造影を考える。呼吸・循環の管理と体温管理。" },
