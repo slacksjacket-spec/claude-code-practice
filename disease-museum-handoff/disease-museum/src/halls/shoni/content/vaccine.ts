@@ -1,9 +1,9 @@
 // 予防接種の種類と間隔（共通ゲーム grid）。
 // 出典：厚生労働省「ワクチンの接種間隔の規定変更に関するお知らせ」（2020年10月）。注射生ワクチンどうしは27日以上、それ以外の組み合わせは制限なし。
-// TODO(review) 定期接種の対象・時期は改正が多いので要確認
+// 対象と時期は予防接種法施行令 第3条（MR 生後12〜24月、BCG 1歳まで、HPV 小6〜高1相当の女子）と厚生労働省「定期接種実施要領」（注射生ワクチン間は27日以上、ロタは出生14週6日後まで）の原文で照合（2026-12）
 import type { GridData } from "../../../engine/games/grid.schema";
 
-const M = { review: "draft" as const, sources: ["厚生労働省 ワクチンの接種間隔の規定変更に関するお知らせ https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou03/rota_index_00003.html"] };
+const M = { review: "draft" as const, sources: ["厚生労働省 ワクチンの接種間隔の規定変更に関するお知らせ https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou03/rota_index_00003.html", "厚生労働省 定期接種実施要領 https://www.mhlw.go.jp/content/001744583.pdf"] };
 
 export const vaccineContent: GridData = {
   rowLabels: ["種類"],
