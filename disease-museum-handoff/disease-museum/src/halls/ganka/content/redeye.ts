@@ -1,4 +1,5 @@
-// 赤い目ラボ（DiagnosisLab）。値は架空。確率バーはイメージ値。TODO(review)
+// 赤い目ラボ（DiagnosisLab）。値は架空。確率バーはイメージ値。
+// 流行性角結膜炎は日本眼科学会「ウイルス性結膜炎診療ガイドライン（2025年版）」で照合（2026-12）。TODO(review) ほかの所見（急性緑内障・ぶどう膜炎）
 import type { ExhibitOf } from "../../../engine/schema";
 
 const M = { review: "draft" as const, sources: [] as string[] };
@@ -30,7 +31,7 @@ export const redeyeContent: ExhibitOf<"DiagnosisLab">["data"] = {
       flow: { prior: [35, 25, 20, 5, 5, 10], priorWhy: "両目の充血と目やに。", steps: [{ test: "dis", finding: "膿性", why: "細菌性らしい。", probs: [80, 10, 3, 2, 3, 2] }], note: "" } },
     { ...M, who: "25歳 男性", vignette: "1週間前に子どもがプールのあと目が赤かった。片目から始まり両目に。耳の前のリンパ節が腫れる。", faceColor: "#F2D0AE", answer: 1,
       results: r({ va: ["やや低下", true], iop: ["正常", false], slit: ["結膜の濾胞、角膜に点状の混濁", true], dis: ["水っぽい漿液性", true], adeno: ["陽性", true], pupil: ["正常", false] }),
-      explanation: "アデノウイルスの流行性角結膜炎。感染力が強く、手洗いと器具の消毒。学校は医師が許可するまで出席停止。",
+      explanation: "アデノウイルスの流行性角結膜炎。潜伏期7〜14日、耳前リンパ節の腫脹・圧痛、発症1週前後に角膜上皮下浸潤。感染力が強く、手洗いと器具の消毒。学校は医師が許可するまで出席停止（第三種）。",
       flow: { prior: [20, 40, 20, 5, 5, 10], priorWhy: "接触歴と耳前リンパ節腫脹。", steps: [{ test: "adeno", finding: "陽性", why: "確定的。", probs: [2, 95, 1, 0, 1, 1] }], note: "" } },
     { ...M, who: "20歳 女性", vignette: "春になると目がかゆく、くしゃみと鼻水も。", faceColor: "#F6D9BE", answer: 2,
       results: r({ va: ["正常", false], iop: ["正常", false], slit: ["結膜の乳頭増殖、むくみ", true], dis: ["さらさらした水っぽい目やに", true], adeno: ["陰性", false], pupil: ["正常", false] }),
