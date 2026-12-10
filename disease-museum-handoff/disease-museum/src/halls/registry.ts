@@ -20,7 +20,7 @@ export const HALLS: HallEntry[] = [
   { id: "shoni", no: 12, title: "小児ホール", catch: "曲線と熱型と月齢で、子どもを診る。", stamps: 11 },
   { id: "sanfujinka", no: 11, title: "産科・婦人科ホール", catch: "波形を読み、2つの命を同時に見守る。", stamps: 11 },
   { id: "kansen", no: 10, title: "感染症ホール", catch: "菌を見て、薬を選んで、広げない。", stamps: 10 },
-  { id: "meneki", no: 9, title: "免疫・膠原病ホール", catch: "光る核を読み、関節と血管の暴走を止める。", stamps: 9 },
+  { id: "meneki", no: 9, title: "免疫・膠原病ホール", catch: "光る核を読み、関節と血管の暴走を止める。", stamps: 10 },
   { id: "shinkei", no: 8, title: "神経ホール", catch: "症状から場所を当てる、局在診断の探偵。", stamps: 11 },
   { id: "ketsueki", no: 7, title: "血液ホール", catch: "血球の形と数字から、一滴の血を読む。", stamps: 9 },
   { id: "naibunpi", no: 6, title: "内分泌・代謝ホール", catch: "上がる？下がる？フィードバックから原因を当てる。", stamps: 10 },

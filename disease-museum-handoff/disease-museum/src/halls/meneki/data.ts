@@ -10,12 +10,13 @@ import { versusContent } from "./content/versus";
 import { allergyContent } from "./content/allergy";
 import { scenarioContent } from "./content/scenario";
 import { raContent } from "./content/ra";
+import { anaphylaxisContent } from "./content/anaphylaxis";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "meneki", no: 9, title: "免疫・膠原病ホール",
-  catch: "味方のはずの免疫が、自分を攻める。抗体と関節と血管を読み解こう。展示をクリアしてスタンプを9つ集めよう。",
+  catch: "味方のはずの免疫が、自分を攻める。抗体と関節と血管を読み解こう。展示をクリアしてスタンプを10つ集めよう。",
   ticketNote: "光る核に、病気の名前が書いてある。まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "免疫・膠原病ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -76,10 +77,11 @@ export const hall: Hall = {
           cheatSheet: { ...D, title: "アレルギーの4つの型（Coombs分類）",
             html: `<table><tr><th>I型</th><td>IgEと肥満細胞。数分。アナフィラキシー、じんましん、花粉症、喘息</td></tr><tr><th>II型</th><td>細胞の表面への抗体。自己免疫性溶血性貧血、ITP、Goodpasture症候群、不適合輸血</td></tr><tr><th>III型</th><td>免疫複合体。血清病、SLE、溶連菌感染後糸球体腎炎</td></tr><tr><th>IV型</th><td>T細胞。1〜2日。接触皮膚炎、ツベルクリン反応、移植片対宿主病</td></tr></table><p>受容体に対する抗体（バセドウ病、重症筋無力症）はII型に入れるか、V型として分ける。</p>` },
           data: allergyContent },
+        { id: "anaphylaxis", no: 9, type: "Custom", kind: "criteria", title: "アナフィラキシーの診断", stampLabel: "アナフィラキシー", how: "所見から診断基準に入るものを全部チェックし、基準1・基準2・満たさないを判断しよう。両方正解を通算3回でスタンプ。", cheatSheet: { review: "draft", sources: ["日本アレルギー学会 アナフィラキシーガイドライン2022（2026年改訂版）"], title: "アナフィラキシー", html: `<table><tr><th>基準1</th><td>急速な皮膚・粘膜症状＋（重度の呼吸器症状／血圧低下・臓器不全／重度の消化器症状）の少なくとも1つ</td></tr><tr><th>基準2</th><td>既知・ほぼ確実なアレルゲンに曝露後、皮膚症状がなくても血圧低下・気管支攣縮・喉頭症状</td></tr><tr><th>血圧低下</th><td>成人：収縮期90未満／乳児〜10歳：70＋2×年齢 未満／ベースから30%超の低下</td></tr><tr><th>治療</th><td>アドレナリン0.01 mg/kgを大腿中央の前外側に筋注（最大 成人0.5 mg・小児0.3 mg）。5〜15分ごとに再投与。仰臥位で下肢挙上、急に立たせない。酸素、太い静脈路から生理食塩水</td></tr></table><p>二相性反応は成人の最大23%、小児の最大11%。院外ではエピペン®（筋注）やネフィー®（点鼻）。</p>` }, data: anaphylaxisContent },
       ] },
     { id: "w-er", label: "免疫ER", color: "cobalt", labelText: "light", headline: "暴走を止める",
       exhibits: [
-        { id: "er", no: 9, type: "Custom", kind: "scenario", title: "免疫ER", stampLabel: "ER",
+        { id: "er", no: 10, type: "Custom", kind: "scenario", title: "免疫ER", stampLabel: "ER",
           how: "アナフィラキシー、強皮症腎クリーゼ、巨細胞性動脈炎。次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -99,5 +101,5 @@ export const hall: Hall = {
       { ...D, id: "igd", name: "IgD", rarity: 4, weight: 6, color: "#F3EEDF", text: "B細胞の表面にいる、なぞの多い抗体。" },
     ],
   },
-  stampOrder: ["ana", "memory", "fever", "hand", "ra", "vasc", "versus", "allergy", "er"],
+  stampOrder: ["ana", "memory", "fever", "hand", "ra", "vasc", "versus", "allergy", "anaphylaxis", "er"],
 };
