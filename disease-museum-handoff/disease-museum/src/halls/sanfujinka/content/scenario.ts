@@ -1,4 +1,7 @@
-// 産婦人科ER（共通ゲーム scenario）。症例は架空。TODO(review) 弛緩出血の対応、子癇の治療、異所性妊娠破裂の対応
+// 産婦人科ER（共通ゲーム scenario）。症例は架空。
+// 弛緩出血は「産科危機的出血への対応指針2022」（日本産科婦人科学会ほか、学会公開PDF）で照合（2026-12）：SI 1は約1.5 L・1.5は約2.5 L、SI 1.5以上・産科DICスコア8点以上・
+//   フィブリノゲン150 mg/dL未満で危機的出血を宣言して直ちに輸血、FFPと赤血球を1:1に近く。
+// TODO(review) 子癇の治療、異所性妊娠破裂の対応（産婦人科診療ガイドライン産科編2026は書籍、2023年版PDFは公開終了）
 import type { ScenarioData } from "../../../engine/games/scenario.schema";
 
 const M = { review: "draft" as const, sources: [] as string[] };
