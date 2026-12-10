@@ -29,6 +29,6 @@ export const abortionContent: GridData = {
     { ...M, id: "complete", who: "7週", signs: ["かたまりが出たあと出血がおさまった", "子宮内は空", "子宮口は閉じた"], cell: "complete", treatment: 2,
       explanation: "全部出て子宮が戻った。経過観察。" },
     { ...M, id: "threat2", who: "12週", signs: ["軽い下腹部の張り", "出血少量", "胎児心拍あり", "子宮口は閉じている"], cell: "threat", treatment: 0,
-      explanation: "切迫流産。胎児心拍が確認できれば、多くはそのまま続く。" },
+      explanation: "胎児心拍が確認できれば、多くはそのまま続く。" },
   ],
 };

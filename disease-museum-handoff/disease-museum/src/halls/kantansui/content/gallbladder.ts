@@ -32,7 +32,7 @@ export const gallbladderContent: GridData = {
     { ...M, id: "porcelain", who: "75歳 女性", signs: ["症状はない", "胆石あり", "CTで胆嚢の壁が卵の殻のように石灰化"], cell: "asx", treatment: 3,
       explanation: "陶器様胆嚢。胆嚢癌との関連があり、症状がなくても胆摘を考える。無症候性胆石の例外。" },
     { ...M, id: "acalculous", who: "70歳 男性", signs: ["広範囲の熱傷でICUに入院中", "長く絶食、中心静脈栄養", "発熱、胆嚢腫大、結石なし"], cell: "acalc", treatment: 2,
-      explanation: "無石胆嚢炎。重症患者・絶食・中心静脈栄養で胆汁がうっ滞して起こる。壊疽や穿孔を起こしやすく、抗菌薬と経皮的胆嚢ドレナージ。" },
+      explanation: "重症患者・絶食・中心静脈栄養で胆汁がうっ滞して起こる。壊疽や穿孔を起こしやすく、抗菌薬と経皮的胆嚢ドレナージ。" },
     { ...M, id: "polyp", who: "52歳 男性", signs: ["健診のエコーで胆嚢ポリープ", "広基性で12 mm", "症状はない"], cell: "lesion", treatment: 3,
       explanation: "10 mm以上、広基性、増大するポリープは胆嚢癌を否定できないので胆摘。" },
     { ...M, id: "cholesterol", who: "40歳 女性", signs: ["健診のエコーで胆嚢ポリープ", "有茎性で5 mm、多発", "症状はない"], cell: "lesion", treatment: 1,
