@@ -1,7 +1,7 @@
-// 熱傷の深さ（共通ゲーム depth）。TODO(review) 深さの分類と治療、各症例の所見
+// 熱傷の深さ（共通ゲーム depth）。深度分類（I度・浅達性II度・深達性II度・III度の臨床症状）は熱傷診療ガイドライン（第3版）2023の表で照合（2026-12）
 import type { DepthData } from "../../../engine/games/depth.schema";
 
-const M = { review: "draft" as const, sources: [] as string[] };
+const M = { review: "draft" as const, sources: ["日本皮膚科学会 熱傷診療ガイドライン（第3版）2023"] };
 
 export const burnContent: DepthData = {
   lesionLabel: "熱傷",

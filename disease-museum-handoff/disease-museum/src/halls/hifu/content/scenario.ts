@@ -1,7 +1,9 @@
-// 皮膚ER（共通ゲーム scenario）。症例は架空。TODO(review) SJS/TENの対応、壊死性筋膜炎、熱傷の初期輸液（Parkland）
+// 皮膚ER（共通ゲーム scenario）。症例は架空。
+// SJS/TENは日本皮膚科学会「重症多形滲出性紅斑 SJS・TEN診療ガイドライン」（診断基準2016）、熱傷は「熱傷診療ガイドライン（第3版）2023」の原文（学会公開PDF）で照合（2026-12）。
+// TODO(review) 壊死性筋膜炎
 import type { ScenarioData } from "../../../engine/games/scenario.schema";
 
-const M = { review: "draft" as const, sources: [] as string[] };
+const M = { review: "draft" as const, sources: ["日本皮膚科学会 重症多形滲出性紅斑 スティーヴンス・ジョンソン症候群・中毒性表皮壊死症診療ガイドライン（2016）", "日本皮膚科学会 熱傷診療ガイドライン（第3版）2023"] };
 
 export const scenarioContent: ScenarioData = {
   maxMistakes: 1, stampAt: 2,
@@ -13,7 +15,7 @@ export const scenarioContent: ScenarioData = {
           explanation: "重症薬疹。原因薬の中止がいちばん大事。眼の後遺症を防ぐため眼科と連携。" },
         { vitals: "表皮剝離が広がる", situation: "皮膚がはがれる範囲が増えてきた。", answer: 0,
           options: ["ステロイドなどの全身治療と、熱傷に準じた皮膚・輸液・感染の管理", "様子を見る", "原因薬を再開", "外用だけ"],
-          explanation: "10%未満がSJS、30%以上がTEN。免疫グロブリンや血漿交換も選択肢。" },
+          explanation: "日本の診断基準では表皮剝離が体表面積の10%未満ならSJS、10%以上ならTEN（国際基準では10〜30%をSJS/TENオーバーラップ、30%以上をTENとする）。ステロイド全身投与に加え、免疫グロブリン大量療法や血漿交換も選択肢。" },
       ] },
     { ...M, id: "nf", title: "壊死性筋膜炎", patient: "60歳 男性。糖尿病。足をすりむいた2日後。",
       steps: [
@@ -31,7 +33,7 @@ export const scenarioContent: ScenarioData = {
           explanation: "上気道のむくみは時間とともに進む。早めに気道を確保。" },
         { vitals: "II〜III度 40%", situation: "最初の24時間の輸液量の目安は？（Parkland）", answer: 0,
           options: ["4 mL × 60 kg × 40 ＝ 9,600 mL、半分を最初の8時間で", "1,000 mLで十分", "4 mL × 60 kg ＝ 240 mL", "輸液しない"],
-          explanation: "Parkland法：4 mL × 体重 × 熱傷面積（%）。最初の8時間に半分。尿量（0.5 mL/kg/時）を見て調整。" },
+          explanation: "Parkland法：4 mL × 体重 × 熱傷面積（%）の乳酸リンゲル液、最初の8時間に半分。熱傷診療ガイドラインは2〜4 mL/kg/%TBSAとし、過剰輸液（fluid creep）に注意して尿量（成人0.5 mL/kg/時以上）を見ながら調整する。" },
       ] },
   ],
 };
