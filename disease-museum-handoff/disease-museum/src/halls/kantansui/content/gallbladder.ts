@@ -1,5 +1,7 @@
 // 胆のうの4マス（共通ゲーム grid）。症例はすべて架空。
-// TODO(review) 胆嚢ポリープ10 mm以上で胆摘、陶器様胆嚢の扱い、無石胆嚢炎の対応は国試の定番として記憶から書いた
+// 出典：胆石症診療ガイドライン2021（日本消化器病学会、学会公開PDF）で照合（2026-12）：無症状胆嚢結石は予防的胆摘を推奨しない。
+//   胆嚢癌の高危険群（3 cm以上の大結石、10 mm以上のポリープ、陶器様胆嚢、壁肥厚、充満結石）は胆摘を検討。陶器様胆嚢の癌合併は近年の報告で約6%
+// TODO(review) 無石胆嚢炎の対応（急性胆管炎・胆嚢炎診療ガイドライン、jshbps.jp）
 import type { GridData } from "../../../engine/games/grid.schema";
 
 const M = { review: "draft" as const, sources: [] as string[] };
@@ -30,7 +32,7 @@ export const gallbladderContent: GridData = {
     { ...M, id: "silent", who: "55歳 男性", signs: ["健診のエコーで胆石", "症状はない", "胆嚢壁は正常"], cell: "asx", treatment: 1,
       explanation: "無症候性胆石は原則として経過観察。" },
     { ...M, id: "porcelain", who: "75歳 女性", signs: ["症状はない", "胆石あり", "CTで胆嚢の壁が卵の殻のように石灰化"], cell: "asx", treatment: 3,
-      explanation: "陶器様胆嚢。胆嚢癌との関連があり、症状がなくても胆摘を考える。無症候性胆石の例外。" },
+      explanation: "陶器様胆嚢。胆嚢癌の高危険群のひとつとして、症状がなくても胆摘を考える（無症候性胆石の例外）。ただし近年の報告では癌の合併は約6%で、かつて言われたほど高くはない。" },
     { ...M, id: "acalculous", who: "70歳 男性", signs: ["広範囲の熱傷でICUに入院中", "長く絶食、中心静脈栄養", "発熱、胆嚢腫大、結石なし"], cell: "acalc", treatment: 2,
       explanation: "重症患者・絶食・中心静脈栄養で胆汁がうっ滞して起こる。壊疽や穿孔を起こしやすく、抗菌薬と経皮的胆嚢ドレナージ。" },
     { ...M, id: "polyp", who: "52歳 男性", signs: ["健診のエコーで胆嚢ポリープ", "広基性で12 mm", "症状はない"], cell: "lesion", treatment: 3,
