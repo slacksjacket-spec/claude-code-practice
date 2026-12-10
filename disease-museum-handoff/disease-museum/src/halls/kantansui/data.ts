@@ -3,13 +3,14 @@
 import type { Hall } from "../../engine/schema";
 import { face } from "../../engine/face";
 import { gallbladderContent } from "./content/gallbladder";
+import { hbvReactContent } from "./content/hbvReact";
 
 export const hall: Hall = {
   id: "kantansui",
   no: 3,
   title: "肝胆膵ホール",
   version: "ver.2",
-  catch: "診断して、治療して、ときどきガチャを回す。展示をクリアしてスタンプを9つ集めよう。",
+  catch: "診断して、治療して、ときどきガチャを回す。展示をクリアしてスタンプを10つ集めよう。",
   ticketNote: "正解でコイン、まちがいは収蔵庫へ",
   footerNote: "肝細胞癌の治療分岐は2021年版の骨格を使用（2025年版で改訂あり）。",
 
@@ -453,8 +454,9 @@ export const hall: Hall = {
             passScore: 5,
           },
         },
+        { id: "hbvre", no: 4, type: "Custom", kind: "grid", title: "化学療法の前のHBV対策", stampLabel: "再活性化", how: "化学療法や免疫抑制の前のHBVマーカーから区分を選び、対応を決めよう。両方正解を通算4人でスタンプ。", cheatSheet: { review: "draft", sources: ["日本肝臓学会 免疫抑制・化学療法により発症するB型肝炎対策ガイドライン"], title: "HBV再活性化の対策", html: `<table><tr><th>スクリーニング</th><td>治療前に全員でHBs抗原・HBc抗体・HBs抗体</td></tr><tr><th>キャリア</th><td>HBs抗原陽性。肝臓専門医に相談し、治療前にできるだけ早く核酸アナログ（ETV・TDF・TAF）</td></tr><tr><th>既往感染</th><td>HBs抗原陰性でHBc抗体かHBs抗体が陽性。HBV DNAをモニタリングし、20 IU/mL（1.3 LogIU/mL）以上で直ちに核酸アナログ</td></tr><tr><th>間隔</th><td>リツキシマブ・フルダラビン・移植：月1回、終了後少なくとも12か月／通常の化学療法：1〜3か月ごと／免疫抑制療法：開始・変更後6か月は月1回</td></tr></table><p>HBs抗原陰性からの再活性化による肝炎が de novo B型肝炎。劇症化しやすい。</p>` }, data: hbvReactContent },
         {
-          id: "hcc", no: 4, type: "AlgorithmBoard",
+          id: "hcc", no: 5, type: "AlgorithmBoard",
           title: "肝細胞癌 治療すごろく", stampLabel: "肝癌すごろく",
           how: "患者カードを見て分かれ道を選び、ゴールで治療を決めよう。まちがえるとコマが戻る。4人ゴールでスタンプ。",
           // TODO(review) 2021年版の骨格。2025年版（第6版）に合わせるか要判断（ROADMAP 要レビュー一覧）
@@ -596,7 +598,7 @@ export const hall: Hall = {
     {
       id: "w-gb", label: "胆のうウィング", color: "bile", headline: "石が生まれる場所",
       exhibits: [
-        { id: "gb", no: 5, type: "Custom", kind: "grid", title: "胆のうの4マス", stampLabel: "胆のう",
+        { id: "gb", no: 6, type: "Custom", kind: "grid", title: "胆のうの4マス", stampLabel: "胆のう",
           how: "胆石の有無と症状から胆のうの病気をマスで選び、対応を決めよう。両方正解を通算4人でスタンプ。",
           cheatSheet: { review: "draft", sources: [], title: "胆のうの病気の対応",
             html: `<table><tr><th>症候性胆石</th><td>腹腔鏡下胆嚢摘出術</td></tr><tr><th>急性胆嚢炎</th><td>手術に耐えられれば早期の腹腔鏡下胆摘。耐えられなければ胆嚢ドレナージ</td></tr><tr><th>無症候性胆石</th><td>経過観察（陶器様胆嚢などは胆摘を考える）</td></tr><tr><th>無石胆嚢炎</th><td>ICU・絶食・中心静脈栄養。抗菌薬と経皮的胆嚢ドレナージ</td></tr><tr><th>胆嚢ポリープ</th><td>10 mm以上・広基性・増大は胆摘。小さい有茎性は経過観察</td></tr><tr><th>胆嚢腺筋腫症</th><td>RAS・コメット様エコー。経過観察</td></tr></table>` },
@@ -607,7 +609,7 @@ export const hall: Hall = {
       id: "w-duct", label: "胆管ウィング", color: "mint", headline: "つまると、あぶない",
       exhibits: [
         {
-          id: "er", no: 6, type: "EmergencySim",
+          id: "er", no: 7, type: "EmergencySim",
           title: "胆管炎ER", stampLabel: "胆管炎ER",
           how: "救急外来に胆管炎の患者が3人。重症度を判定して、指示を出そう。まちがえると時間が過ぎて容体が悪化する。",
           // TODO(review) 試作からの転記。TG18 の原文とは未照合（診断基準・重症度の閾値・対応）
@@ -689,7 +691,7 @@ export const hall: Hall = {
       id: "w-pan", label: "膵ウィング", color: "sun", headline: "数えて、見きわめる",
       exhibits: [
         {
-          id: "panc", no: 7, type: "ScoreAttack",
+          id: "panc", no: 8, type: "ScoreAttack",
           title: "急性膵炎 重症度判定", stampLabel: "膵炎判定",
           how: "予後因子タイムアタックと造影CT判定の2種目。それぞれ2回ずつ正解でスタンプ。検査値は毎回ランダムに変わる。",
           // 予後因子の閾値は厚労省2008年基準で確認済み（ROADMAP）。造影CT Grade の配点は未照合 TODO(review)
@@ -781,7 +783,7 @@ export const hall: Hall = {
       id: "w-vs", label: "対決の間", color: "tomato", labelText: "light", headline: "似たもの同士、白黒つける",
       exhibits: [
         {
-          id: "versus", no: 8, type: "VersusQuiz",
+          id: "versus", no: 9, type: "VersusQuiz",
           title: "ヒントはどっちの味方？", stampLabel: "対決",
           how: "ヒントがどちらの病気のものか左右で答えよう。連続正解でコンボ。6問中5問以上でスタンプ。",
           data: {
@@ -860,7 +862,7 @@ export const hall: Hall = {
       id: "w-marker", label: "マーカーの間", color: "#FFB38A", headline: "この数値、だれのもの？",
       exhibits: [
         {
-          id: "memory", no: 9, type: "MemoryMatch",
+          id: "memory", no: 10, type: "MemoryMatch",
           title: "マーカー神経衰弱", stampLabel: "マーカー",
           how: "マーカーや抗体（黄色）と、それが目印になる病気をペアでめくろう。20手以内ならボーナス。",
           data: {
@@ -904,6 +906,6 @@ export const hall: Hall = {
     ],
   },
 
-  stampOrder: ["lab", "portal", "hbv", "hcc", "gb", "er", "panc", "versus", "memory"],
+  stampOrder: ["lab", "portal", "hbv", "hbvre", "hcc", "gb", "er", "panc", "versus", "memory"],
   renamedExhibits: { vs: "versus" },
 };
