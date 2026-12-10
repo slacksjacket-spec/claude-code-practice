@@ -1,8 +1,9 @@
 // 認知症を見分けろ（共通ゲーム grid）。症例はすべて架空。
-// TODO(review) 各病型の典型像と対応として書いた。治る認知症を見逃さない、が主題
+// 出典：認知症疾患診療ガイドライン2017（日本神経学会、学会公開PDF）第1・7・8章で照合（2026-12）：DLBの中核的特徴（変動・パーキンソニズム・幻視）と抗精神病薬への過敏性、
+//   FTDの脱抑制・常同性・口唇傾向、治療可能な認知症（正常圧水頭症・慢性硬膜下血腫・甲状腺機能低下症・ビタミンB12欠乏症）。抗アミロイドβ抗体は2017年版以降の薬
 import type { GridData } from "../../../engine/games/grid.schema";
 
-const M = { review: "draft" as const, sources: [] as string[] };
+const M = { review: "draft" as const, sources: ["認知症疾患診療ガイドライン2017（日本神経学会）https://www.neurology-jp.org/guidelinem/nintisyo_2017.html"] };
 
 export const dementiaContent: GridData = {
   rowLabels: ["脳が変性する", "ほかの原因"],
