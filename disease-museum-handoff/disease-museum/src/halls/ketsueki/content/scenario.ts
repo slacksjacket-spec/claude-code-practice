@@ -1,4 +1,6 @@
-// 血液ER（共通ゲーム scenario）。症例は架空。TODO(review) 発熱性好中球減少症の抗菌薬、輸血反応の対応、腫瘍崩壊症候群
+// 血液ER（共通ゲーム scenario）。症例は架空。
+// 腫瘍崩壊症候群は Coiffier ら「Guidelines for the management of pediatric and adult tumor lysis syndrome」（J Clin Oncol 2008, doi:10.1200/JCO.2007.15.0177）と照合済み。
+// TODO(review) 発熱性好中球減少症の抗菌薬（日本臨床腫瘍学会FNガイドライン第3版は会員限定で未照合）、輸血反応の対応
 import type { ScenarioData } from "../../../engine/games/scenario.schema";
 
 const M = { review: "draft" as const, sources: [] as string[] };
@@ -31,7 +33,7 @@ export const scenarioContent: ScenarioData = {
           explanation: "腫瘍細胞が一気に壊れ、K・P・尿酸が出て、Caが下がる。高K血症が最も危険。" },
         { vitals: "K 4.8  Cr 1.4", situation: "落ち着いた。次の化学療法で再び起こさないためには？", answer: 0,
           options: ["始める前から十分に輸液し、尿酸を下げる薬を使い、電解質を頻回にみる", "輸液を減らす", "尿酸の薬はやめる", "採血は週1回で十分"],
-          explanation: "腫瘍量が多く増殖の速い腫瘍（Burkitt、急性白血病）はハイリスク。予防が大事。" },
+          explanation: "腫瘍量が多く増殖の速い腫瘍（Burkitt、急性白血病）はハイリスク。予防が大事で、ハイリスクでは輸液とラスブリカーゼ。尿のアルカリ化はすすめられない。" },
       ] },
   ],
 };
