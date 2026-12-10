@@ -1,8 +1,9 @@
 // 食中毒の犯人さがし。
-// TODO(review) 潜伏期の幅は代表的な値を記憶から書いた（厚生労働省・国立感染症研究所の資料で照合が必要）。症例はすべて架空
+// 症例はすべて架空。潜伏期は厚生労働省のQ&Aで照合（2026-12）：カンピロバクター1〜7日、ノロウイルス24〜48時間、腸管出血性大腸菌3〜8日。
+// TODO(review) 黄色ブドウ球菌・セレウス菌・ウェルシュ菌・腸炎ビブリオ・サルモネラは食品安全委員会のファクトシート（fsc.go.jp、未許可）で照合が必要
 import type { FoodTimelineData } from "../exhibits/foodTimeline.schema";
 
-const M = { review: "draft" as const, sources: [] as string[] };
+const M = { review: "draft" as const, sources: ["厚生労働省 カンピロバクター食中毒予防について（Q&A）", "厚生労働省 ノロウイルスに関するQ&A", "厚生労働省 腸管出血性大腸菌Q&A"] };
 
 export const foodTimelineContent: FoodTimelineData = {
   stampAt: 4,
@@ -13,7 +14,7 @@ export const foodTimelineContent: FoodTimelineData = {
     { ...M, id: "vibrio", name: "腸炎ビブリオ", windowH: [8, 24], note: "好塩性で夏に多い。生の魚介類。強い腹痛と下痢。" },
     { ...M, id: "salmonella", name: "サルモネラ", windowH: [6, 72], note: "鶏卵・食肉。高い熱と下痢。" },
     { ...M, id: "noro", name: "ノロウイルス", windowH: [24, 48], note: "冬に多い。カキなど二枚貝。嘔吐と下痢、人から人へもうつる。" },
-    { ...M, id: "campylo", name: "カンピロバクター", windowH: [48, 168], note: "鶏肉の生食・加熱不足。潜伏期が長い。あとでGuillain-Barré症候群を起こすことがある。" },
+    { ...M, id: "campylo", name: "カンピロバクター", windowH: [24, 168], note: "鶏肉の生食・加熱不足。潜伏期が長い。あとでGuillain-Barré症候群を起こすことがある。" },
     { ...M, id: "ehec", name: "腸管出血性大腸菌（O157など）", windowH: [72, 192], note: "牛肉の加熱不足、生野菜。腹痛と血便、熱は高くない。溶血性尿毒症症候群に注意。" },
   ],
   cases: [
@@ -24,7 +25,7 @@ export const foodTimelineContent: FoodTimelineData = {
     { ...M, id: "c2", story: "38℃台の発熱と下痢が続き、便に少し血が混じる。", onset: "日曜 8:00",
       meals: [{ label: "前夜のカレー", hoursBefore: 12 }, { label: "2日前の寿司", hoursBefore: 36 }, { label: "鶏レバーの刺身", hoursBefore: 96 }, { label: "6日前の焼き魚定食", hoursBefore: 144 }],
       culprit: 2, organism: "campylo", options: ["campylo", "salmonella", "ehec", "perfringens"],
-      explanation: "数日前の鶏の生食。潜伏期が2〜7日と長いのがカンピロバクター。" },
+      explanation: "数日前の鶏の生食。潜伏期が1〜7日と長いのがカンピロバクター。" },
     { ...M, id: "c3", story: "8月。夜になって急に強い腹痛と水のような下痢。", onset: "土曜 22:00",
       meals: [{ label: "夕食のラーメン", hoursBefore: 2 }, { label: "昼の海鮮丼", hoursBefore: 10 }, { label: "前日の唐揚げ", hoursBefore: 28 }],
       culprit: 1, organism: "vibrio", options: ["vibrio", "staph", "noro", "campylo"],
