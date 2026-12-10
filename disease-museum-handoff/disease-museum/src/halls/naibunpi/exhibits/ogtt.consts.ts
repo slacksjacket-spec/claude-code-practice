@@ -1,4 +1,4 @@
-// 75g OGTT の判定（日本糖尿病学会の区分）。TODO(review) 閾値
+// 75g OGTT の判定（日本糖尿病学会の区分）。糖尿病診療ガイドライン2024 第1章（学会公開PDF）の判定区分で照合（2026-12）
 export type OgttType = "normal" | "border" | "dm";
 export const OGTT_LABEL: Record<OgttType, string> = { normal: "正常型", border: "境界型", dm: "糖尿病型" };
 export const TIMES = [0, 30, 60, 120] as const;

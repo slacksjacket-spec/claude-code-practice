@@ -1,4 +1,4 @@
-// 糖負荷曲線（ホール専用 ogtt）。値は架空。TODO(review) 判定と診断の手順
+// 糖負荷曲線（ホール専用 ogtt）。値は架空。判定区分と「糖尿病型が別の日に2回、または血糖とHbA1cが同日に糖尿病型なら1回で診断」は糖尿病診療ガイドライン2024 第1章で照合（2026-12）
 import type { OgttData } from "../exhibits/ogtt.schema";
 
 const M = { review: "draft" as const, sources: [] as string[] };
