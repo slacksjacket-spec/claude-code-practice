@@ -1,4 +1,4 @@
-// 内分泌ER（共通ゲーム scenario）。症例は架空。TODO(review) DKAの輸液・インスリン・Kの量と順序、副腎クリーゼのヒドロコルチゾール量
+// 内分泌ER（共通ゲーム scenario）。症例は架空。DKAは糖尿病診療ガイドライン2024 第20章（生理食塩水中心の輸液、速効型インスリン少量持続静注、K 3.3未満ならインスリンより先に補充、アシドーシスの補正は原則行わない）で照合（2026-12）。TODO(review) 副腎クリーゼのヒドロコルチゾン量
 import type { ScenarioData } from "../../../engine/games/scenario.schema";
 
 const M = { review: "draft" as const, sources: [] as string[] };

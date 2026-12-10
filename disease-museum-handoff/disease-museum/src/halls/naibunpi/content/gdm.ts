@@ -2,7 +2,7 @@
 // 出典：日本糖尿病・妊娠学会と日本糖尿病学会の統一基準（2015）。妊娠糖尿病は75gOGTTで空腹時92・1時間180・2時間153のうち1点以上。数値は二次資料で照合（2026-12）
 import type { CriteriaData } from "../../../engine/games/criteria.schema";
 
-const M = { review: "draft" as const, sources: ["妊娠中の糖代謝異常と診断基準の統一化について（日本糖尿病・妊娠学会、2015）"] };
+const M = { review: "draft" as const, sources: ["妊娠中の糖代謝異常と診断基準の統一化について（日本糖尿病・妊娠学会、2015）", "糖尿病診療ガイドライン2024 第17章 妊婦の糖代謝異常（日本糖尿病学会）"] };
 const it = (text: string, counts: boolean) => ({ text, counts });
 const OPTS = ["妊娠糖尿病", "妊娠中の明らかな糖尿病", "正常"];
 
