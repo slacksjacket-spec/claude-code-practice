@@ -1,4 +1,5 @@
-// 脱力ラボ（DiagnosisLab）。値は架空。確率バーはイメージ値。TODO(review)
+// 脱力ラボ（DiagnosisLab）。値は架空。確率バーはイメージ値。
+// GBSの治療はギラン・バレー症候群診療ガイドライン2024、MGの治療目標は重症筋無力症診療ガイドライン2022の原文（学会公開PDF）で照合（2026-12）。TODO(review) ALS・MS・周期性四肢麻痺・LEMSの記述
 import type { ExhibitOf } from "../../../engine/schema";
 
 const M = { review: "draft" as const, sources: [] as string[] };
@@ -27,13 +28,13 @@ export const weaknessContent: ExhibitOf<"DiagnosisLab">["data"] = {
   cases: [
     { ...M, who: "30歳 男性", vignette: "2週前に下痢。足から上に向かって力が入らなくなってきた。", faceColor: "#F2D0AE", answer: 0,
       results: r({ k: ["正常", false], csf: ["蛋白高値、細胞数は正常（蛋白細胞解離）", true], ncs: ["伝導速度の低下、伝導ブロック", true], rns: ["正常", false], ab: ["陰性", false], mri: ["異常なし", false], ct: ["異常なし", false] }),
-      explanation: "カンピロバクター腸炎のあとのGBS。腱反射は消失。呼吸筋麻痺に注意。免疫グロブリン大量療法か血漿交換。",
+      explanation: "カンピロバクター腸炎のあとのGBS。腱反射は消失。呼吸筋麻痺に注意。免疫グロブリン大量療法か血漿交換。ステロイドの単独療法は無効（ギラン・バレー症候群診療ガイドライン2024）。",
       flow: { prior: [50, 10, 5, 10, 15, 10], priorWhy: "感染後の上行性の脱力。",
         steps: [{ test: "csf", finding: "蛋白細胞解離", why: "GBSの典型。", probs: [88, 2, 2, 5, 2, 1] }],
         note: "ステロイドは効かない。" } },
     { ...M, who: "35歳 女性", vignette: "夕方になるとまぶたが下がり、物が二重に見える。", faceColor: "#F4D2B4", answer: 1,
       results: r({ k: ["正常", false], csf: ["正常", false], ncs: ["正常", false], rns: ["低頻度刺激で漸減（waning）", true], ab: ["抗AChR抗体 陽性", true], mri: ["異常なし", false], ct: ["前縦隔に胸腺腫", true] }),
-      explanation: "重症筋無力症。日内変動と易疲労性。胸腺腫を合併しやすい。抗コリンエステラーゼ薬、胸腺摘除、免疫療法。",
+      explanation: "重症筋無力症。日内変動と易疲労性。胸腺腫を合併しやすい。抗コリンエステラーゼ薬、胸腺摘除（胸腺腫や、AChR抗体陽性の早期発症例）、免疫療法。治療目標は経口ステロイド5 mg/日以下で軽微症状以下（MM-5mg）。高用量ステロイドを長く続けない（重症筋無力症診療ガイドライン2022）。",
       flow: { prior: [5, 65, 5, 15, 5, 5], priorWhy: "夕方に悪くなる眼瞼下垂と複視。",
         steps: [
           { test: "ab", finding: "抗AChR抗体陽性", why: "MGで確定的。", probs: [0, 97, 0, 1, 0, 2] },

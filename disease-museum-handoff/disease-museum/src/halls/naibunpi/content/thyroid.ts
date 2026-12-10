@@ -41,6 +41,6 @@ export const thyroidContent: GridData = {
     { ...M, id: "tshoma", who: "48歳 男性", signs: ["動悸・発汗", "両耳側半盲", "下垂体腫瘍"], cell: "sitsh", treatment: 5,
       explanation: "TSH産生下垂体腺腫。手術で腫瘍を取る。" },
     { ...M, id: "subclin", who: "40歳 女性", signs: ["健診で偶然", "症状なし", "TSH 6 μU/mL"], cell: "subhypo", treatment: 6,
-      explanation: "潜在性の機能低下。TSHが軽く高いだけなら経過を見る（妊娠希望や高値では補充を考える）。" },
+      explanation: "TSHが軽く高いだけなら経過を見る（妊娠希望や高値では補充を考える）。" },
   ],
 };
