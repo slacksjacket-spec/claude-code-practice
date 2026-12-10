@@ -12,12 +12,13 @@ import { dementiaContent } from "./content/dementia";
 import { scenarioContent } from "./content/scenario";
 import { epilepsyContent } from "./content/epilepsy";
 import { brainDeathContent } from "./content/brainDeath";
+import { parkinsonContent } from "./content/parkinson";
 
 const D = { review: "draft" as const, sources: [] as string[] };
 
 export const hall: Hall = {
   id: "shinkei", no: 8, title: "神経ホール",
-  catch: "症状から、病変の場所を当てる。局在診断の探偵になろう。展示をクリアしてスタンプを11つ集めよう。",
+  catch: "症状から、病変の場所を当てる。局在診断の探偵になろう。展示をクリアしてスタンプを12つ集めよう。",
   ticketNote: "どこが壊れると、何が起こる？ まちがいは収蔵庫へ",
   map: {
     viewBox: "0 0 600 400", ariaLabel: "神経ホールの館内図", hint: "タップすると、その展示室へ移動します",
@@ -67,21 +68,22 @@ export const hall: Hall = {
       exhibits: [
         { id: "weak", no: 5, type: "DiagnosisLab", title: "力が入らないラボ", stampLabel: "脱力",
           how: "脱力の患者が次々やってくる。予算内で検査を選んで診断しよう。4人正解でスタンプ。", data: weaknessContent },
-        { id: "epilepsy", no: 6, type: "Custom", kind: "grid", title: "てんかんと第一選択薬", stampLabel: "てんかん", how: "発作の様子と脳波から発作の型を選び、第一選択薬を決めよう。両方正解を通算4人でスタンプ。", cheatSheet: { review: "draft", sources: ["てんかん診療ガイドライン2018（日本神経学会）"], title: "抗てんかん薬の選び方", html: `<table><tr><th>焦点てんかん</th><td>カルバマゼピン、ラモトリギン、レベチラセタム（次いでゾニサミド、トピラマート）</td></tr><tr><th>全般てんかん</th><td>バルプロ酸（妊娠可能年齢の女性はラモトリギン、レベチラセタムなど）</td></tr><tr><th>欠神発作</th><td>エトスクシミド、バルプロ酸</td></tr><tr><th>注意</th><td>カルバマゼピンは欠神・ミオクロニー発作を悪化させうる。SJS（HLA-B*31:01）</td></tr></table><p>治療は単剤から。2剤の単剤治療で発作が止まらなければ難治てんかんとして専門施設（外科治療も）。</p>` }, data: epilepsyContent },
-        { id: "memory", no: 7, type: "MemoryMatch", title: "自己抗体 神経衰弱", stampLabel: "抗体",
+        { id: "parkinson", no: 6, type: "Custom", kind: "grid", title: "パーキンソン病の薬", stampLabel: "パーキンソン", how: "年齢や症状の変動から、治療の一手を選ぼう。通算4人正解でスタンプ。", cheatSheet: { review: "draft", sources: ["パーキンソン病診療ガイドライン2018（日本神経学会）"], title: "パーキンソン病の治療", html: `<table><tr><th>開始</th><td>診断したら原則早めに治療。生活に支障があればL-ドパで開始。概ね65歳以下発症など運動合併症のリスクが高ければドパミンアゴニストかMAOB阻害薬</td></tr><tr><th>ウェアリングオフ</th><td>服薬の回数・時刻の調整、COMT阻害薬・MAOB阻害薬・アゴニスト・ゾニサミド・イストラデフィリンの追加</td></tr><tr><th>peak-doseジスキネジア</th><td>L-ドパ1回量を減らして回数を増やす、併用薬を減らす、アマンタジン</td></tr><tr><th>調整困難</th><td>DBS（視床下核・淡蒼球内節）、L-ドパ持続経腸療法</td></tr></table><p>急な中止は悪性症候群に似た状態を起こす。抗コリン薬は高齢者で認知機能を悪化させうる。</p>` }, data: parkinsonContent },
+        { id: "epilepsy", no: 7, type: "Custom", kind: "grid", title: "てんかんと第一選択薬", stampLabel: "てんかん", how: "発作の様子と脳波から発作の型を選び、第一選択薬を決めよう。両方正解を通算4人でスタンプ。", cheatSheet: { review: "draft", sources: ["てんかん診療ガイドライン2018（日本神経学会）"], title: "抗てんかん薬の選び方", html: `<table><tr><th>焦点てんかん</th><td>カルバマゼピン、ラモトリギン、レベチラセタム、ゾニサミド、トピラマート</td></tr><tr><th>全般てんかん</th><td>バルプロ酸（妊娠可能年齢の女性はラモトリギン、レベチラセタムなど）</td></tr><tr><th>欠神発作</th><td>バルプロ酸、エトスクシミド、次いでラモトリギン</td></tr><tr><th>注意</th><td>カルバマゼピンは欠神・ミオクロニー発作を悪化させうる。SJS（HLA-B*31:01）</td></tr></table><p>治療は単剤から。2剤の単剤治療で発作が止まらなければ難治てんかんとして専門施設（外科治療も）。</p>` }, data: epilepsyContent },
+        { id: "memory", no: 8, type: "MemoryMatch", title: "自己抗体 神経衰弱", stampLabel: "抗体",
           how: "自己抗体と病気のカードをペアにしよう。全部そろえるとスタンプ。", data: memoryContent },
-        { id: "versus", no: 8, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
+        { id: "versus", no: 9, type: "VersusQuiz", title: "ヒントはどっちの味方？", stampLabel: "対決",
           how: "ヒントがどちらの病気のものか左右で答えよう。6問中5問以上でスタンプ。", data: versusContent },
-        { id: "dementia", no: 9, type: "Custom", kind: "grid", title: "認知症を見分けろ", stampLabel: "認知症",
+        { id: "dementia", no: 10, type: "Custom", kind: "grid", title: "認知症を見分けろ", stampLabel: "認知症",
           how: "経過と症状から認知症の種類をマスで選び、対応を決めよう。治る認知症を見逃すな。両方正解を通算4人でスタンプ。",
           cheatSheet: { ...D, title: "認知症の見分け方",
             html: `<table><tr><th>Alzheimer型</th><td>近時記憶障害、物盗られ妄想、取り繕い。海馬の萎縮</td></tr><tr><th>Lewy小体型</th><td>幻視、変動、パーキンソニズム、レム睡眠行動異常症。MIBG低下</td></tr><tr><th>前頭側頭型</th><td>脱抑制、常同行動。若年</td></tr><tr><th>血管性</th><td>階段状、まだら、感情失禁</td></tr><tr><th>正常圧水頭症</th><td>歩行障害・認知障害・尿失禁。シャントで治る</td></tr></table><p>まず除く「治る認知症」：慢性硬膜下血腫、甲状腺機能低下症、ビタミンB₁₂欠乏、神経梅毒、うつ病、せん妄。</p>` },
           data: dementiaContent },
-        { id: "braindeath", no: 10, type: "Custom", kind: "criteria", title: "法的脳死判定", stampLabel: "脳死判定", how: "所見から法的脳死判定の項目に当たるものを全部チェックし、判定を進めてよいか判断しよう。両方正解を通算3回でスタンプ。", cheatSheet: { review: "draft", sources: ["臓器の移植に関する法律施行規則 第2条"], title: "法的脳死判定", html: `<table><tr><th>前提</th><td>器質的脳障害で深昏睡と無呼吸。原疾患が確実で、できる治療をしても回復の見込みがない</td></tr><tr><th>除外</th><td>生後12週未満、急性薬物中毒、深部体温32℃未満（6歳未満は35℃未満）、代謝・内分泌障害</td></tr><tr><th>項目</th><td>①深昏睡（JCS 300、GCS 3）②瞳孔固定・左右4 mm以上 ③脳幹反射の消失（対光・角膜・毛様脊髄・眼球頭・前庭・咽頭・咳）④平坦脳波 ⑤自発呼吸の消失（無呼吸テストは最後）</td></tr><tr><th>2回目</th><td>6時間以上あけて再確認（6歳未満は24時間以上）</td></tr><tr><th>判定しない</th><td>自発運動、除脳硬直、除皮質硬直、けいれん</td></tr></table><p>判定は移植に関わらない2人以上の医師。本人が拒否を表示していなければ、家族の書面承諾で判定・提供できる（15歳未満も）。脊髄反射は残ってよい。</p>` }, data: brainDeathContent },
+        { id: "braindeath", no: 11, type: "Custom", kind: "criteria", title: "法的脳死判定", stampLabel: "脳死判定", how: "所見から法的脳死判定の項目に当たるものを全部チェックし、判定を進めてよいか判断しよう。両方正解を通算3回でスタンプ。", cheatSheet: { review: "draft", sources: ["臓器の移植に関する法律施行規則 第2条"], title: "法的脳死判定", html: `<table><tr><th>前提</th><td>器質的脳障害で深昏睡と無呼吸。原疾患が確実で、できる治療をしても回復の見込みがない</td></tr><tr><th>除外</th><td>生後12週未満、急性薬物中毒、深部体温32℃未満（6歳未満は35℃未満）、代謝・内分泌障害</td></tr><tr><th>項目</th><td>①深昏睡（JCS 300、GCS 3）②瞳孔固定・左右4 mm以上 ③脳幹反射の消失（対光・角膜・毛様脊髄・眼球頭・前庭・咽頭・咳）④平坦脳波 ⑤自発呼吸の消失（無呼吸テストは最後）</td></tr><tr><th>2回目</th><td>6時間以上あけて再確認（6歳未満は24時間以上）</td></tr><tr><th>判定しない</th><td>自発運動、除脳硬直、除皮質硬直、けいれん</td></tr></table><p>判定は移植に関わらない2人以上の医師。本人が拒否を表示していなければ、家族の書面承諾で判定・提供できる（15歳未満も）。脊髄反射は残ってよい。</p>` }, data: brainDeathContent },
       ] },
     { id: "w-er", label: "神経ER", color: "tomato", labelText: "light", headline: "Time is brain",
       exhibits: [
-        { id: "er", no: 11, type: "Custom", kind: "scenario", title: "神経ER", stampLabel: "ER",
+        { id: "er", no: 12, type: "Custom", kind: "scenario", title: "神経ER", stampLabel: "ER",
           how: "急性期脳梗塞、てんかん重積、くも膜下出血。次の一手を選ぼう。ミス1回までならクリア、通算2シナリオでスタンプ。", data: scenarioContent },
       ] },
   ],
@@ -101,5 +103,5 @@ export const hall: Hall = {
       { ...D, id: "cn1", name: "嗅神経（I）", rarity: 4, weight: 6, color: "#F3EEDF", text: "においを運ぶ。Kallmann症候群やParkinson病で早くから低下。" },
     ],
   },
-  stampOrder: ["localize", "vf", "gcs", "stroke", "weak", "epilepsy", "memory", "versus", "dementia", "braindeath", "er"],
+  stampOrder: ["localize", "vf", "gcs", "stroke", "weak", "parkinson", "epilepsy", "memory", "versus", "dementia", "braindeath", "er"],
 };
