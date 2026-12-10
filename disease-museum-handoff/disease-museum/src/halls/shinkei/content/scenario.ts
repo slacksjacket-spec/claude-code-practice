@@ -1,7 +1,9 @@
-// 神経ER（共通ゲーム scenario）。症例は架空。TODO(review) 血栓溶解療法の適応時間と血圧、てんかん重積の薬、SAHの対応
+// 神経ER（共通ゲーム scenario）。症例は架空。
+// てんかん重積はてんかん診療ガイドライン2018 第8章（5分で治療開始、第1段階ベンゾジアゼピン、第2段階ホスフェニトインなど、難治なら全身麻酔）の原文で照合（2026-12）。
+// TODO(review) 血栓溶解療法の適応時間と血圧（脳卒中治療ガイドライン）、SAHの対応
 import type { ScenarioData } from "../../../engine/games/scenario.schema";
 
-const M = { review: "draft" as const, sources: [] as string[] };
+const M = { review: "draft" as const, sources: ["てんかん診療ガイドライン2018 第8章 てんかん重積状態（日本神経学会）https://www.neurology-jp.org/guidelinem/epgl/tenkan_2018_08.pdf"] };
 
 export const scenarioContent: ScenarioData = {
   maxMistakes: 1, stampAt: 2,
@@ -22,10 +24,10 @@ export const scenarioContent: ScenarioData = {
       steps: [
         { vitals: "SpO₂ 90%  血糖 110", situation: "全身のけいれんが5分以上続いている。", answer: 0,
           options: ["気道を確保して酸素、ジアゼパム（またはミダゾラム）を静注", "舌を噛まないように口に物を入れる", "けいれんが止まるまで押さえつける", "脳波の結果を待つ"],
-          explanation: "5分続けば重積として治療。まずベンゾジアゼピン。" },
+          explanation: "5分続けば重積として治療。第1段階はベンゾジアゼピン（ジアゼパムかロラゼパム静注、静脈路がなければミダゾラムの鼻腔・口腔・筋注）。低血糖ならチアミンとブドウ糖。" },
         { vitals: "けいれん持続 20分", situation: "ベンゾジアゼピンでも止まらない。", answer: 0,
           options: ["ホスフェニトインやレベチラセタムなどを静注、だめなら全身麻酔", "もう少し待つ", "抗精神病薬", "ビタミンKの注射"],
-          explanation: "第二段階の薬。それでも止まらなければ挿管して全身麻酔。" },
+          explanation: "第2段階はホスフェニトイン、フェノバルビタール、ミダゾラム、レベチラセタムなど。それでも止まらなければ（難治てんかん重積状態）挿管し、脳波を見ながら全身麻酔。" },
       ] },
     { ...M, id: "sah", title: "くも膜下出血", patient: "50歳 女性。トイレでいきんだ瞬間、これまでで最悪の頭痛。",
       steps: [
