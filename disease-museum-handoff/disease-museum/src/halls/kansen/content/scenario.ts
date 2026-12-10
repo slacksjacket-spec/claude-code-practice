@@ -1,7 +1,9 @@
-// 感染症ER（共通ゲーム scenario）。症例は架空。TODO(review) 敗血症の初期対応（輸液量、目標MAP、時間）、針刺し後の予防内服、マラリアの対応
+// 感染症ER（共通ゲーム scenario）。症例は架空。
+// 敗血症は日本版敗血症診療ガイドライン2024（J-SSCG2024、日本集中治療医学会の公開PDF：本編とバンドル）で照合（2026-12）。
+// TODO(review) 針刺し後の予防内服、マラリアの対応
 import type { ScenarioData } from "../../../engine/games/scenario.schema";
 
-const M = { review: "draft" as const, sources: [] as string[] };
+const M = { review: "draft" as const, sources: ["日本版敗血症診療ガイドライン2024（J-SSCG2024）https://www.jsicm.org/publication/guideline.html"] };
 
 export const scenarioContent: ScenarioData = {
   maxMistakes: 1, stampAt: 2,
@@ -9,11 +11,11 @@ export const scenarioContent: ScenarioData = {
     { ...M, id: "sepsis", title: "敗血症性ショック", patient: "70歳 女性。腎盂腎炎で来院。",
       steps: [
         { vitals: "BP 78/42  HR 124  RR 26  T 39.4  乳酸 4.8", situation: "意識がぼんやり。まずは？", answer: 0,
-          options: ["血液培養を2セットとり、1時間以内に広域抗菌薬、晶質液を急速に", "抗菌薬は培養結果を待ってから", "解熱薬で熱を下げる", "CTを撮ってから考える"],
-          explanation: "敗血症は時間との勝負。培養をとってすぐ抗菌薬、30 mL/kgを目安に輸液。" },
+          options: ["血液培養を2セットとり、できるだけ早く抗菌薬、調整晶質液を急速に", "抗菌薬は培養結果を待ってから", "解熱薬で熱を下げる", "CTを撮ってから考える"],
+          explanation: "敗血症は時間との勝負。血液培養2セットのあと可及的早期に抗菌薬（J-SSCG2024は「1時間以内」という目標そのものは勧めていない）。初期輸液は調整晶質液で、3時間以内に30 mL/kg以上を要することがある（入れすぎの害にも注意）。" },
         { vitals: "BP 80/44  輸液 2 L後", situation: "輸液しても血圧が上がらない。", answer: 0,
           options: ["ノルアドレナリンで平均動脈圧65 mmHg以上を目指す", "さらに輸液だけを5 L", "ドパミンを第一選択に", "様子を見る"],
-          explanation: "第一選択の昇圧薬はノルアドレナリン。足りなければバソプレシンを加える。" },
+          explanation: "第一選択の昇圧薬はノルアドレナリンで、輸液と並行して早めに始める。平均動脈圧65 mmHgを目標に。足りなければバソプレシン、それでもだめなら低用量ヒドロコルチゾン（200〜300 mg/日）。" },
         { vitals: "BP 104/60  エコーで右水腎症", situation: "落ち着いてきた。感染源は？", answer: 0,
           options: ["閉塞があるので尿路のドレナージ（感染源のコントロール）", "抗菌薬だけで十分", "経過観察", "結石を今すぐ砕く"],
           explanation: "感染源のコントロールは抗菌薬と同じくらい大事。" },
