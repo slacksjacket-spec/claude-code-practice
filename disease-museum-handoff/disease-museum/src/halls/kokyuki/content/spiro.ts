@@ -1,7 +1,9 @@
-// スパイロメトリー判定（共通ゲーム grid）。TODO(review) 基準値（%肺活量80%、1秒率70%）
+// スパイロメトリー判定（共通ゲーム grid）。症例は架空。
+// 出典：COPD診断と治療のためのガイドライン2022〔第6版〕（日本呼吸器学会、学会公開PDF）の換気障害の分類図（%VC 80%・FEV1% 70%）と、
+//   「気管支拡張薬吸入後のFEV1/FVC 70%未満がCOPD診断の必要条件」で照合（2026-12）。2026年版（第7版）は会員限定で未照合
 import type { GridData } from "../../../engine/games/grid.schema";
 
-const M = { review: "draft" as const, sources: [] as string[] };
+const M = { review: "draft" as const, sources: ["COPD診断と治療のためのガイドライン2022〔第6版〕（日本呼吸器学会）https://www.jrs.or.jp/publication/file/COPD6_20220726.pdf"] };
 
 export const spiroContent: GridData = {
   rowLabels: ["%肺活量 80%以上", "%肺活量 80%未満"],
