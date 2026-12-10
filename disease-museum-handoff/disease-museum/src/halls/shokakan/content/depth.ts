@@ -1,5 +1,6 @@
 // 深達度タップ。
-// TODO(review) 胃癌の内視鏡的切除の適応（胃癌治療ガイドライン第6版の条件）と、大腸 T1 癌の SM 浸潤 1000μm の扱いは、記憶から書いたので原文と照合が必要
+// 胃癌の内視鏡的切除の適応は胃癌治療ガイドライン第6版（学会サイトのWeb版）の原文で照合（2026-12）：cT1a・分化型・UL0は大きさを問わず、UL1は3cm以下、未分化型はUL0で2cm以下。
+// TODO(review) 第7版（2025年、書籍）での変更の有無、大腸T1癌のSM浸潤1000μmの扱い（大腸癌治療ガイドライン、jsccr.jpは未許可）
 import type { DepthData } from "../../../engine/games/depth.schema";
 
 const M = { review: "draft" as const, sources: ["胃癌治療ガイドライン 第6版 II章B 内視鏡的切除（日本胃癌学会）https://www.jgca.jp/guideline/sixth/002_02.html", "大腸癌治療ガイドライン"] };
