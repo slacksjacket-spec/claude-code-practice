@@ -1,4 +1,6 @@
-// 救急ER（共通ゲーム scenario）。症例は架空。TODO(review) JATEC、熱中症の重症度と冷却、アセトアミノフェン中毒
+// 救急ER（共通ゲーム scenario）。症例は架空。
+// 熱中症は日本救急医学会「熱中症診療ガイドライン2024」と照合済み（Ⅳ度＝深部体温40.0℃以上かつGCS≦8、Active Cooling、目標38.0℃、解熱薬は使わない）。
+// TODO(review) JATEC、アセトアミノフェン中毒
 import type { ScenarioData } from "../../../engine/games/scenario.schema";
 
 const M = { review: "draft" as const, sources: [] as string[] };
@@ -20,9 +22,9 @@ export const scenarioContent: ScenarioData = {
       ] },
     { ...M, id: "heat", title: "熱中症", patient: "20歳 男性。真夏の部活中に倒れた。",
       steps: [
-        { vitals: "深部体温 41.0℃  GCS 9  汗をかいていない", situation: "どうする？", answer: 0,
+        { vitals: "深部体温 41.0℃  GCS 7  汗をかいていない", situation: "どうする？", answer: 0,
           options: ["すぐに積極的に冷やす（水をかけて扇ぐ、氷水など）", "解熱薬を飲ませる", "毛布でくるむ", "様子を見る"],
-          explanation: "重症熱中症。解熱薬は効かない。冷却が最優先。" },
+          explanation: "深部体温40.0℃以上かつGCS 8以下で、最重症のⅣ度（熱中症診療ガイドライン2024）。水をかけて扇ぐ、氷水などのActive Coolingで深部体温38.0℃を目標に急いで冷やす。解熱薬は使わない。" },
         { vitals: "体温 38.5℃  CK 12,000  尿が茶色", situation: "体温は下がってきた。", answer: 0,
           options: ["十分な輸液で尿量を保ち、腎障害・DICに注意", "水分を制限する", "すぐ帰宅", "運動を再開"],
           explanation: "横紋筋融解による急性腎障害やDICが起こりうる。" },

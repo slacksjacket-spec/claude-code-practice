@@ -11,6 +11,7 @@ export const TriageData = z.object({
     desc: z.string(),                              // 見た様子（数字も含めて書く）
     walks: z.boolean(), breathes: z.boolean(), rr: z.number().int().nonnegative(),
     radial: z.boolean(), crt: z.number().nonnegative(), obeys: z.boolean(),
+    shock: z.boolean().optional(),                // 明らかな循環不全の徴候（蒼白・冷汗、微弱な脈、脈拍120回/分超）。CRTは判定に使わない
   })).min(6),
 }).superRefine((d, ctx) => {
   if (d.roundSize > d.patients.length) ctx.addIssue({ code: "custom", message: "roundSize が人数より多い", path: ["roundSize"] });
