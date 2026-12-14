@@ -1,4 +1,6 @@
-// 内視鏡ラン。TODO(review) Forrest分類ごとの止血の適応、Mallory-Weiss・GIST疑いの対応は未照合
+// 内視鏡ラン。Forrest分類ごとの止血の適応は日本消化器内視鏡学会「非静脈瘤性上部消化管出血における内視鏡診療ガイドライン（第2版）」（日本消化器内視鏡学会雑誌66巻7号, 2024, J-STAGE）で照合済み
+//   （活動性出血Ia・Ibと露出血管IIaは内視鏡的止血を強く推奨、血餅付着IIbは血餅を除いて露出血管を確認し止血を弱く推奨）。
+// TODO(review) Mallory-Weiss・GIST疑いの対応は未照合
 import type { EndoscopyData } from "../exhibits/endoscopy.schema";
 
 const M = { review: "draft" as const, sources: [] as string[] };

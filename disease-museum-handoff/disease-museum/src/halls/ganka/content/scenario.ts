@@ -1,4 +1,6 @@
-// 眼科ER（共通ゲーム scenario）。症例は架空。TODO(review) 急性緑内障発作の治療、網膜中心動脈閉塞、化学外傷
+// 眼科ER（共通ゲーム scenario）。症例は架空。
+// 急性緑内障発作は日本緑内障学会「緑内障診療ガイドライン（第5版）」（日眼会誌126巻2号、日本眼科学会サイト）と照合済み。
+// TODO(review) 網膜中心動脈閉塞、化学外傷（学会ガイドラインが見つからず未照合）
 import type { ScenarioData } from "../../../engine/games/scenario.schema";
 
 const M = { review: "draft" as const, sources: [] as string[] };
@@ -19,10 +21,10 @@ export const scenarioContent: ScenarioData = {
       steps: [
         { vitals: "眼圧 58 mmHg  角膜混濁  瞳孔 中等度散大", situation: "急性閉塞隅角緑内障と診断。まずは？", answer: 0,
           options: ["高浸透圧薬の点滴、炭酸脱水酵素阻害薬、縮瞳薬で眼圧を下げる", "散瞳薬をさす", "鎮痛薬だけで帰宅", "頭部CTで経過を見る"],
-          explanation: "薬で眼圧を下げ、角膜が澄んだらレーザー虹彩切開術。" },
+          explanation: "高浸透圧薬（マンニトールなど）、アセタゾラミド、縮瞳薬で眼圧を下げて瞳孔ブロックを解く準備をし、角膜が澄んだらレーザー虹彩切開術。角膜が濁ったままなら手術的な周辺虹彩切除術。" },
         { vitals: "眼圧 18 mmHg", situation: "下がった。反対の目は？", answer: 0,
           options: ["同じく隅角が狭いので、予防的にレーザー虹彩切開術", "何もしない", "散瞳薬で検査し続ける", "白内障はないので放置"],
-          explanation: "反対眼も発作を起こしやすい。水晶体再建術も選択肢。" },
+          explanation: "ほとんどが両眼性で、発作眼の反対眼への予防的なレーザー虹彩切開術はガイドラインで強く推奨。水晶体摘出も有効。" },
       ] },
     { ...M, id: "crao", title: "網膜中心動脈閉塞症", patient: "72歳 男性。30分前に右目が突然見えなくなった。",
       steps: [
