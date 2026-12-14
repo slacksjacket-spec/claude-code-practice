@@ -1,9 +1,11 @@
 // 神経ER（共通ゲーム scenario）。症例は架空。
 // てんかん重積はてんかん診療ガイドライン2018 第8章（5分で治療開始、第1段階ベンゾジアゼピン、第2段階ホスフェニトインなど、難治なら全身麻酔）の原文で照合（2026-12）。
-// TODO(review) 血栓溶解療法の適応時間と血圧（脳卒中治療ガイドライン）、SAHの対応
+// 血栓溶解療法は日本脳卒中学会「静注血栓溶解（rt-PA）療法 適正治療指針 第三版」（脳卒中41巻3号, 2019, J-STAGE）で照合済み
+//   （発症4.5時間以内、アルテプラーゼ0.6 mg/kg、静注降圧後も185/110 mmHg以上なら適応外、投与後24時間は180/105 mmHg以下、血糖<50・>400は適応外）。
+// TODO(review) 血栓回収療法の適応の細目（適正使用指針第4版はPDFの文字化けで未照合）、SAHの対応
 import type { ScenarioData } from "../../../engine/games/scenario.schema";
 
-const M = { review: "draft" as const, sources: ["てんかん診療ガイドライン2018 第8章 てんかん重積状態（日本神経学会）https://www.neurology-jp.org/guidelinem/epgl/tenkan_2018_08.pdf"] };
+const M = { review: "draft" as const, sources: ["てんかん診療ガイドライン2018 第8章 てんかん重積状態（日本神経学会）https://www.neurology-jp.org/guidelinem/epgl/tenkan_2018_08.pdf", "静注血栓溶解（rt-PA）療法 適正治療指針 第三版（日本脳卒中学会）https://www.jstage.jst.go.jp/article/jstroke/41/3/41_10731/_pdf/-char/ja"] };
 
 export const scenarioContent: ScenarioData = {
   maxMistakes: 1, stampAt: 2,
@@ -12,10 +14,10 @@ export const scenarioContent: ScenarioData = {
       steps: [
         { vitals: "BP 172/96  血糖 120  NIHSS 14", situation: "救急車で到着。まずは？", answer: 0,
           options: ["頭部CT（またはMRI）で出血を除外する", "すぐにアスピリンを飲ませる", "降圧薬で血圧を120まで下げる", "髄液検査"],
-          explanation: "出血か梗塞かで治療が真逆。まず画像。低血糖の除外も。" },
+          explanation: "出血か梗塞かで治療が真逆。まず画像。血糖も必ず測る（50未満・400超は血栓溶解の適応外。低血糖は脳卒中に似る）。" },
         { vitals: "CT：出血なし  発症から1時間30分", situation: "出血はない。次は？", answer: 0,
           options: ["禁忌がなければアルテプラーゼ静注（発症4.5時間以内）", "経過観察", "ヘパリンを大量に", "まず降圧して24時間待つ"],
-          explanation: "発症4.5時間以内なら血栓溶解療法。血圧は185/110未満にしてから。" },
+          explanation: "発症4.5時間以内ならアルテプラーゼ0.6 mg/kgの静注（日本の用量）。来院から遅くとも1時間以内に始めたい。血圧は静注薬で185/110 mmHg未満にしてから、投与後24時間は180/105 mmHg以下を保つ。" },
         { vitals: "CTA：左中大脳動脈の起始部が閉塞", situation: "太い血管が詰まっている。", answer: 0,
           options: ["血管内治療（機械的血栓回収）を追加する", "このまま様子を見る", "開頭手術", "抗血小板薬2剤だけ"],
           explanation: "主幹動脈閉塞では血栓回収が有効。" },
