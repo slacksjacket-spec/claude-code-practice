@@ -80,15 +80,15 @@ export const hall: Hall = {
           data: revealContent },
         { id: "endoscopy", no: 2, type: "Custom", kind: "endoscopy", title: "内視鏡ラン", stampLabel: "内視鏡",
           how: "内視鏡を進めると病変が次々に現れる。見つけたら、どうするかを即決しよう。5つ中4つ正しければ検査クリアでスタンプ。",
-          // TODO(review) Forrest分類と止血の適応
-          cheatSheet: { review: "draft", sources: [], title: "上部消化管出血：Forrest分類",
-            html: `<table><tr><th>Ia</th><td>噴出性の出血</td></tr><tr><th>Ib</th><td>湧き出るような出血</td></tr><tr><th>IIa</th><td>露出血管（いまは止まっている）</td></tr><tr><th>IIb</th><td>凝血塊が付いている</td></tr><tr><th>IIc</th><td>潰瘍底に黒い点（平坦な色素沈着）</td></tr><tr><th>III</th><td>潰瘍底はきれい（白苔のみ）</td></tr></table><p>Ia・Ib・IIa は内視鏡的止血の適応。IIb は凝血塊を除いて判断。IIc・III は止血不要。</p><p>止血のあとはPPIで治療し、ピロリ菌を調べて除菌する。</p>${organFace(285, 60, 0.45)}` },
+          // Forrest分類と止血の適応は非静脈瘤性上部消化管出血の内視鏡診療ガイドライン（第2版）で照合済み
+          cheatSheet: { review: "draft", sources: ["非静脈瘤性上部消化管出血における内視鏡診療ガイドライン（第2版）日本消化器内視鏡学会 2024"], title: "上部消化管出血：Forrest分類",
+            html: `<table><tr><th>Ia</th><td>噴出性の出血</td></tr><tr><th>Ib</th><td>湧き出るような出血</td></tr><tr><th>IIa</th><td>露出血管（いまは止まっている）</td></tr><tr><th>IIb</th><td>凝血塊が付いている</td></tr><tr><th>IIc</th><td>潰瘍底に黒い点（平坦な色素沈着）</td></tr><tr><th>III</th><td>潰瘍底はきれい（白苔のみ）</td></tr></table><p>Ia・Ib・IIa は内視鏡的止血の適応（強い推奨）。IIb は凝血塊を除いて露出血管を確かめ、止血を考える。IIc・III は止血不要。</p><p>輸血は心血管疾患がなければHb 8 g/dLを目標に控えめに。高リスクは循環を安定させて24時間以内に内視鏡。</p><p>止血のあとはPPIで治療し、ピロリ菌を調べて除菌する。</p>${organFace(285, 60, 0.45)}` },
           data: endoscopyContent },
         { id: "depth", no: 3, type: "Custom", kind: "depth", title: "深達度タップ", stampLabel: "深達度",
           how: "壁の断面図で、がんがどこまで届いたかをタップ。それから治療を選ぼう。両方正解を通算4症例でスタンプ。",
-          // TODO(review) 胃癌治療ガイドライン第6版の内視鏡的切除の適応、大腸T1癌の基準
-          cheatSheet: { review: "draft", sources: ["胃癌治療ガイドライン 第6版（2021）", "大腸癌治療ガイドライン"], title: "内視鏡的切除の適応（早期癌）",
-            html: `<h4>胃癌（cT1a＝粘膜内、が前提）</h4><table><tr><th>分化型・潰瘍なし</th><td>大きさを問わず適応</td></tr><tr><th>分化型・潰瘍あり</th><td>3cm以下なら適応</td></tr><tr><th>未分化型・潰瘍なし</th><td>2cm以下なら適応</td></tr></table><p>粘膜下層に深く入る（cT1b）、固有筋層より深いものは外科手術（リンパ節郭清）。</p><h4>大腸癌</h4><p>粘膜内癌（Tis）とSM浸潤が浅いもの（1000μm未満）は内視鏡的切除。1000μm以上は外科手術を考える。</p>` },
+          // 胃癌治療ガイドライン第6版（Web版）と大腸癌治療ガイドライン医師用2024年版 CQ1 で照合済み
+          cheatSheet: { review: "draft", sources: ["胃癌治療ガイドライン 第6版（2021）", "大腸癌治療ガイドライン 医師用2024年版"], title: "内視鏡的切除の適応（早期癌）",
+            html: `<h4>胃癌（cT1a＝粘膜内、が前提）</h4><table><tr><th>分化型・潰瘍なし</th><td>大きさを問わず適応</td></tr><tr><th>分化型・潰瘍あり</th><td>3cm以下なら適応</td></tr><tr><th>未分化型・潰瘍なし</th><td>2cm以下なら適応</td></tr></table><p>粘膜下層に深く入る（cT1b）、固有筋層より深いものは外科手術（リンパ節郭清）。</p><h4>大腸癌</h4><p>粘膜内癌（Tis）とSMへの軽度浸潤癌は、大きさ・肉眼型を問わず内視鏡的切除。</p><p>切除標本でSM浸潤1,000μm以上、脈管侵襲、低分化腺癌・印環細胞癌・粘液癌、簇出BD2/3のどれかがあれば、郭清つきの腸切除を考える。</p>` },
           data: depthContent },
         { id: "pylori", no: 4, type: "AlgorithmBoard", title: "ピロリ除菌すごろく", stampLabel: "ピロリ",
           how: "患者カードを見て分かれ道を選び、ゴールで次の一手を決めよう。まちがえるとコマが戻る。4人ゴールでスタンプ。",
