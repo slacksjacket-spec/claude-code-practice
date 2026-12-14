@@ -612,17 +612,17 @@ export const hall: Hall = {
           id: "er", no: 7, type: "EmergencySim",
           title: "胆管炎ER", stampLabel: "胆管炎ER",
           how: "救急外来に胆管炎の患者が3人。重症度を判定して、指示を出そう。まちがえると時間が過ぎて容体が悪化する。",
-          // TODO(review) 試作からの転記。TG18 の原文とは未照合（診断基準・重症度の閾値・対応）
+          // TG18（急性胆管炎・胆嚢炎診療ガイドライン2018 第3版）の診断基準・重症度判定基準・ドレナージの時期を、胆道誌の解説論文（胆道32巻1号・33巻1号、J-STAGE）に引用された原表で照合済み
           cheatSheet: {
-            review: "draft", sources: ["TG18（Tokyo Guidelines 2018）"],
+            review: "draft", sources: ["TG18（Tokyo Guidelines 2018）／急性胆管炎・胆嚢炎診療ガイドライン2018", "胆道 33巻1号「急性胆管炎の治療」（重症度判定基準の表を引用）https://www.jstage.jst.go.jp/article/tando/33/1/33_140/_pdf/-char/ja"],
             title: "急性胆管炎（TG18）",
             html: `<h4>診断基準</h4><table><tr><th>A 全身の炎症</th><td>発熱・悪寒戦慄、血液検査で炎症反応</td></tr><tr><th>B 胆汁うっ滞</th><td>黄疸、肝機能検査の異常</td></tr><tr><th>C 画像</th><td>胆管拡張、原因（結石・狭窄など）</td></tr></table><p>確診＝A＋B＋C　疑診＝A＋（BまたはC）</p>
  <h4>重症（Grade III）：臓器障害が1つ以上</h4><ul><li>循環：ドパミン5μg/kg/分以上、またはノルアドレナリン使用</li><li>中枢神経：意識障害</li><li>呼吸：PaO₂/FiO₂＜300</li><li>腎：乏尿、Cr＞2.0</li><li>肝：PT-INR＞1.5</li><li>血液：血小板＜10万</li></ul>
- <h4>中等症（Grade II）：2項目以上</h4><ul><li>WBC＞12,000 または＜4,000</li><li>39℃以上の発熱</li><li>75歳以上</li><li>T-Bil 5 mg/dL以上</li><li>低アルブミン（基準下限×0.7未満）</li></ul>
+ <h4>中等症（Grade II）：2項目以上</h4><ul><li>WBC＞12,000 または＜4,000</li><li>39℃以上の発熱</li><li>75歳以上</li><li>T-Bil 5 mg/dL以上</li><li>低アルブミン（健常値下限×0.73未満）</li></ul><p>この5項目に当てはまらなくても、初期治療に反応しなければ中等症。</p>
  <h4>軽症（Grade I）</h4><p>重症・中等症のどちらにも当てはまらない</p>
  <h4>対応</h4><table><tr><th>共通</th><td>血液培養、抗菌薬、絶食・輸液</td></tr><tr><th>軽症</th><td>抗菌薬で反応しなければドレナージ</td></tr><tr><th>中等症</th><td>早期（24時間以内）ドレナージ</td></tr><tr><th>重症</th><td>呼吸循環管理＋緊急ドレナージ</td></tr></table>`,
           },
-          // TODO(review) ドレナージのタイミングを1択にしている（実際は幅がある）。TG18原文と未照合（ROADMAP）
+          // TODO(review) ドレナージのタイミングを1択にしている（実際は幅がある）。重症度ごとの時期はTG18と整合（ROADMAP）
           data: {
             condition: "急性胆管炎",
             gradeQuestion: "重症度は？（TG18）",
@@ -694,15 +694,15 @@ export const hall: Hall = {
           id: "panc", no: 8, type: "ScoreAttack",
           title: "急性膵炎 重症度判定", stampLabel: "膵炎判定",
           how: "予後因子タイムアタックと造影CT判定の2種目。それぞれ2回ずつ正解でスタンプ。検査値は毎回ランダムに変わる。",
-          // 予後因子の閾値は厚労省2008年基準で確認済み（ROADMAP）。造影CT Grade の配点は未照合 TODO(review)
+          // 予後因子の閾値と造影CT Gradeの配点は厚労省2008年基準（急性膵炎診療ガイドライン2021 第V章の再掲）で確認済み
           cheatSheet: {
-            review: "draft", sources: ["急性膵炎重症度判定基準（厚生労働省 2008）"],
+            review: "draft", sources: ["急性膵炎重症度判定基準（厚生労働省 2008）", "急性膵炎診療ガイドライン2021 第V章（日本膵臓学会ほか）https://www.jshbps.jp/huge/gl2021.pdf"],
             title: "急性膵炎 重症度判定基準（厚労省2008）",
             html: `<h4>予後因子（各1点、3点以上で重症）</h4><ol><li>BE≦−3 mEq/L、またはショック（収縮期血圧＜80）</li><li>PaO₂≦60 mmHg（room air）、または呼吸不全</li><li>BUN≧40 mg/dL（またはCr≧2）、または乏尿</li><li>LDH≧基準上限の2倍</li><li>血小板≦10万/μL</li><li>総Ca≦7.5 mg/dL</li><li>CRP≧15 mg/dL</li><li>SIRS診断基準の陽性項目数≧3</li><li>年齢≧70歳</li></ol>
  <h4>SIRS診断基準</h4><ul><li>体温＞38℃または＜36℃</li><li>脈拍＞90/分</li><li>呼吸数＞20/分またはPaCO₂＜32 mmHg</li><li>WBC＞12,000または＜4,000、または幼若球＞10%</li></ul>
  <h4>造影CT Grade（原則48時間以内）</h4><table><tr><th>膵外進展度</th><td>前腎傍腔 0点／結腸間膜根部 1点／腎下極以遠 2点</td></tr><tr><th>造影不良域</th><td>1区域に限局 0点／2区域にかかる 1点／2区域全体以上 2点</td></tr></table><p>合計1点以下＝Grade 1、2点＝Grade 2、3点以上＝Grade 3。<b>Grade 2以上は重症</b>。</p><p>アミラーゼ・リパーゼの値は重症度に入らない。</p>`,
           },
-          // 予後因子の閾値は厚労省2008年基準で確認済み。TODO(review) 値の自動生成範囲が現実的か、造影CT Gradeの配点は未照合（ROADMAP）
+          // 予後因子の閾値と造影CT Gradeの配点は厚労省2008年基準で確認済み。TODO(review) 値の自動生成範囲が現実的か（ROADMAP）
           data: {
             modeLabels: ["予後因子タイムアタック", "造影CT Grade"],
             scoreName: "予後因子",
