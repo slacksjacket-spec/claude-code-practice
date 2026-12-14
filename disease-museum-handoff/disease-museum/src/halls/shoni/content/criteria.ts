@@ -1,9 +1,9 @@
 // 診断基準チェック（共通ゲーム criteria）。
 // 川崎病は「川崎病診断の手引き 改訂第6版」の原文（学会サイトのPDF）で照合（2026-12）：主要症状6つ・5つ以上で診断、BCG接種痕の発赤は発疹に含める、
-//   4症状＋冠動脈病変で川崎病、3〜4症状は他疾患を否定して不全型。TODO(review) 熱性けいれんの複雑型の要素（日本小児神経学会のガイドライン、サイト未許可）
+//   4症状＋冠動脈病変で川崎病、3〜4症状は他疾患を否定して不全型。熱性けいれんの複雑型の3要素は月刊地域医学の総説（J-STAGE）と一致。TODO(review) ガイドライン2023の原文（日本小児神経学会、サイト未許可）は未照合
 import type { CriteriaData } from "../../../engine/games/criteria.schema";
 
-const M = { review: "draft" as const, sources: ["川崎病診断の手引き 改訂第6版（日本川崎病学会）https://www.jskd.jp/wp-content/uploads/2022/10/tebiki201906.pdf", "熱性けいれん（熱性発作）診療ガイドライン2023（複雑型の定義は二次資料で確認）"] };
+const M = { review: "draft" as const, sources: ["川崎病診断の手引き 改訂第6版（日本川崎病学会）https://www.jskd.jp/wp-content/uploads/2022/10/tebiki201906.pdf", "熱性けいれん（熱性発作）診療ガイドライン2023（複雑型の定義は二次資料で確認）", "潮谷柚理子ほか「けいれん・意識障害」月刊地域医学30(5) https://www.jstage.jst.go.jp/article/chiikiigaku/30/5/30_22/_pdf/-char/ja"] };
 
 export const criteriaContent: CriteriaData = {
   stampAt: 3,

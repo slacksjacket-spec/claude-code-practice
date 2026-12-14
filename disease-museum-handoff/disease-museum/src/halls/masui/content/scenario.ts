@@ -1,7 +1,10 @@
-// 麻酔ER（共通ゲーム scenario）。症例は架空。TODO(review) 悪性高熱症のダントロレン、局所麻酔薬中毒の脂肪乳剤、CICOの対応
+// 麻酔ER（共通ゲーム scenario）。症例は架空。
+// 悪性高熱症は日本麻酔科学会「悪性高熱症患者の管理に関するガイドライン2016」の術中管理を引用した解説（日臨麻会誌38巻7号, 2018, J-STAGE）、
+// 局所麻酔薬中毒は日本麻酔科学会「局所麻酔薬中毒への対応プラクティカルガイド」の図を引用した解説（日臨麻会誌39巻4号, 2019, J-STAGE）で照合済み。
+// 学会サイト（anesth.or.jp）の原文は接続できず未確認。TODO(review) CICOの対応（JSA気道管理ガイドライン2014）
 import type { ScenarioData } from "../../../engine/games/scenario.schema";
 
-const M = { review: "draft" as const, sources: [] as string[] };
+const M = { review: "draft" as const, sources: ["市原靖子「悪性高熱症─安全な麻酔管理のために─」日臨麻会誌38(7) 2018 https://www.jstage.jst.go.jp/article/jjsca/38/7/38_760/_pdf/-char/ja", "「局所麻酔薬中毒」日臨麻会誌39(4) 2019 https://www.jstage.jst.go.jp/article/jjsca/39/4/39_391/_pdf/-char/ja"] };
 
 export const scenarioContent: ScenarioData = {
   maxMistakes: 1, stampAt: 2,
@@ -10,19 +13,19 @@ export const scenarioContent: ScenarioData = {
       steps: [
         { vitals: "EtCO₂ 75（上昇中）  HR 140  T 39.0（1時間で2℃上昇）  筋強剛", situation: "換気を増やしてもEtCO₂が下がらない。", answer: 0,
           options: ["揮発性麻酔薬を止め、100%酸素で過換気、ダントロレンを静注、人を呼ぶ", "セボフルランを増やす", "解熱薬を飲ませる", "手術を続ける"],
-          explanation: "引き金を止めてダントロレン。静脈麻酔に切り替え、手術はできるだけ早く終える。" },
+          explanation: "引き金（揮発性吸入麻酔薬・スキサメトニウム）を止めて静脈麻酔へ。人を集め、手術は早く終える。高流量の純酸素（10 L/分以上）で分時換気量を2倍以上に。ダントロレンは初回1〜2 mg/kgを単独ルートで10〜15分かけて静注し、効果をみて追加。" },
         { vitals: "K 6.8  尿が赤褐色", situation: "次に注意することは？", answer: 0,
           options: ["高K血症の治療、冷却、輸液で尿量を保つ（横紋筋融解）", "K製剤を入れる", "輸液を絞る", "経過観察"],
-          explanation: "筋肉が壊れて高K血症と腎障害。家族にも遺伝の可能性を伝える。" },
+          explanation: "筋肉が壊れて高K血症（グルコース・インスリン療法など）と、ミオグロビンによる腎障害。冷却は中枢温38℃以下で止め、輸液と利尿薬で尿量2 mL/kg/時以上を保つ。常染色体優性遺伝なので家族にも伝える。" },
       ] },
     { ...M, id: "last", title: "局所麻酔薬中毒", patient: "60歳 女性。大量の局所麻酔薬で神経ブロックをした直後。",
       steps: [
         { vitals: "口のまわりのしびれ、耳鳴り、そのあと全身けいれん", situation: "どうする？", answer: 0,
           options: ["注入を止め、気道確保と酸素、けいれんにはベンゾジアゼピン、20%脂肪乳剤を準備", "局所麻酔薬を追加", "様子を見る", "手術を始める"],
-          explanation: "中毒は中枢神経の症状（しびれ・耳鳴り・けいれん）から心血管の症状（不整脈・心停止）へ進む。" },
+          explanation: "中毒は中枢神経の症状（舌・口唇のしびれ、金属の味、耳鳴り、けいれん）から心血管の症状（不整脈・心停止）へ進む。けいれんにはベンゾジアゼピンを少量ずつ。プロポフォールは脂肪乳剤の代わりにならない。" },
         { vitals: "心室性不整脈、血圧低下", situation: "悪化した。", answer: 0,
           options: ["20%脂肪乳剤を静注し、蘇生を続ける", "リドカインで不整脈を治療", "β遮断薬", "何もしない"],
-          explanation: "脂肪乳剤が局所麻酔薬を取り込む（lipid sink）。蘇生は長めに続ける。" },
+          explanation: "重い低血圧や不整脈には20%脂肪乳剤を投与し、同時に標準的な蘇生を始める（可能なら体外循環の準備）。脂肪乳剤が局所麻酔薬を取り込む（lipid shuttle）。蘇生は長めに続ける。" },
       ] },
     { ...M, id: "cico", title: "挿管も換気もできない", patient: "45歳 男性。全身麻酔の導入直後。",
       steps: [
